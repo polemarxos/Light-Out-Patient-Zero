@@ -279,9 +279,11 @@ function render() {
   const b = el.querySelector('.bd'); if (b) b.scrollTop = 0;
 }
 function why() {
-  const pc = v => { v *= 100; return v > 0 && v < 1 ? '<1%' : Math.round(v) + '%'; }, col = ['#ffc14d', '#ff7a72', '#cfc3bb'];
+  const raw = S.why.map(v => v * 100), whole = raw.map(Math.floor); // whole numbers that add up to the figure on the left
+  for (let left = detNow() - whole.reduce((a, b) => a + b, 0); !S.seen && left > 0; left--) { const k = raw.map((v, i) => v - whole[i]).reduce((m, v, i, a) => v > a[m] ? i : m, 0); whole[k]++; }
+  const pc = i => raw[i] > 0 && whole[i] < 1 ? '<1%' : whole[i] + '%', col = ['#ffc14d', '#ff7a72', '#cfc3bb'];
   if (S.seen) return `<div class="why"><div><b>${t('alert')}</b><div class="huge">${detNow()}%</div></div><div><span class="bar"><i style="width:${S.alert * 100}%;background:#ffc14d"></i></span><p>${t('alertd').replace('{d}', S.seen)}</p></div></div>`;
-  return `<div class="why"><div><b>${t('det')}</b><div class="huge">${detNow()}%</div></div><div><span class="bar">${S.why.map((v, i) => `<i style="width:${v * 100}%;background:${col[i]}"></i>`).join('')}</span><div class="k">${S.why.map((v, i) => `<span style="color:${col[i]}">${t('why' + i)} ${pc(v)}</span>`).join('')}${S.rate > 0 ? `<b>+${(S.rate * 100).toLocaleString(loc(), { maximumFractionDigits: S.rate < .01 ? 2 : 1 })}% ${t('detday')}</b>` : ''}</div><p>${S.tI > 3000 ? '' : t('detlow') + ' '}${t('detd')}</p></div></div>`;
+  return `<div class="why"><div><b>${t('det')}</b><div class="huge">${detNow()}%</div></div><div><span class="bar">${S.why.map((v, i) => `<i style="width:${v * 100}%;background:${col[i]}"></i>`).join('')}</span><div class="k">${S.why.map((v, i) => `<span style="color:${col[i]}">${t('why' + i)} ${pc(i)}</span>`).join('')}${S.rate > 0 ? `<b>+${(S.rate * 100).toLocaleString(loc(), { maximumFractionDigits: S.rate < .01 ? 2 : 1 })}% ${t('detday')}</b>` : ''}</div><p>${S.tI > 3000 ? '' : t('detlow') + ' '}${t('detd')}</p></div></div>`;
 }
 function chart() { const c = $('#chart'); requestAnimationFrame(() => { if (!c.isConnected) return; const w = c.clientWidth, h = c.clientHeight, g = c.getContext('2d'); c.width = w * 2; c.height = h * 2; g.scale(2, 2); const d = S.hist, n = Math.max(1, d.length - 1); g.strokeStyle = '#ffffff1c'; for (let k = 0; k < 4; k++) { g.beginPath(); g.moveTo(0, 4 + k * (h - 8) / 3); g.lineTo(w, 4 + k * (h - 8) / 3); g.stroke(); } for (const [j, mx, col] of [[0, WORLD, '#e2323a'], [1, WORLD, '#cfc3bb'], [2, 100, '#2fd0ac']]) { g.strokeStyle = col; g.lineWidth = 2.5; g.lineJoin = 'round'; g.beginPath(); d.forEach((q, i) => g.lineTo(i / n * w, h - 4 - q[j] / mx * (h - 8))); g.stroke(); } }); }
 app.addEventListener('click', e => {
