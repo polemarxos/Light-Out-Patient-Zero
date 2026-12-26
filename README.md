@@ -2,6 +2,8 @@
 
 A pandemic strategy game with a horror mood, for Android and Windows. English and Greek.
 
+> **Beta.** The game is still being tested. **Every update erases your progress** (open strains, achievements, best scores, unfinished game) until the beta ends. Language and sound settings stay.
+
 Downloads: [Releases](../../releases/latest)
 
 | Folder | What it is |
@@ -11,7 +13,7 @@ Downloads: [Releases](../../releases/latest)
 | `desktop/` | Windows shell (Electron) |
 | `tools/` | Tests and helpers |
 
-**Release:** change `version.txt`, `VERSION` in `web/game.js` and the version in `desktop/package.json`, write `docs/notes-<version>.md`, push to `main`. A push to `preview` builds and tests without releasing. Android signing needs the secrets `ANDROID_KEYSTORE_BASE64` and `ANDROID_KEYSTORE_PASS`.
+**Release:** change `version.txt`, `VERSION` in `web/game.js` and the version in `desktop/package.json`, write `docs/notes-<version>.md`, push to `main`. While `BETA` in `web/game.js` is true, every new version wipes the saves once and tells the player; set it to false when the beta ends. A push to `preview` builds and tests without releasing. Android signing needs the secrets `ANDROID_KEYSTORE_BASE64` and `ANDROID_KEYSTORE_PASS`.
 
 ## Credits
 - Pictures of the Earth: NASA Earth Observatory (Black Marble 2016, Blue Marble) and NASA GIBS (clouds)
