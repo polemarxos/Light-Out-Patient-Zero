@@ -2,7 +2,7 @@
 const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const store = { get(k) { try { return JSON.parse(localStorage.getItem('omega.' + k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem('omega.' + k, JSON.stringify(v)); } catch {} } };
 /* ---------- beta: every new version starts from zero. Set BETA to false when the beta ends ---------- */
-const VERSION = '1.1.0', BETA = true, KEEP = ['lang', 'mute', 'muteM', 'guide', 'season'];
+const VERSION = '1.1.1', BETA = true, KEEP = ['lang', 'mute', 'muteM', 'guide', 'season'];
 let news = false, wiped = false;
 if (BETA && store.get('season') !== VERSION) {
   try { const old = Object.keys(localStorage).filter(k => k.startsWith('omega.') && !KEEP.includes(k.slice(6))); wiped = old.length > 0; old.forEach(k => localStorage.removeItem(k)); } catch {}
