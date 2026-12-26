@@ -24,7 +24,7 @@ svg.i{width:20px;height:20px;fill:currentColor;display:block}
 
 <style>
 #title{position:absolute;inset:0;background:var(--bg);overflow:hidden}#title::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0d070980,#0d070933 45%,#0d0709f2 70%),url(a/blood.webp) center/cover;opacity:.95}
-#hero{position:absolute;left:calc(var(--l) + 11%);top:0;bottom:84px;width:52%;display:grid;place-items:center}#hero img{position:absolute;left:50%;top:50%;height:106%;translate:-50% -47%;max-width:none;filter:drop-shadow(0 18px 26px #000c);animation:live 9s ease-in-out infinite}
+#hero{position:absolute;left:calc(var(--l) + 11%);top:0;bottom:84px;width:52%;display:grid;place-items:center}#hero img{position:absolute;left:50%;top:50%;height:min(106%,calc(var(--aw,100vw)*.46));translate:-50% -47%;max-width:none;filter:drop-shadow(0 18px 26px #000c);animation:live 9s ease-in-out infinite}
 #title h1{position:absolute;left:calc(18px + var(--l));top:calc(12px + var(--t));font-size:36px;font-weight:800;line-height:.95;text-shadow:0 2px 16px #000,0 0 4px #000}
 #sub{max-width:190px;line-height:1.2;position:absolute;left:calc(19px + var(--l));top:calc(74px + var(--t));color:var(--dim);text-shadow:0 1px 8px #000}
 #extras{position:absolute;left:calc(18px + var(--l));top:calc(114px + var(--t));display:grid;gap:6px;justify-items:start}#extras .soft{min-height:40px;font-size:14px;padding:4px 14px;background:#160c0fc8}

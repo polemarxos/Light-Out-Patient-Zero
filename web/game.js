@@ -11,7 +11,7 @@ let S = null, speed = 0, held = 1, sel = -1, node = null, sheet = null, acc = 0,
 /* ---------- landscape: a phone held upright gets the page turned on its side ---------- */
 function layout() {
   const w = innerWidth, h = innerHeight; rot = h > w && w < 760; W = rot ? h : w; H = rot ? w : h;
-  app.classList.toggle('rot', rot); app.classList.toggle('sm', W < 800); $('#app').classList.toggle('xs', W < 700); app.style.width = W + 'px'; app.style.height = H + 'px'; app.style.transform = rot ? `translateX(${w}px) rotate(90deg)` : ''; if (S) fit(false);
+  app.classList.toggle('rot', rot); app.classList.toggle('sm', W < 800); $('#app').classList.toggle('xs', W < 700); app.style.width = W + 'px'; app.style.height = H + 'px'; app.style.setProperty('--aw', W + 'px'); app.style.transform = rot ? `translateX(${w}px) rotate(90deg)` : ''; if (S) fit(false);
 }
 const local = e => rot ? [e.clientY, innerWidth - e.clientX] : [e.clientX, e.clientY];
 const VERSION = '1.0.0', INAPP = /LightsOutApp/.test(navigator.userAgent); // set by the Android shell
@@ -166,6 +166,7 @@ function countryAt(x, y) {
   let hit = -1, m = 22 / V.z; for (let i = 0; i < NC; i++) { const d = Math.hypot(C[i].x - X, C[i].y - Y); if (d < m) { m = d; hit = i; } } return hit;
 }
 function tap(x, y) {
+  if (tip) endTip();
   if (aim) { const i = countryAt(x, y); if (i >= 0) { aim = false; fire(i); } return; }
   let best = null, bd = 30; for (const o of S.orbs) { const [u, v] = orbPos(o), d = Math.hypot(u - x, v - 14 - y); if (d < bd) { bd = d; best = o; } }
   if (best) { const p = orbPos(best), o = pop(S, best.id); snd(o.k === 'dna' ? 'pop' : 'cure'); navigator.vibrate?.(8); floats.push({ x: p[0], y: p[1], t: 0, s: o.k === 'dna' ? '+' + o.got : '−1%', c: o.k === 'dna' ? '#ff9a90' : '#5af0cc' }); hud(); return; }

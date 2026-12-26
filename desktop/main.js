@@ -23,6 +23,9 @@ function open() {
   const outside = u => { if (/^https:\/\//.test(u)) shell.openExternal(u); };
   win.webContents.setWindowOpenHandler(({ url }) => { outside(url); return { action: 'deny' }; });
   win.webContents.on('will-navigate', (e, u) => { if (!u.startsWith('app://game/')) { e.preventDefault(); outside(u); } });
+  // everything is laid out for 1280 x 720 and grows with the window, so texts stay readable on large screens
+  const scale = () => { const [w, h] = win.getContentSize(); win.webContents.setZoomFactor(Math.max(1, Math.min(w / 1280, h / 720))); };
+  win.on('resize', scale); win.webContents.on('did-finish-load', scale); win.webContents.on('dom-ready', scale);
   win.loadURL('app://game/index.html');
   if (process.env.LO_SHOT) setTimeout(async () => { fs.writeFileSync(process.env.LO_SHOT, (await win.webContents.capturePage()).toPNG()); console.log(await win.webContents.executeJavaScript("JSON.stringify([!document.querySelector('#load'),document.querySelectorAll('#types button').length,navigator.userAgent])")); app.quit(); }, +process.env.LO_WAIT || 9000);
 }
