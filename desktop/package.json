@@ -1,7 +1,7 @@
 {
   "name": "lights-out-patient-zero",
   "productName": "Lights Out - Patient Zero",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Lights Out: Patient Zero",
   "author": "polemarxos",
   "private": true,

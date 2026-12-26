@@ -2,13 +2,13 @@
 
 A pandemic strategy game with a horror mood, for Android and Windows. English and Greek.
 
-> **Beta.** The game is still being tested. **Every update erases your progress** (open strains, achievements, best scores, unfinished game) until the beta ends. Language and sound settings stay.
+> **Beta.** The game is still being tested. **Every update erases your progress** (open strains, legacy, achievements, best scores, unfinished game) until the beta ends. Language and sound settings stay.
 
 Downloads: [Releases](../../releases/latest)
 
 | Folder | What it is |
 |---|---|
-| `web/` | The game: `sim.js` rules, `strains.js` traits, `extra.js` history, guide and Patient Zero, `data.js` texts and numbers, `game.js` drawing, menus and sound |
+| `web/` | The game: `sim.js` rules, `strains.js` traits, `perks.js` the 50 perks and their sources, `extra.js` history, guide and Patient Zero, `data.js` texts and numbers, `game.js` drawing, menus and sound |
 | `android/` | Android shell (WebView) |
 | `desktop/` | Windows shell (Electron) |
 | `tools/` | Tests and helpers |

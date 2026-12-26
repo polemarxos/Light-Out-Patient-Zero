@@ -1,4 +1,4 @@
-const fs=require('fs');const src=['map','data','strains','extra','sim'].map(f=>fs.readFileSync(__dirname+'/../web/'+f+'.js','utf8')).join('\n');
+const fs=require('fs');const src=['map','data','strains','extra','perks','sim'].map(f=>fs.readFileSync(__dirname+'/../web/'+f+'.js','utf8')).join('\n');
 eval(src+`
 function play(type,diff,strat,scen='std',thr=45,popP=.85){const S=newGame(type,diff,'x',scen);const G=STRAINS[type],N=Object.values(G.nodes);const st=IX[type==='ice'?['CN','CA','RU','NO'][Math.floor(rnd()*4)]:strat==='rush'?'US':['IN','CN','EG','ZA'][Math.floor(rnd()*4)]];S.start=st;infect(S,st,1);
  const val=n=>(n.inf*1+Object.entries(n.fx).reduce((a,[k,v])=>a+(({air:1.6,sea:.9,land:1.2,cold:6,hot:6,dry:4,wet:4,rich:9,poor:4,slow:28,back:.25,burst:.7,hide:-10,net:8,hatch:3,feed:6,reinf:20})[k]||0)*(k==='hide'?v-1:v),0)+n.combos.filter(c=>c.need.some(q=>S.has[q])).reduce((a,c)=>a+c.inf,0))/n.cost,kil=n=>(n.let+n.combos.filter(c=>c.need.some(q=>S.has[q])).reduce((a,c)=>a+c.let,0)+(n.next?N.find(q=>q.id===n.next).let*.4:0))/n.cost;

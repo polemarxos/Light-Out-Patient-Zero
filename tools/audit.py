@@ -1,6 +1,6 @@
 # opens every screen in both languages and many sizes; reports text that is cut, leaves its box, or lies on other text
 import subprocess,sys,collections;from playwright.sync_api import sync_playwright
-O='./'
+O='/home/claude/plague/shots/v2/'
 CHK='''()=>{const app=document.querySelector('#app'),out=[],R=[];const rot=app.classList.contains('rot');
 const vis=e=>{for(let x=e;x&&x!==document.body;x=x.parentElement){const s=getComputedStyle(x);if(s.display==='none'||s.visibility==='hidden'||+s.opacity<.05)return false}return true};
 const w=document.createTreeWalker(app,NodeFilter.SHOW_TEXT);let n;const top=['tip','evo','sheet'].map(i=>document.getElementById(i)).find(e=>e&&!e.hidden);while(n=w.nextNode()){if(!n.data.trim())continue;const p=n.parentElement;if(top&&!top.contains(p))continue;if(!vis(p)||p.closest('option'))continue;const g=document.createRange();g.selectNodeContents(n);
@@ -18,7 +18,7 @@ tot=collections.Counter();where={}
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
     for w,h in SZ:
-        pg=b.new_page(viewport={'width':w,'height':h});er=[];pg.on('pageerror',lambda e:er.append(str(e)));pg.wait_for_timeout(400);pg.goto('http://127.0.0.1:8140/');pg.wait_for_selector('#load',state='detached',timeout=90000)
+        pg=b.new_page(viewport={'width':w,'height':h});er=[];pg.on('pageerror',lambda e:er.append(str(e)));pg.wait_for_timeout(400);pg.goto('http://127.0.0.1:8140/');pg.wait_for_selector('#load',state='detached',timeout=90000);pg.evaluate("window.__omega.closeSheet()")
         pg.evaluate("localStorage.setItem('omega.prog',JSON.stringify({s:{virus:1,bact:1,fung:1},h:{}}));localStorage.setItem('omega.guide','{\"off\":1}');window.requestAnimationFrame=()=>0")
         ck=lambda q:pg.evaluate("s=>{const e=document.querySelector(s);e&&e.click()}",q)
         def chk(name,shot=False):
@@ -43,17 +43,25 @@ with sync_playwright() as p:
                 for col in(0,1,2,3,4):
                     pg.evaluate("([i,c])=>{if(!(i in IX))return;const S=window.__omega.S;S.col[IX[i]]=c;window.__omega.sel(IX[i])}",[i,col]);chk(f'card-{i}-{col}')
             pg.evaluate("window.__omega.sel(-1)")
+            pg.evaluate("()=>{const S=window.__omega.S;S.seen=0;S.det=.886;S.why=[.4,.3,.186];S.rate=.0123;window.__omega.hud()}");chk('hud-det');ck('#worldB');chk('world-det');pg.evaluate("window.__omega.closeSheet();window.__omega.S.seen=99;window.__omega.S.alert=.88")
             for q,n in(('#menuB','menu'),('#worldB','world')):ck(q);chk(n);pg.evaluate("window.__omega.closeSheet()")
             for k in range(6):
-                pg.evaluate("k=>{const S=window.__omega.S;S.offer=CARDS.slice(k*3,k*3+3).map(c=>c.id);if(S.offer.length)window.__omega.open('draft')}",k);chk(f'draft{k}');pg.evaluate("()=>{window.__omega.S.offer=null;window.__omega.closeSheet()}")
+                pg.evaluate("k=>{const S=window.__omega.S;S.offer=CARDS.slice(k*3,k*3+3).map(c=>c.id);if(S.offer.length)S.swap=1;window.__omega.open('draft')}",k);chk(f'draft{k}');pg.evaluate("()=>{window.__omega.S.offer=null;window.__omega.closeSheet()}")
             for t in('virus','bact','fung','para','prion','ice'):
                 pg.evaluate("t=>{const S=newGame(t,1,tx0(STRAINS[t].def),'std','trav');S.start=5;S.I[5]=1000;S.dna=130;S.tI=1000;for(const n of Object.values(STRAINS[t].nodes).slice(0,9))S.has[n.id]=1;window.__omega.setS(S);window.__omega.open('evo')}".replace('tx0(','(x=>x[%d])('%li),t);chk('evo-'+t)
                 for nid in pg.evaluate("t=>Object.values(STRAINS[t].nodes).sort((a,b)=>b.combos.length-a.combos.length||b.d[0].length-a.d[0].length).slice(0,4).map(n=>n.id)",t):
                     pg.evaluate("n=>{window.__omega.node(n);window.__omega.render()}",nid);chk(f'evo-{t}-{nid}')
                 pg.evaluate("window.__omega.closeSheet()")
-            for k in range(8):
+            for k in range(9):
                 pg.evaluate("k=>{const T=document.querySelector('#tip');T.hidden=false;T.innerHTML='<p>'+GUIDE[k].s[%d]+'</p><div><button class=\"soft\">'+T0('skipall')+'</button><button class=\"red\">'+T0('gotit')+'</button></div>'}".replace("T0('skipall')","T.dataset.a").replace("T0('gotit')","T.dataset.b").replace("T.hidden=false;","T.hidden=false;const X=window.T||{};T.dataset.a='%s';T.dataset.b='%s';"%(('Χωρίς οδηγό','Εντάξει') if li==0 else ('Skip the guide','Got it')))%li,k);chk(f'tip{k}')
             pg.evaluate("document.querySelector('#tip').hidden=true")
+            pg.evaluate("()=>{const ids=PERKS.map(p=>p.id);window.pk=ids}")
+            for k in range(0,50):
+                pg.evaluate("k=>{const a=window.pk,e=[0,1,2,3].map(i=>a[(k+i)%50]);localStorage.setItem('omega.prog',JSON.stringify({s:{virus:1,bact:1,fung:1},h:{},perks:a,eq:e}));window.__omega.S.gift=null;window.__omega.open('leg');document.querySelectorAll('.pk')[k].click()}",k)
+                if k%3==0 or w<700:chk(f'leg{k}')
+                pg.evaluate("k=>{window.__omega.S.gift=window.pk[k];window.__omega.open('gift')}",k)
+                if k%3==0 or w<700:chk(f'gift{k}')
+            pg.evaluate("window.__omega.S.gift=null;window.__omega.S.over='win';window.__omega.S.perks=window.pk.slice(0,4)")
             for how in('win','cure','burn'):
                 pg.evaluate("h=>{const S=window.__omega.S;S.over=h;S.score=172380;S.rec=1;S.opened='bact';S.day=1444;S.nCountries=173;S.hist=[[1,1,1],[5e9,1e9,40]];window.__omega.open('end')}",how);chk('end-'+how)
             pg.evaluate("window.__omega.leave()")

@@ -1,5 +1,5 @@
 // a new player: buys what looks good, reacts late. node naive.js runs
-const fs=require('fs');const src=['map','data','strains','extra','sim'].map(f=>fs.readFileSync(__dirname+'/../web/'+f+'.js','utf8')).join('\n');const R=+process.argv[2];
+const fs=require('fs');const src=['map','data','strains','extra','perks','sim'].map(f=>fs.readFileSync(__dirname+'/../web/'+f+'.js','utf8')).join('\n');const R=+process.argv[2];
 eval(src+`;if(process.env.C)DIFF[1].cure=+process.env.C;if(process.env.A)DIFF[1].aware=+process.env.A;
 for(const t of Object.keys(STRAINS)){const o={};let y=0;for(let g=0;g<R;g++){const S=newGame(t,1,'x','std',ZERO[Math.random()*5|0].id);const st=IX[['IN','CN','EG','BR','NG','ID','TR'][Math.random()*7|0]];S.start=st;infect(S,st,1);const N=Object.values(STRAINS[t].nodes);
 while(!S.over&&S.day<3500){step(S);S.ev=[];if(S.offer)takeCard(S,S.offer[Math.random()*3|0]);for(const q of S.orbs.slice()){q.t++;if(rnd()<.1)pop(S,q.id);else if(q.t>25)S.orbs.splice(S.orbs.indexOf(q),1)}
