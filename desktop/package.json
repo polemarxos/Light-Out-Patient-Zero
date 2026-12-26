@@ -1,0 +1,23 @@
+{
+  "name": "lights-out-patient-zero",
+  "productName": "Lights Out - Patient Zero",
+  "version": "1.0.0",
+  "description": "Lights Out: Patient Zero",
+  "author": "polemarxos",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "web": "node -e \"const f=require('fs');f.rmSync('web',{recursive:true,force:true});f.cpSync('../web','web',{recursive:true})\"",
+    "start": "npm run web && electron .",
+    "dist": "npm run web && electron-builder --win --publish never"
+  },
+  "devDependencies": { "electron": "45.8.2", "electron-builder": "26.18.0" },
+  "build": {
+    "appId": "com.polemarxos.lightsout",
+    "files": ["main.js", "web/**", "icon.png"],
+    "electronLanguages": ["en-US", "el"],
+    "win": { "icon": "icon.ico", "target": [{ "target": "nsis", "arch": ["x64"] }, { "target": "zip", "arch": ["x64"] }] },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "artifactName": "LightsOut-Windows-Setup.${ext}", "shortcutName": "Lights Out - Patient Zero", "deleteAppDataOnUninstall": false },
+    "zip": { "artifactName": "LightsOut-Windows-Portable.${ext}" }
+  }
+}

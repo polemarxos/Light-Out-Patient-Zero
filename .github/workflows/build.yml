@@ -1,0 +1,97 @@
+name: Build and release
+# preview: test builds only. main: signed builds and a GitHub release with the version of version.txt
+on:
+  push: { branches: [main, preview] }
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: "build-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.14.3" }
+      - name: Signing key
+        env:
+          KEY: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+        run: |
+          if [ -n "$KEY" ] && [ -n "$PASS" ]; then
+            echo "$KEY" | tr -d ' \n\r' | base64 -d > android/app/release.keystore
+            keytool -list -keystore android/app/release.keystore -storepass "$(printf %s "$PASS" | tr -d ' \n\r')" -alias lightsout > /dev/null && echo "Signing with the release key"
+          elif [ "$GITHUB_REF" = "refs/heads/main" ]; then echo "::error::The signing secrets are missing"; exit 1
+          else echo "No release key: debug signing"; fi
+      - name: Build
+        env: { RAW_PASS: "${{ secrets.ANDROID_KEYSTORE_PASS }}" }
+        run: |
+          export ANDROID_KEYSTORE_PASS="$(printf %s "$RAW_PASS" | tr -d ' \n\r')"
+          cd android && gradle --no-daemon assembleRelease bundleRelease
+          mkdir -p ../out && cp app/build/outputs/apk/release/app-release.apk ../out/LightsOut-Android.apk && cp app/build/outputs/bundle/release/app-release.aab ../out/LightsOut-GooglePlay.aab
+          $ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | tail -1)/apksigner verify --print-certs ../out/LightsOut-Android.apk
+      - if: always()
+        run: rm -f android/app/release.keystore
+      - uses: actions/upload-artifact@v4
+        with: { name: android, path: out/ }
+  phone-test:
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: android, path: out }
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 4096M
+          emulator-options: -no-window -gpu swangle_indirect -noaudio -no-boot-anim
+          script: sh tools/phone-test.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: phone-test, path: shots/ }
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+        working-directory: desktop
+      - run: npm run dist
+        working-directory: desktop
+        env: { CSC_IDENTITY_AUTO_DISCOVERY: "false" }
+      - name: Start the built game once
+        shell: pwsh
+        working-directory: desktop
+        run: |
+          $env:LO_SHOT = "$pwd\windows.png"; $env:LO_WAIT = "15000"
+          $p = Start-Process -FilePath "dist\win-unpacked\Lights Out - Patient Zero.exe" -PassThru
+          if (-not $p.WaitForExit(90000)) { $p.Kill(); throw "The game did not close by itself" }
+          if (-not (Test-Path windows.png)) { throw "The game did not start" }
+      - uses: actions/upload-artifact@v4
+        with: { name: windows, path: "desktop/dist/LightsOut-*.*" }
+      - uses: actions/upload-artifact@v4
+        with: { name: windows-test, path: desktop/windows.png }
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: [android, phone-test, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: got }
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          V=$(cat version.txt)
+          if gh release view "v$V" > /dev/null 2>&1; then echo "v$V is already out"; exit 0; fi
+          gh release create "v$V" --target "$GITHUB_SHA" --title "Lights Out: Patient Zero $V" --notes-file "docs/notes-$V.md" \
+            got/android/LightsOut-Android.apk got/android/LightsOut-GooglePlay.aab got/windows/LightsOut-Windows-Setup.exe got/windows/LightsOut-Windows-Portable.zip
