@@ -11,13 +11,45 @@
     "start": "npm run web && electron .",
     "dist": "npm run web && electron-builder --win --publish never"
   },
-  "devDependencies": { "electron": "45.8.2", "electron-builder": "26.18.0" },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
   "build": {
     "appId": "com.polemarxos.lightsout",
-    "files": ["main.js", "web/**", "icon.png"],
-    "electronLanguages": ["en-US", "el"],
-    "win": { "icon": "icon.ico", "target": [{ "target": "nsis", "arch": ["x64"] }, { "target": "zip", "arch": ["x64"] }] },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "artifactName": "LightsOut-Windows-Setup.${ext}", "shortcutName": "Lights Out - Patient Zero", "deleteAppDataOnUninstall": false },
-    "zip": { "artifactName": "LightsOut-Windows-Portable.${ext}" }
+    "files": [
+      "main.js",
+      "web/**",
+      "icon.png"
+    ],
+    "electronLanguages": [
+      "en-US",
+      "el"
+    ],
+    "win": {
+      "icon": "icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "LightsOut-Windows-Portable.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "LightsOut-Windows-Setup.${ext}",
+      "shortcutName": "Lights Out - Patient Zero",
+      "deleteAppDataOnUninstall": false
+    }
   }
 }
