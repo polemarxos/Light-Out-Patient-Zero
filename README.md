@@ -18,7 +18,8 @@ Downloads: [Releases](../../releases/latest)
 ## Credits
 - Pictures of the Earth: NASA Earth Observatory (Black Marble 2016, Blue Marble) and NASA GIBS (clouds)
 - Relief: Terrain Tiles on AWS (Mapzen; includes data from SRTM, GMTED2010, ETOPO1 and others)
-- Roads: Natural Earth. Country shapes: world-atlas
+- Roads, rivers, borders: Natural Earth. Country shapes: world-atlas
+- Cities: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL, through [OpenMapTiles](https://openmaptiles.org/) and [OpenFreeMap](https://openfreemap.org/). The city files in `web/a/city` are a derived database under the same licence. In cities with few houses on the map, some houses are invented along the real streets
 - Font: Commissioner, SIL Open Font License
 - Voice: Kokoro (Apache 2.0). "Ring Around the Rosie" is a traditional tune, arranged for this game
 - Pathogens, icons and sounds were made for this game
