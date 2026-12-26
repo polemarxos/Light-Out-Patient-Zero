@@ -1,7 +1,9 @@
 name: Build and release
 # preview: test builds only. main: signed builds and a GitHub release with the version of version.txt
 on:
-  push: { branches: [main, preview] }
+  push:
+    branches: [main, preview]
+    paths-ignore: ['hub/**', 'changelog.json', 'README.md']
   workflow_dispatch:
 permissions: { contents: write }
 concurrency: { group: "build-${{ github.ref }}", cancel-in-progress: true }
@@ -95,3 +97,11 @@ jobs:
           if gh release view "v$V" > /dev/null 2>&1; then echo "v$V is already out"; exit 0; fi
           gh release create "v$V" --target "$GITHUB_SHA" --title "Lights Out: Patient Zero $V beta" --notes-file "docs/notes-$V.md" \
             got/android/LightsOut-Android.apk got/android/LightsOut-GooglePlay.aab got/windows/LightsOut-Windows-Setup.exe got/windows/LightsOut-Windows-Portable.zip
+          # Agora reads hub/feed.json to offer the new version. This push does not start another build
+          python3 - "$V" <<'PY'
+          import json, sys
+          v = sys.argv[1]; a, b, c = map(int, v.split('.'))
+          json.dump({'versionCode': a * 10000 + b * 100 + c, 'versionName': v, 'apk': f'https://github.com/polemarxos/Light-Out-Patient-Zero/releases/download/v{v}/LightsOut-Android.apk'}, open('hub/feed.json', 'w'))
+          PY
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hub/feed.json; git diff --cached --quiet || { git commit -qm "Feed: $V"; git pull --rebase -q origin main; git push -q origin HEAD:main; }

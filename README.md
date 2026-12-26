@@ -13,7 +13,7 @@ Downloads: [Releases](../../releases/latest)
 | `desktop/` | Windows shell (Electron) |
 | `tools/` | Tests and helpers |
 
-**Release:** change `version.txt`, `VERSION` in `web/game.js` and the version in `desktop/package.json`, write `docs/notes-<version>.md`, push to `main`. While `BETA` in `web/game.js` is true, every new version wipes the saves once and tells the player; set it to false when the beta ends. A push to `preview` builds and tests without releasing. Android signing needs the secrets `ANDROID_KEYSTORE_BASE64` and `ANDROID_KEYSTORE_PASS`.
+**Release:** change `version.txt`, `VERSION` in `web/game.js` and the version in `desktop/package.json`, write `docs/notes-<version>.md`, add an entry to `changelog.json` (Agora shows it), push to `main`. While `BETA` in `web/game.js` is true, every new version wipes the saves once and tells the player; set it to false when the beta ends. A push to `preview` builds and tests without releasing. Android signing needs the secrets `ANDROID_KEYSTORE_BASE64` and `ANDROID_KEYSTORE_PASS`.
 
 ## Credits
 - Pictures of the Earth: NASA Earth Observatory (Black Marble 2016, Blue Marble) and NASA GIBS (clouds)

@@ -1,0 +1,26 @@
+[
+  {
+    "version": "1.1.0",
+    "date": "2026-12-26",
+    "changes": [
+      "Legacy: every win opens one of 50 perks at random, taken from real biology and medicine. Put 4 on your DNA; they work for every strain",
+      "Detection: a yellow bar shows how close the doctors are to finding you, and why",
+      "Beta: every update erases progress until the beta ends"
+    ],
+    "changes_el": [
+      "Κληρονομιά: κάθε νίκη ανοίγει ένα τυχαίο από 50 perks, από την πραγματική βιολογία και ιατρική. Βάζεις 4 στο DNA και ισχύουν για όλα τα στελέχη",
+      "Ανίχνευση: μια κίτρινη μπάρα δείχνει πόσο κοντά είναι οι γιατροί να σε βρουν, και γιατί",
+      "Beta: κάθε ενημέρωση σβήνει την πρόοδο μέχρι να τελειώσει η beta"
+    ]
+  },
+  {
+    "version": "1.0.0",
+    "date": "2026-12-26",
+    "changes": [
+      "First release, for Android and Windows"
+    ],
+    "changes_el": [
+      "Πρώτη έκδοση, για Android και Windows"
+    ]
+  }
+]
