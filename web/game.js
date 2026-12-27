@@ -472,13 +472,17 @@ function guide() {
 }
 function endTip(off) { const el = $('#tip'); if (!tip) return; tip = null; el.hidden = true; $('#ring').hidden = true; if (off) store.set('guide', { off: 1 }); if (+el.dataset.go && !sheet && S && !S.over) setSpeed(+el.dataset.go); }
 $('#tip').onclick = e => { if (e.target.closest('#tipOk')) endTip(); else if (e.target.closest('#tipOff')) endTip(true); };
-function card() {
+let cardHold = 0;
+function card(tick) { if (tick && performance.now() < cardHold) return;
   const el = $('#card'), on = sel >= 0 && S; stage.classList.toggle('withcard', !!on); el.hidden = !on; if (!on) return; if (CITY.has(sel) && modern()) CITY.prep(sel); const c = C[sel], i = sel, w = v => (100 * v / c.p).toFixed(1) + '%', cl = climate(S, i);
   const g = k => { const v = S[k][i]; return `<span class="${v < 0 ? 'na' : v ? '' : 'no'}">${t(k)}<br>${t(v < 0 ? 'none' : v ? 'open' : 'shut').replace('δεν υπάρχουν', '–').replace('none', '–')}</span>`; };
   el.innerHTML = `<button class="x" aria-label="${t('close')}">${X}</button><h2>${esc(cn(i))}</h2><p>${num(c.p)} ${t('people')}<br>${t(cl)}, ${t(dryOf(S, i) ? 'dry' : 'wet')}. ${t(['poor', 'mid', 'rich'][wealth(S, i)])}.${season(i)}${S.react[i] && !(S.col?.[i] > 1) ? `<br>${t('react')}: <b style="color:var(--ink)">${t('r' + S.react[i])}</b>` : ''}</p>${S.col?.[i] ? `<div class="soc s${S.col[i]}"><b>${t('c' + S.col[i])}</b><span>${t('d' + S.col[i])}</span><i></i><i></i><i></i><i></i></div>` : ''}` + (S.start < 0 ? `<button class="red" id="hereB">${t('here')}</button>` :
     `<div class="bar" style="margin-top:6px"><i style="width:${w(S.D[i])};background:var(--dead)"></i><i style="width:${w(S.I[i])};background:var(--red)"></i><i style="width:${w(S.R[i])};background:var(--teal)"></i></div><div class="nums"><span>${t('infected')}<b>${num(S.I[i])}</b></span><span>${t('dead')}<b>${num(S.D[i])}</b></span><span>${t(S.R[i] > 1 ? 'cured' : 'healthy')}<b>${num(Math.max(0, c.p - S.I[i] - S.D[i]))}</b></span></div>` + (S.labs.includes(i) ? `<button class="lab" id="labB" ${S.dna < labCost(S) || S.I[i] < 1 ? 'disabled' : ''}>${t('breaklab')}: ${labCost(S)} DNA</button>${S.I[i] < 1 ? `<p>${t('labneed')}</p>` : ''}` : `<div class="gates">${g('air')}${g('sea')}${g('land')}</div>`) + (CITY.has(i) && modern() ? `<button class="soft" id="cityB">${CITY.name(i)} ${t('in3d')}</button>` : ''));
 }
+// the card is drawn again every moment: not while a finger is on it, or its buttons would miss the touch
+$('#card').addEventListener('pointerdown', () => { cardHold = performance.now() + 700; });
 $('#card').onclick = e => {
+  cardHold = 0;
   if (e.target.closest('.x')) { sel = -1; card(); dirty = true; }
   else if (e.target.closest('#hereB')) { S.start = sel; infect(S, sel, 1); S.tI = 1; pulses.push({ x: C[sel].x, y: C[sel].y, t: 0, c: '#ff5a4e', r: 60 }); newsT = 0; say(`${t('day')} 1: ${S.name}, ${cn(sel)}`, 'good'); sel = -1; card(); snd('pow'); dirty = true; setSpeed(1); }
   else if (e.target.closest('#cityB')) enterCity(sel);
@@ -632,7 +636,7 @@ function frame(now) {
   requestAnimationFrame(frame); if (S && !tip && now > guideT) { guideT = now + 400; guide(); } const dt = Math.min(.1, (now - last) / 1000); last = now; if (!S) return;
   if (speed && !sheet && !S.over) { acc += dt * speed * 2.2; while (acc >= 1 && !sheet && !S.over) { acc -= 1; step(S); if (S.ev.length) events(); }
     { const auto = perk(S, 'chemo'); for (let k = S.orbs.length - 1; k >= 0; k--) { const o = S.orbs[k]; o.t += dt; if (auto && o.t > 3) popOrb(o, true); else if (o.t > 12) S.orbs.splice(k, 1); } }
-    if (now - hudT > 300) { hudT = now; hud(); if (sel >= 0) card(); } if (now - saveT > 6000) { saveT = now; save(); achieve(); mood(); const d = S.tD / WORLD; if (S.tI > 1e6 && stats(S).sev > 0 && Math.random() < .4) play(Math.random() < .5 ? 's_cough1' : 's_cough2', .22 + Math.random() * .2); if (d > .3 && d < .7 && Math.random() < .35) play('s_whisper', .3 + d * .3); }
+    if (now - hudT > 300) { hudT = now; hud(); if (sel >= 0) card(true); } if (now - saveT > 6000) { saveT = now; save(); achieve(); mood(); const d = S.tD / WORLD; if (S.tI > 1e6 && stats(S).sev > 0 && Math.random() < .4) play(Math.random() < .5 ? 's_cough1' : 's_cough2', .22 + Math.random() * .2); if (d > .3 && d < .7 && Math.random() < .35) play('s_whisper', .3 + d * .3); }
     if (now > newsT && newsT) { if (now > newsT + 7000) headline(); else $('#news span').style.opacity = 0; } }
   else if (now > newsT && newsT) $('#news span').style.opacity = 0;
   if (sheet === 'evo') return; flight(dt); let under = 1; if (lock >= 0) { if (now - cityT > (low3() ? 40 : 15)) { cityT = now; seen = CITY.draw(now); } under = seen; } else if (seen < 1 || CITY.on) { CITY.draw(now); seen = 1; } if (under > 0 && (dirty || now - mapT > (V.z > 3 ? 45 : 90))) { dirty = false; mapT = now; drawMap(now); if (V.z > 9 && now - prepT > 500) { prepT = now; const n = nearCities(1)[0]; if (n && Math.hypot(n.x - V.x, n.y - V.y) * V.z < Math.max(W, H) * .5) CITY.prep(n.i); } } drawFx(now / 1000, acc);
