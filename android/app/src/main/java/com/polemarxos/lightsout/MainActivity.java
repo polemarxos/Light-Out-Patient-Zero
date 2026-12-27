@@ -27,7 +27,7 @@ public class MainActivity extends Activity {
         super.onCreate(state);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         if (Build.VERSION.SDK_INT >= 33) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(0, this::back);
-        if (BuildConfig.SELF_UPDATE) updater = new Updater(this);
+        if (BuildConfig.SELF_UPDATE) updater = Updater.of(this);
         start();
     }
 
@@ -95,5 +95,5 @@ public class MainActivity extends Activity {
     @Override public void onWindowFocusChanged(boolean has) { super.onWindowFocusChanged(has); if (has) full(); }
     @Override protected void onPause() { super.onPause(); web.onPause(); }
     @Override protected void onResume() { super.onResume(); web.onResume(); full(); if (updater != null) updater.check(); }
-    @Override protected void onDestroy() { if (updater != null) updater.close(); web.destroy(); super.onDestroy(); }
+    @Override protected void onDestroy() { if (updater != null) updater.close(this); web.destroy(); super.onDestroy(); }
 }

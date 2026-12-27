@@ -23,9 +23,15 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - env: { GH_TOKEN: "${{ github.token }}" }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.14.3" }
+      - env: { KEY: "${{ secrets.ANDROID_KEYSTORE_BASE64 }}", PASS: "${{ secrets.ANDROID_KEYSTORE_PASS }}" }
         run: |
-          gh run download 52099042079 -n old-android -D old
+          echo "$KEY" | tr -d ' \n\r' | base64 -d > android/app/release.keystore; export ANDROID_KEYSTORE_PASS="$(printf %s "$PASS" | tr -d ' \n\r')"
+          (cd android && gradle --no-daemon assembleDirectRelease -PtestVersion=0.0.1); rm -f android/app/release.keystore
+          mkdir -p old && cp android/app/build/outputs/apk/direct/release/app-direct-release.apk old/LightsOut-Android.apk
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2

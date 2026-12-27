@@ -11,4 +11,5 @@ i=0; while [ $i -lt 60 ]; do i=$((i+1)); sleep 10; L=$(adb logcat -d -s LightsOu
   case "$L" in *"status -1"*) adb exec-out screencap -p > shots/update-ask.png; adb shell uiautomator dump /sdcard/u.xml > /dev/null; B=$(adb shell cat /sdcard/u.xml | tr '>' '\n' | grep -i 'text="update"' | sed 's/.*bounds="\[\([0-9]*\),\([0-9]*\)\]\[\([0-9]*\),\([0-9]*\)\].*/\1 \2 \3 \4/'); set -- $B; [ -n "$4" ] && adb shell input tap $((($1+$3)/2)) $((($2+$4)/2));; esac
   [ "$(ver)" = "$WANT" ] && break; done
 adb logcat -d -s LightsOutUpdate > shots/update-log.txt; echo "now: $(ver)"; [ "$(ver)" = "$WANT" ] || exit 1
-adb shell am start -W -n $P/.MainActivity; sleep 30; adb exec-out screencap -p > shots/update-after.png; adb shell pidof $P
+sleep 20; adb logcat -c; adb shell am start -W -n $P/.MainActivity; sleep 30; adb exec-out screencap -p > shots/update-after.png
+adb logcat -d > shots/after-log.txt; adb shell pidof $P && exit 0; grep -E "lightsout|FATAL" shots/after-log.txt | tail -30; exit 1

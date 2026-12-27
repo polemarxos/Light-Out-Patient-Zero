@@ -31,10 +31,10 @@ async function portable() {
   }
   zip = to; set({ s: 'ready', v: f.versionName });
 }
-// a small script waits for the game to close, unpacks the new files over the old ones and opens the game again
+// a small script waits until the program file is free (the game has closed), unpacks the new files over the old ones and opens the game again
 function unpack(again) {
   const bat = path.join(app.getPath('userData'), 'update.cmd'), q = s => '"' + s.replace(/%/g, '%%') + '"';
-  fs.writeFileSync(bat, ['@echo on', 'chcp 65001 >nul', 'set n=0', ':wait', `"%SystemRoot%\\System32\\tasklist.exe" /FI "PID eq ${process.pid}" /NH | "%SystemRoot%\\System32\\find.exe" "${process.pid}" >nul`, 'if not errorlevel 1 (', '  ping -n 2 127.0.0.1 >nul', '  goto wait', ')', 'ping -n 3 127.0.0.1 >nul',
+  fs.writeFileSync(bat, ['@echo on', 'chcp 65001 >nul', 'set n=0', ':wait', `2>nul (call ) >>${q(process.execPath)}`, 'if errorlevel 1 (', '  ping -n 2 127.0.0.1 >nul', '  goto wait', ')', 'ping -n 3 127.0.0.1 >nul',
     ':put', `"%SystemRoot%\\System32\\tar.exe" -xf ${q(zip)} -C ${q(dir)}`, 'if not errorlevel 1 goto done', 'set /a n+=1', 'if %n% lss 8 (', '  ping -n 3 127.0.0.1 >nul', '  goto put', ')', 'goto open', ':done', `del ${q(zip)}`, ':open', again ? `start "" ${q(process.execPath)}` : 'rem', ''].join('\r\n'));
   zip = null; const out = fs.openSync(path.join(app.getPath('userData'), 'update-cmd.log'), 'w'); spawn(process.env.ComSpec || 'cmd.exe', ['/d', '/c', 'call', bat], { detached: true, stdio: ['ignore', out, out], windowsHide: true, cwd: app.getPath('userData') }).unref();
 }
