@@ -1,5 +1,17 @@
 [
   {
+    "version": "1.4.1",
+    "date": "2026-12-27",
+    "changes": [
+      "Places from the internet open much faster: the houses no longer wait for the photos of the map, and loading starts while you are still zooming in",
+      "A small sign shows that a place is being built"
+    ],
+    "changes_el": [
+      "Τα μέρη από το ίντερνετ ανοίγουν πολύ πιο γρήγορα: τα σπίτια δεν περιμένουν πια τις φωτογραφίες του χάρτη, και το φόρτωμα αρχίζει ενώ ακόμα ζουμάρεις",
+      "Μια μικρή ένδειξη δείχνει ότι στήνεται ένα μέρος"
+    ]
+  },
+  {
     "version": "1.4.0",
     "date": "2026-12-27",
     "changes": [
