@@ -493,7 +493,7 @@ $('#card').onclick = ev => {
   cardHold = 0; const e = { target: ev.target.closest('button') || press && document.getElementById(press) || ev.target }; press = null;
   if (e.target.closest('.x')) { sel = -1; card(); dirty = true; }
   else if (e.target.closest('#hereB')) { S.start = sel; infect(S, sel, 1); S.tI = 1; pulses.push({ x: C[sel].x, y: C[sel].y, t: 0, c: '#ff5a4e', r: 60 }); newsT = 0; say(`${t('day')} 1: ${S.name}, ${cn(sel)}`, 'good'); sel = -1; card(); snd('pow'); dirty = true; setSpeed(1); }
-  else if (e.target.closest('#cityB')) { if (CITY.of(sel).length) open('cities'); else enterCity(sel); }
+  else if (e.target.closest('#cityB')) { if (CITY.of(sel).length) { const v = speed; open('cities'); $('#sheet').dataset.v = v; } else enterCity(sel); }
   else if (e.target.closest('#labB')) { const i = sel; if (breakLab(S, i)) { snd('lab'); pulses.push({ x: C[i].x, y: C[i].y, t: 0, c: '#2fd0ac' }); newsT = 0; say(L ? `AEGIS lab in ${cn(i)} is contaminated. Cure −3%` : `Μολύνθηκε το εργαστήριο της AEGIS: ${cn(i)}. Θεραπεία −3%`, 'good'); card(); hud(); } }
 };
 function hud() { if (S && bus.a && !bus.c && (S.sung || 0) < (S.tD / WORLD >= .85 ? 2 : S.tD / WORLD >= .7 ? 1 : 0)) mood();
@@ -591,7 +591,7 @@ app.addEventListener('click', e => {
   else if (q('#giftYes')) { const id = S.gift; S.gift = S.gifts?.shift() || null; if (wear(id)) { snd('buy'); open('end'); } else { leg = id; open('leg'); } }
   else if (q('#swapB')) { if (swap(S)) { snd('card'); render(); save(); } }
   else if (q('#guideB')) { store.set('guide', {}); b = q('#guideB'); b.textContent = t('guideon'); b.disabled = true; }
-  else if (b = q('[data-city]')) { const i = +b.dataset.city; closeSheet(); enterCity(i); }
+  else if (b = q('[data-city]')) { const i = +b.dataset.city; closeSheet(); setSpeed(+$('#sheet').dataset.v || 0); enterCity(i); }
   else if (b = q('[data-bk]')) { bookT = b.dataset.bk; render(); } else if (q('#bookB2')) { bookT = S.type; open('book'); } else if (q('#achB2')) open('ach'); else if (q('#gfxB')) { store.set('gfx', low3() ? 'high' : 'low'); HD.set(!low3()); dirty = true; render(); } else if (q('#musB')) { muteM = !muteM; store.set('muteM', muteM); audio(); mood(); render(); }
   else if (q('#fireB')) { sheet = null; $('#sheet').hidden = true; fire(-1); if (S.over) open('end'); }
   else if (q('#sndB')) { mute = !mute; store.set('mute', mute); render(); }
