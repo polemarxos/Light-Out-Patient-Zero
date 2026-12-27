@@ -45,7 +45,25 @@ function stats(S) {
   return S.st = s;
 }
 const costOf = (S, n) => Math.max(1, Math.round((n.cost * 1.2 + S.bought * .6) * (has(S, 'cheap') ? .85 : 1)));
-const labCost = S => Math.max(2, Math.round((6 + S.broke * 2) * (has(S, 'mole') ? .5 : 1)));
+// AEGIS labs. Each has one job: what it does while it works, and what happens when its bar is full (then it starts again)
+const LABS = {
+  vac: { ic: 'syr', c: '#2fd0ac', res: .18, days: 110, n: 'Εμβόλιο|Vaccine', d: 'Θεραπεία 18% πιο γρήγορη.|Cure 18% faster.', e: 'θεραπεία +4%|cure +4%' },
+  drug: { ic: 'pill', c: '#ff8fb0', res: .08, days: 95, n: 'Φάρμακα|Medicines', d: 'Λιγότεροι θάνατοι σε όλο τον κόσμο: −10%.|Fewer deaths all over the world: −10%.', e: 'για 30 μέρες σχεδόν οι μισοί θάνατοι|for 30 days almost half the deaths' },
+  trace: { ic: 'eye', c: '#ffc14d', res: .08, days: 70, n: 'Ιχνηλάτηση|Contact tracing', d: 'Εδώ και στους γείτονες απλώνεσαι 25% πιο αργά.|Here and next door you spread 25% slower.', e: 'οι γείτονες κλείνουν τα σύνορα|the neighbours close their borders' },
+  guard: { ic: 'lock', c: '#7db8ff', res: .08, days: 80, n: 'Φύλαξη συνόρων|Border control', d: 'Ετοιμάζει ελέγχους στα μεγάλα αεροδρόμια και λιμάνια.|It prepares checks at the big airports and ports.', e: 'τρεις χώρες κλείνουν αεροδρόμια και λιμάνια|three countries close airports and ports' } };
+const LEAK = 18; // days that a quiet leak needs
+const labOf = (S, i) => (S.lab ||= {})[i] ||= { k: 'vac', p: 0, leak: 0 }; // games of older versions have labs without a job
+const leakCost = S => Math.max(1, Math.round(labCost(S) * .6));
+function openLab(S, i) { const n = {}; for (const j of S.labs) n[labOf(S, j).k] = (n[labOf(S, j).k] || 0) + 1; const K = Object.keys(LABS), k = K[pickW(K.length, q => (q ? 1 : 1.3) / (1 + 3 * (n[K[q]] || 0)))]; S.labs.push(i); (S.lab ||= {})[i] = { k, p: 0, leak: 0 }; S.ev.push({ k: 'lab', i, w: k }); }
+function leakLab(S, i) { const L = labOf(S, i); if (!S.labs.includes(i) || L.leak || S.dna < leakCost(S) || S.I[i] < 1) return false; S.dna -= leakCost(S); S.broke++; L.leak = 1; return true; }
+function labDone(S, i, k) {
+  if (k === 'vac') S.cure = Math.min(99, S.cure + 4); else if (k === 'drug') S.relief = S.day + 30;
+  else if (k === 'trace') { for (const j of [i, ...C[i].nb]) if (S.land[j] === 1 && S.col[j] !== 2 && !S.fell[j]) shut(S, j, 'land'); }
+  else for (const j of C.map((c, j) => j).filter(j => S.air[j] === 1 && !S.fell[j] && S.col[j] !== 2).sort((a, b) => C[b].traffic - C[a].traffic).slice(0, 3)) for (const g of ['air', 'sea']) if (S[g][j] === 1) shut(S, j, g);
+  S.ev.push({ k: 'labdone', i, w: k });
+}
+function workLabs(S) { for (const i of S.labs.slice()) { const L = labOf(S, i); if (L.leak) { if (S.I[i] < 1) L.leak = 0; else if (++L.leak > LEAK) { dropLab(S, i, 1); S.ev.push({ k: 'leak', i }); continue; } } if (S.cure >= 100) continue; L.p += (1 - .7 * S.I[i] / C[i].p) / LABS[L.k].days; if (L.p >= 1) { L.p = 0; labDone(S, i, L.k); } } }
+const labCost = S => Math.max(2, Math.round((7 + S.broke * 2) * (has(S, 'mole') ? .5 : 1)));
 const canBuy = (S, n) => !S.has[n.id] && (!n.prev || S.has[n.prev]) && S.dna >= costOf(S, n);
 const formOf = S => { const n = Object.keys(S.has).length; return n < 6 ? 1 : n < 12 ? 2 : 3; };
 
@@ -69,10 +87,10 @@ function pop(S, id) {
   return o;
 }
 function breakLab(S, i) { if (S.dna < labCost(S) || S.I[i] < 1 || !S.labs.includes(i)) return false; S.dna -= labCost(S); S.broke++; dropLab(S, i); return true; }
-function dropLab(S, i) { S.labs = S.labs.filter(x => x !== i); S.cure = Math.max(0, S.cure - 3); S.labDay = S.day; }
+function dropLab(S, i, n = 3) { S.labs = S.labs.filter(x => x !== i); if (S.lab) delete S.lab[i]; S.cure = Math.max(0, S.cure - n); S.labDay = S.day; }
 function takeCard(S, id) {
   S.cards.push(id); S.offer = null; stats(S);
-  if (id === 'loot') S.dna += 12; if (id === 'wave') burst(S, 7); if (id === 'rush') S.cure = Math.min(99, S.cure + 10); if (id === 'mole') S.labs = [];
+  if (id === 'loot') S.dna += 12; if (id === 'wave') burst(S, 7); if (id === 'rush') S.cure = Math.min(99, S.cure + 10); if (id === 'mole') { S.labs = []; S.lab = {}; }
   if (id === 'riot') for (let i = 0; i < NC; i++) if (rnd() < .5) { openUp(S, i); S.stance[i] *= 1.35; }
 }
 function openUp(S, i) { for (const k of ['air', 'sea', 'land']) if (S[k][i] === 0) S[k][i] = 1; }
@@ -98,7 +116,7 @@ function beta(S, i, s) {
   if (w === 2) m *= Math.min(1.05, .42 + s.rich); else if (w === 1) m *= Math.min(1.05, .8 + s.rich * .4); else m *= 1.05 + s.poor;
   m *= 1 + SEASON[S.type] * cold(S, i);
   if (s.z) { const z = s.z, k = cold(S, i), on = [cl, dryOf(S, i) ? 'dry' : 'wet', ['poor', 'mid', 'rich'][w], k > .3 && 'winter', k < -.3 && 'summer', S.col && S.col[i] === 2 && 'riot', c.p > 5e7 && 'big', cl === 'hot' && w === 0 && 'hotpoor']; for (const q of on) if (q && z[q]) m *= z[q]; }
-  if (S.labs.includes(i)) m *= .6; const co = S.col ? S.col[i] : 0; if (co === 2) m *= 1.08; else if (co === 3) m *= .85; const re = co === 2 || co === 4 ? 0 : S.react[i]; if (re === 1) m *= .72; else if (re === 2 && !S.has.mask) m *= .84; else if (re === 3) m *= 1.06; else if (re === 4) m *= .92; if (s.feed) m *= 1 + s.feed * S.cure / 100;
+  if (s.slowed?.has(i)) m *= .75; if (S.labs.includes(i)) m *= .80; const co = S.col ? S.col[i] : 0; if (co === 2) m *= 1.08; else if (co === 3) m *= .85; const re = co === 2 || co === 4 ? 0 : S.react[i]; if (re === 1) m *= .72; else if (re === 2 && !S.has.mask) m *= .84; else if (re === 3) m *= 1.06; else if (re === 4) m *= .92; if (s.feed) m *= 1 + s.feed * S.cure / 100;
   if (s.net && c.nb.length) { let q = 0; for (const j of c.nb) q += (S.I[j] + S.D[j]) / C[j].p; m *= 1 + s.net * Math.min(1, q / Math.min(3, c.nb.length)); }
   return (.034 + s.inf * .0068) * s.mul * m * (1 - .35 * S.al[i]);
 }
@@ -124,7 +142,8 @@ function step(S) {
   if (S.pw < 1) S.pw = Math.min(1, S.pw + 1 / powerCd(S)); if (S.pw >= 1 && !S.told && !G.pw.once) { S.told = 1; S.ev.push({ k: 'ready' }); }
   if (hatch) S.ev.push({ k: 'hatch' });
   if (S.day === 1 && perk(S, 'market')) infect(S, S.start, 9); if ((S.day === 20 && perk(S, 'spill')) || (S.day % 60 === 0 && perk(S, 'malaria'))) burst(S, 1);
-  const late = (S.tI + S.tD) / WORLD > .5 ? s.letLate : 1;
+  s.slowed = null; let drugs = 0; for (const i of S.labs) { const k = labOf(S, i).k; if (k === 'trace') { s.slowed ||= new Set(); s.slowed.add(i); C[i].nb.forEach(j => s.slowed.add(j)); } if (k === 'drug') drugs++; }
+  const late = ((S.tI + S.tD) / WORLD > .5 ? s.letLate : 1) * Math.max(.7, 1 - .1 * drugs) * (S.relief > S.day ? .6 : 1);
   for (let i = 0; i < NC; i++) {
     const c = C[i], P = c.p; let inf = S.I[i];
     if (S.R[i] > 0) { let b = 0; if (s.reinf) b += S.R[i] * s.reinf; if (b) S.R[i] = Math.max(0, S.R[i] - b); if (s.relapse && rnd() < .3) { const q = S.R[i] * s.relapse; S.R[i] -= q; inf += q; } }
@@ -163,12 +182,12 @@ function step(S) {
     if (sum > 0) { S.rate = add; const got = Math.min(add, 1 - S.det); part.forEach((v, k) => S.why[k] += got * v / (part[0] + part[1] + part[2])); S.det = Math.min(1, S.det + add); if (S.det > .9999) { S.det = 1; S.seen = S.day; S.ev.push({ k: 'seen' }); } } } }
   S.alarm = S.seen ? clamp((s.show / 60) * Math.pow(touched, .22) + Math.pow(D / WORLD, .3) * .9 + Math.min(.22, (S.day - S.seen) * .0005) + (S.cure > 60 ? .1 : 0), 0, 1) * df.aware : 0;
   if (S.seen && S.cure < 100 && S.hold < S.day) {
-    const before = S.cure; S.cure = Math.min(100, S.cure + (research / BRAINS) * 1.85 * df.cure * s.slowMul * (S.cure > 75 ? s.end : 1) * (1 + S.labs.length * .12));
+    const before = S.cure; S.cure = Math.min(100, S.cure + (research / BRAINS) * 1.85 * df.cure * s.slowMul * (S.cure > 75 ? s.end : 1) * (1 + S.labs.reduce((a, i) => a + LABS[labOf(S, i).k].res, 0)));
     for (const m of [25, 50, 75]) if (before < m && S.cure >= m) S.ev.push({ k: 'cure', m }); if (S.cure >= 100) S.ev.push({ k: 'cured' });
-    if (S.alarm > .12 && S.labs.length < 3 + S.diff * 2 && S.day - S.labDay > 34 - S.diff * 6) { S.labDay = S.day; const i = pickW(NC, i => S.labs.includes(i) || S.D[i] > C[i].p * .3 || S.I[i] < 1 ? 0 : C[i].brain); if (i >= 0) { S.labs.push(i); S.ev.push({ k: 'lab', i }); } }
+    if (S.alarm > .12 && S.labs.length < 3 + S.diff * 2 && S.day - S.labDay > 34 - S.diff * 6) { S.labDay = S.day; const i = pickW(NC, i => S.labs.includes(i) || S.D[i] > C[i].p * .3 || S.I[i] < 1 ? 0 : C[i].brain); if (i >= 0) openLab(S, i); }
     if (rnd() < .035 && S.cure > 2) { const i = pickW(NC, i => S.D[i] > C[i].p * .5 ? 0 : C[i].brain * S.al[i]); if (i >= 0) orb(S, i, 'cure', 1); }
   }
-  S.labs = S.labs.filter(i => S.D[i] < C[i].p * .6);
+  workLabs(S); for (const i of S.labs) if (S.D[i] >= C[i].p * .6) { S.labs = S.labs.filter(x => x !== i); if (S.lab) delete S.lab[i]; }
   if (s.sab) for (const i of S.labs) if (S.I[i] > C[i].p * .1 && rnd() < s.sab) { dropLab(S, i); S.ev.push({ k: 'sab', i }); break; }
   // planes and ships
   const go = (kind, p, days, mul) => {

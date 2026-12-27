@@ -1,0 +1,2 @@
+const {Aedes}=require('aedes');const net=require('net'),http=require('http'),ws=require('ws');
+(async()=>{const a=Aedes.createBroker?await Aedes.createBroker():new Aedes();net.createServer(a.handle).listen(18840);const h=http.createServer();new ws.WebSocketServer({server:h,handleProtocols:()=>'mqtt'}).on('connection',(c,q)=>a.handle(ws.createWebSocketStream(c),q));h.listen(18841);console.log('up')})()

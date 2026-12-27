@@ -59,7 +59,7 @@ const GUIDE = [
   ['power', 'Η δύναμη του στελέχους σου είναι έτοιμη. Πάτα το στρογγυλό κουμπί για να τη χρησιμοποιήσεις.|The power of your strain is ready. Tap the round button to use it.'],
   ['det', 'Η κίτρινη μπάρα δείχνει πόσο κοντά είναι οι γιατροί να σε ανακαλύψουν. Συμπτώματα, πλήθος μολυσμένων και θάνατοι την ανεβάζουν. Πάτα την για να δεις γιατί.|The yellow bar shows how close the doctors are to finding you. Symptoms, large numbers of infected and deaths push it up. Tap it to see why.'],
   ['seen', 'Σε ανακάλυψαν. Από τώρα τρέχει η θεραπεία, η πράσινη μπάρα. Αν φτάσει το 100%, έχασες.|They have found you. The cure is now running: the green bar. If it reaches 100%, you lose.'],
-  ['lab', 'Η AEGIS άνοιξε εργαστήριο. Επιταχύνει τη θεραπεία. Πάτα το φιαλίδιο για να το μολύνεις, αν η χώρα έχει κρούσματα.|AEGIS has opened a lab. It speeds up the cure. Tap the flask to infect it, if the country has cases.'],
+  ['lab', 'Η AEGIS άνοιξε εργαστήριο. Η εικόνα δείχνει τη δουλειά του και ο κύκλος πότε την τελειώνει. Πάτα το για να το χαλάσεις πριν γεμίσει.|AEGIS has opened a lab. The picture shows its job, and the ring shows when it finishes. Tap it to wreck it before the ring is full.'],
   ['kill', 'Έφτασες σχεδόν παντού. Τώρα πάρε ιδιότητες με θνησιμότητα. Κερδίζεις μόνο αν δεν μείνει κανείς.|You have reached almost everywhere. Now take traits with lethality. You win only when nobody is left.']
 ].map(([id, s]) => ({ id, s: tr(s) }));
 ZERO.forEach(z => { z.n = tr(z.n); z.d = tr(z.d); z.b = tr(z.b); });

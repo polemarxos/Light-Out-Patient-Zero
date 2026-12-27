@@ -8,3 +8,5 @@ local.properties
 *signing kit*
 android/app/src/main/assets/
 desktop/web/
+cloud.key
+*CLOUD_KEY*
