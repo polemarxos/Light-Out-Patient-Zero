@@ -11,6 +11,8 @@ id lightscloud >/dev/null 2>&1 || useradd -r -s /usr/sbin/nologin -d /var/lib/li
 mkdir -p /opt/lights-cloud /var/lib/lights-cloud
 curl -fsSL "$SRC" -o /opt/lights-cloud/new.js; "$N" --check /opt/lights-cloud/new.js; mv /opt/lights-cloud/new.js /opt/lights-cloud/lights_cloud.js
 chown -R lightscloud:lightscloud /var/lib/lights-cloud; chmod 700 /var/lib/lights-cloud
+# Node is started through a small file, so backup tools that follow the service do not take the whole of Node along
+printf '#!/bin/sh\nexec "%s" /opt/lights-cloud/lights_cloud.js run\n' "$N" > /opt/lights-cloud/run; chmod 755 /opt/lights-cloud/run
 cat > /usr/local/bin/lights-cloud <<W
 #!/bin/sh
 # lights-cloud (what is kept) · lights-cloud key · lights-cloud newkey · lights-cloud dropold
@@ -26,7 +28,7 @@ After=network.target mosquitto-bg.service
 StartLimitIntervalSec=0
 [Service]
 User=lightscloud
-ExecStart=$N /opt/lights-cloud/lights_cloud.js run
+ExecStart=/opt/lights-cloud/run
 Restart=always
 RestartSec=5
 NoNewPrivileges=true

@@ -27,43 +27,15 @@ def save(n,x,br=80):
     x=x/max(1,np.abs(x).max()/.93);x=np.concatenate([x,np.zeros(400)]);subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-c:a','libmp3lame','-b:a',f'{br}k',OUT+n+'.mp3'],input=x.astype(np.float32).tobytes(),check=True);print(f'{n:12}{len(x)/SR:5.2f}s peak {np.abs(x).max():.2f} rms {20*np.log10(np.sqrt((x*x).mean())+1e-9):6.1f}')
 soft=lambda p,d,lo=120,hi=4200,k=1,at=None:lev(flt(cut(pitch(rd(p),k),d,at),lo,hi),-15)
 # ---- the sound of what the picture shows: soft, short, never the same twice
-G={
- 'flesh':[('w:slime_09',.5,.95),('w:slime_15',.45,.9),('w:slime_16',.4,.95)],
- 'gut':[('c:burble_01',.6,.85),('c:burble_02',.55,.85),('c2:slime_08',.5,.9)],
- 'breath':[('c:breath',.65,.9),('c2:breath_02',.4,.8)],
- 'bug':[('c:bug_01',.4,.95),('c2:bug_06',.4,.9),('c2:bug_10',.38,.95)],
- 'drop':[('s:plop_01',.28,1),('s:plop_02',.3,1),('w:bubble_01',.5,1),('w:bubble_02',.36,1.1)],
- 'glass':[('s2:sfx100v2_glass_01',.34,.8),('s:glass_02',.36,.8),('b:bfh1_glass_hit_01',.3,.6)],
- 'cloth':[('kr:cloth1',.5,1.4),('kr:cloth4',.38,1.2),('kr:handleSmallLeather',.32,1.2)],
- 'leaf':[('s:paper_01',.4,.8),('s:paper_02',.45,.9),('kr:bookFlip2',.4,.75)],
- 'mud':[('mud:mud_14',.42,1),('mud:mud_13',.34,1),('mud:mud_08',.3,1)],
- 'bone':[('ka:bones_down',.32,.9),('r:item_wood_02',.26,.9),('kr:chop',.22,1)],
- 'metal':[('r:lock_02',.3,.8),('kr:metalClick',.34,.8),('s:key_open_02',.32,.7)],
- 'pills':[('pill:*Multivitamin - Shake 2',.36,.9),('pill:*Glucosamine - Shake 1',.26,.9),('pill:*Glucosamine - Roll 2',.5,.9)],
- 'ice':[('b:bfh1_glass_falling_01',.42,.6),('r:item_gem_03',.28,.8),('b:bfh1_glass_falling_04',.5,.6)],
- 'steps':[('kr:footstep00',.25,1.2),('kr:footstep03',.26,1.1),('ki:footstep_snow_001',.3,1.4)],
- 'air':[('air:*Twirl Smol 1',.6,1),('air:*Swish 2',.4,.9),('air:*Gentle Swish',.4,.9)],
- 'splash':[('w:splash_02',.6,.9),('w:splash_11',.6,.9),('w:splash_12',.5,.9)],
- 'bite':[('c:eat_01',.45,.85),('c:eat_02',.36,1.1)],
- 'fire':[('r:spell_fire_07',.55,1.3),('r:spell_fire_05',.6,1.1)],
- 'blade':[('kr:drawKnife3',.4,1),('kr:knifeSlice',.45,.6)],
- 'rat':[('c:bug_04',.4,1.05),('c2:bug_08',.33,.9)],
-}
-for g,l in G.items():
-    for i,(p,d,k) in enumerate(l):save(f'n_{g}{i}',soft(p,d,k=k))
-# the heart: valve one, valve two
 th=lambda p,k:flt(cut(pitch(rd(p),k),.2),70,900)
-for i,(a,b) in enumerate((('ki:impactSoft_heavy_000','ki:impactSoft_heavy_004'),('ki:impactSoft_heavy_002','ki:impactSoft_heavy_001'))):
-    wet=flt(cut(rd('mud:mud_18'),.18),90,1200);x=mix(.62,(lev(th(a,2.0),-13),0,1),(lev(wet,-17),.0,.8),(lev(th(b,2.6),-15),.27,.9),(lev(wet,-22),.27,.7));save(f'n_beat{i}',lev(x,-13))
 # ---- what the hand does
 for i,(p,k) in enumerate((('w:bubble_01',1.25),('s:plop_01',1.05),('w:bubble_02',1.5),('s:plop_02',1.25))): # the red bubble: a skin that gives, wet inside
     save(f't_dna{i}',lev(mix(.42,(soft(p,.34,k=k,hi=5000),0,1),(soft('w:slime_%02d'%(6,13,15,16)[i],.26,k=1.15,hi=4500),.03,.55)),-11))
 for i,p in enumerate(('s:glass_02','s2:sfx100v2_glass_01')):save(f't_cure{i}',lev(room(mix(.4,(soft('s:plop_02',.3,k=.9),0,1),(soft(p,.34,k=.9,hi=5000),.02,.5)),.35,.18),-12))
 save('t_lab',lev(room(mix(1.5,(lev(cut(rd('b:bfh1_glass_breaking_01'),.75),-11),0,1),(lev(cut(rd('b:bfh1_glass_falling_02'),.8),-15),.22,.8),(lev(cut(rd('b:bfh1_glass_falling_04'),.55),-17),.52,.7),(lev(cut(rd('w:splash_02'),.7),-14),.12,.9)),.5,.2,200,6000),-10),96)
 save('t_flask',lev(room(mix(.5,(soft('b:bfh1_glass_hit_02',.32,k=.62,hi=4500),0,1)),.3,.15),-14))
-# evolve: flesh gives way and something new settles
-for i,(a,b) in enumerate((('w:slime_09','c2:slime_04'),('r:creature_slime_02','w:slime_15'),('c2:slime_02','r:creature_slime_01'))):
-    save(f't_buy{i}',lev(room(mix(1.05,(soft(a,.6,k=.72,hi=5200),0,1),(soft(b,.55,k=.8,hi=5200),.26,.9),(lev(th('ki:impactSoft_heavy_003',1.9),-14),.40,.9)),.35,.14),-11.5),88)
+# evolve: one plain, soft touch, always the same
+save('t_buy',lev(room(mix(.4,(soft('s:plop_01',.28,k=.82,hi=2600),0,1),(lev(th('ki:impactSoft_heavy_003',2.2),-17),0,.7)),.18,.08,200,2500),-15))
 save('t_pow',lev(room(mix(2.2,(lev(flt(cut(rd('air:*Twirl 2')[::-1],.7),120,5000),-14),0,1),(lev(cut(pitch(rd('s2:sfx100v2_thunder_01'),2.1),1.6),-10),.45,1),(soft('w:slime_09',.6,k=.6),.42,.6)),.8,.25,120,4000),-9.5),96)
 save('t_card',lev(mix(.62,(soft('kr:bookFlip1',.5,k=.85,hi=5500),0,1),(soft('kr:bookPlace2',.3,hi=3000),.2,.9)),-14))
 for i,(p,k) in enumerate((('kr:bookPlace1',1.15),('kr:bookPlace3',1.05),('ki:footstep_carpet_001',1.2))):save(f't_tap{i}',lev(flt(cut(pitch(rd(p),k),.10),110,2000),-20)) # a button: a fingertip on leather
