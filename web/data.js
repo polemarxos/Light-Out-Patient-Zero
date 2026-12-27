@@ -16,7 +16,7 @@ const T = Object.fromEntries(Object.entries({
 const FX = { air: 'Αεροπλάνα|Planes', sea: 'Πλοία|Ships', land: 'Από σύνορα|Across borders', cold: 'Ψυχρές χώρες|Cold countries', hot: 'Ζεστές χώρες|Hot countries', dry: 'Ξηρές χώρες|Dry countries', wet: 'Υγρές χώρες|Humid countries', rich: 'Πλούσιες χώρες|Wealthy countries', poor: 'Φτωχές χώρες|Poor countries', net: 'Από μολυσμένους γείτονες|From infected neighbours', feed: 'Όσο προχωρά η θεραπεία|As the cure advances' };
 const FXS = { slow: v => `Θεραπεία ${v}% πιο αργή|Cure ${v}% slower`, hide: v => `Φαίνεται ${100 - v}% λιγότερο|Looks ${100 - v}% milder`, ctrl: v => `Έρευνα −${v}% όπου απλώνεσαι|Research −${v}% where you spread` };
 
-const DIFF = [{ off: 1, n: 'Ήρεμη|Calm', cure: .5, aware: .8, dna: 1, s: 1 }, { n: 'Κανονική|Normal', cure: .7, aware: 1, dna: 1, s: 2 }, { n: 'Βάναυση|Brutal', cure: 1.85, aware: 1.12, dna: .97, s: 3 }];
+const DIFF = [{ off: 1, n: 'Ήρεμη|Calm', cure: .5, aware: .8, dna: 1, s: 1 }, { n: 'Κανονική|Normal', cure: .67, aware: 1, dna: 1, s: 2 }, { n: 'Βάναυση|Brutal', cure: 1.77, aware: 1.12, dna: .97, s: 3 }];
 const SCENS = {
   std: { ic: 'plane', n: 'Κανονικός κόσμος|Normal world', d: 'Ο κόσμος όπως τον ξέρεις.|The world as you know it.', x: 1 },
   ice: { ic: 'ice', n: 'Εποχή των παγετώνων|Ice age', d: 'Όλες οι χώρες είναι ψυχρές.|Every country is cold.', x: 1.15 },
