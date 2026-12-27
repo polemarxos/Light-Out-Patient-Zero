@@ -7,6 +7,8 @@ ver() { adb shell dumpsys package $P | grep versionName | head -1 | sed 's/.*=//
 adb logcat -c; adb shell am start -W -n $P/.MainActivity; echo "old: $(ver)"
 S=$(adb shell wm size | tail -1 | sed 's/.*: //' | tr -d '\r'); W=$(echo $S | cut -dx -f2); H=$(echo $S | cut -dx -f1)
 i=0; while [ $i -lt 60 ]; do i=$((i+1)); sleep 10; L=$(adb logcat -d -s LightsOutUpdate | tail -1); echo "$L"
+  # a slow emulator puts "Pixel Launcher isn't responding" on top of the game and it takes the taps
+  adb shell dumpsys window | grep -q "Application Not Responding" && { adb shell am force-stop com.google.android.apps.nexuslauncher; adb shell input keyevent 111; sleep 2; }
   case "$L" in *" new "*|*" ready "*) adb exec-out screencap -p > shots/update-$i.png; adb shell input tap $((W * 50 / 100)) $((H * 8 / 100));; esac
   case "$L" in *"status -1"*) adb exec-out screencap -p > shots/update-ask.png; adb shell uiautomator dump /sdcard/u.xml > /dev/null; B=$(adb shell cat /sdcard/u.xml | tr '>' '\n' | grep -i 'text="update"' | sed 's/.*bounds="\[\([0-9]*\),\([0-9]*\)\]\[\([0-9]*\),\([0-9]*\)\].*/\1 \2 \3 \4/'); set -- $B; [ -n "$4" ] && adb shell input tap $((($1+$3)/2)) $((($2+$4)/2));; esac
   [ "$(ver)" = "$WANT" ] && break; done
