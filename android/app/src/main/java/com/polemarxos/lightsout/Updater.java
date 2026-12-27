@@ -78,7 +78,7 @@ public final class Updater {
         if (busy || System.currentTimeMillis() - checked < 3 * 3600_000L) return;
         checked = System.currentTimeMillis();
         run(() -> {
-            JSONObject j = new JSONObject(text(FEED));
+            JSONObject j = null; for (int go = 0; j == null; go++) try { j = new JSONObject(text(FEED)); } catch (Exception e) { if (go >= 4) throw e; Log.w(TAG, "feed: " + e); Thread.sleep(5000L << go); } // GitHub sometimes says no for a moment
             if (j.getLong("versionCode") <= BuildConfig.VERSION_CODE) { file().delete(); set("none"); return; }
             if (!version.equals(j.getString("versionName"))) percent = 0;
             version = j.getString("versionName"); apk = j.getString("apk"); sha = j.optString("sha256"); size = j.optLong("size");

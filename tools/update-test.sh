@@ -7,6 +7,8 @@ ver() { adb shell dumpsys package $P | grep versionName | head -1 | sed 's/.*=//
 adb logcat -c; adb shell am start -W -n $P/.MainActivity; echo "old: $(ver)"
 S=$(adb shell wm size | tail -1 | sed 's/.*: //' | tr -d '\r'); W=$(echo $S | cut -dx -f2); H=$(echo $S | cut -dx -f1)
 i=0; while [ $i -lt 60 ]; do i=$((i+1)); sleep 10; L=$(adb logcat -d -s LightsOutUpdate | tail -1); echo "$L"
+  # GitHub sometimes refuses the feed for a moment: the player would open the game again
+  case "$L" in *" at "*|"") [ $((i % 9)) = 0 ] && { adb shell am force-stop $P; adb shell am start -n $P/.MainActivity; };; esac
   # a slow emulator puts "Pixel Launcher isn't responding" on top of the game and it takes the taps
   adb shell dumpsys window | grep -q "Application Not Responding" && { adb shell am force-stop com.google.android.apps.nexuslauncher; adb shell input keyevent 111; sleep 2; }
   case "$L" in *" new "*|*" ready "*) adb exec-out screencap -p > shots/update-$i.png; adb shell input tap $((W * 50 / 100)) $((H * 8 / 100));; esac
