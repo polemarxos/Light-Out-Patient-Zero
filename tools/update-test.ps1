@@ -16,12 +16,12 @@ function Try-It($exe, $kind) {
     Start-Sleep 5; $v = if (Test-Path $exe) { (Get-Item $exe).VersionInfo.ProductVersion } else { "-" }
     if ($v -like "$Want*") {
       Start-Sleep 25; $p = Get-Process -Name $name -ErrorAction SilentlyContinue
-      Get-ChildItem "$env:APPDATA" -Filter "lights*" ; Get-ChildItem "$env:APPDATA" -Recurse -Filter update.log -ErrorAction SilentlyContinue | Get-Content
+      Get-ChildItem "$env:APPDATA" -Filter "lights*" ; Get-ChildItem "$env:APPDATA" -Recurse -Filter update*.log -ErrorAction SilentlyContinue | Get-Content
       if (-not $p) { throw "$kind : it changed to $v but did not open again" }
       Write-Host "$kind : now $v, and it opened again"; $p | Stop-Process -Force; Start-Sleep 5; return
     }
   }
-  Get-ChildItem "$env:APPDATA" -Recurse -Filter update.log -ErrorAction SilentlyContinue | Get-Content; throw "$kind : still $v"
+  Get-ChildItem "$env:APPDATA" -Recurse -Filter update*.log -ErrorAction SilentlyContinue | Get-Content; throw "$kind : still $v"
 }
 Expand-Archive old\LightsOut-Windows-Portable.zip portable -Force; Try-It "$pwd\portable\$name.exe" "portable"
 Start-Process old\LightsOut-Windows-Setup.exe -ArgumentList "/S" -Wait; Start-Sleep 5

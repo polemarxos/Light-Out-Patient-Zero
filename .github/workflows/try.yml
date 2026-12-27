@@ -1,0 +1,35 @@
+name: Try the update
+on: { push: { branches: [try-update] } }
+jobs:
+  win:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - working-directory: desktop
+        env: { CSC_IDENTITY_AUTO_DISCOVERY: "false" }
+        shell: pwsh
+        run: |
+          npm ci
+          New-Item -ItemType Directory -Force web | Out-Null; "<body>small test page</body>" | Set-Content web/index.html
+          npx electron-builder --win --publish never "-c.directories.output=../new"
+          npx electron-builder --win --publish never "-c.extraMetadata.version=0.0.1" "-c.directories.output=../old"
+      - shell: pwsh
+        run: ./tools/update-test.ps1 -Want 1.2.0
+  droid:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh run download 52099042079 -n old-android -D old
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with: { api-level: 34, target: google_apis, arch: x86_64, profile: pixel_6, ram-size: 4096M, disk-size: 8G, emulator-options: -no-window -gpu swangle_indirect -noaudio -no-boot-anim, script: sh tools/update-test.sh 1.1.1 }
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: update-android, path: shots/ }
