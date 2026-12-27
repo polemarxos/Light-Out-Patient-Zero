@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.4.2",
+    "date": "2026-12-28",
+    "changes": [
+      "Houses no longer hide Patient Zero or the street: the camera finds the open side and looks over the roofs"
+    ],
+    "changes_el": [
+      "Τα σπίτια δεν κρύβουν πια τον Patient Zero ούτε τον δρόμο: η κάμερα βρίσκει την ανοιχτή πλευρά και κοιτάει πάνω από τις στέγες"
+    ]
+  },
+  {
     "version": "1.4.1",
     "date": "2026-12-27",
     "changes": [
