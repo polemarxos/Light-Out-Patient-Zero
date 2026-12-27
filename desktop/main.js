@@ -15,7 +15,7 @@ function open() {
   });
   Menu.setApplicationMenu(null);
   win = new BrowserWindow({ width: 1280, height: 720, minWidth: 800, minHeight: 450, backgroundColor: '#0d0709', show: false, fullscreen: p.full, title: 'Lights Out: Patient Zero', icon: path.join(__dirname, 'icon.png'),
-    webPreferences: { contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false } });
+    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false } });
   win.once('ready-to-show', () => win.show());
   const keep = () => { try { fs.writeFileSync(prefs(), JSON.stringify({ full: win.isFullScreen() })); } catch {} };
   win.on('enter-full-screen', keep); win.on('leave-full-screen', keep);
@@ -26,7 +26,7 @@ function open() {
   // everything is laid out for 1280 x 720 and grows with the window, so texts stay readable on large screens
   const scale = () => { const [w, h] = win.getContentSize(); win.webContents.setZoomFactor(Math.max(1, Math.min(w / 1280, h / 720))); };
   win.on('resize', scale); win.webContents.on('did-finish-load', scale); win.webContents.on('dom-ready', scale);
-  win.loadURL('app://game/index.html');
+  win.loadURL('app://game/index.html'); require('./update').start(win);
   if (process.env.LO_SHOT) setTimeout(async () => { fs.writeFileSync(process.env.LO_SHOT, (await win.webContents.capturePage()).toPNG()); console.log(await win.webContents.executeJavaScript("JSON.stringify([!document.querySelector('#load'),document.querySelectorAll('#types button').length,navigator.userAgent])")); app.quit(); }, +process.env.LO_WAIT || 9000);
 }
 app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });

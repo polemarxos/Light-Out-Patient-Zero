@@ -15,6 +15,7 @@ C.forEach(c => { const y = (c.y + 30) / 987; c.lat = ((((-198.2495 * y + 570.942
 const cold = (S, i) => Math.cos((S.day - 14) / 365 * 2 * Math.PI) * C[i].tilt;
 const zeroOf = S => ZERO.find(z => z.id === S.zero);
 const perk = (S, id) => !!S.perks && S.perks.includes(id);
+const clampD = (v, a, b) => Math.min(b, Math.max(a, v));
 function newGame(type, diff, name, scen = 'std', zero = null, perks = []) {
   // det: how far the doctors are from finding the disease, 0 to 1. limit: how much evidence they need this time, drawn at random
   const S = { v: 5, type, diff, name, scen, zero, perks, det: 0, limit: Math.max(.1, -Math.log(1 - rnd())), why: [0, 0, 0], rate: 0, alert: 0, swap: perks.includes('reass') ? 1 : 0, day: 0, start: -1, dna: 6, has: {}, cards: [], offer: null, mile: 0, bought: 0, cure: 0, seen: 0, alarm: 0, labs: [], labDay: 0, broke: 0, over: null, score: 0, tI: 0, tD: 0, tR: 0,
@@ -173,6 +174,7 @@ function step(S) {
   const go = (kind, p, days, mul) => {
     if (rnd() > p) return; const a = pickW(NC, i => S[kind][i] === 1 ? C[i].traffic * (kind === 'sea' ? (C[i].nb.length ? 1 : 2) : 1) : 0); if (a < 0) return;
     const b = pickW(NC, i => i !== a && (S[kind][i] === 1 || (S[kind][i] === 0 && rnd() < s.leak)) ? (C[i].traffic + 2200) * (C[i].nb.length ? 1 : 2.4) * (S.hit[i] ? 1 : 1.5) : 0); if (b < 0) return;
+    { let x = Math.abs(C[a].x - C[b].x); x = Math.min(x, 2000 - x); days = Math.round(days * clampD(.45 + .55 * Math.hypot(x, C[a].y - C[b].y) / 480, .5, 1.7)); } // a longer way takes longer
     S.trips.push({ k: kind, a, b, t: 0, d: days, sick: S.I[a] > 0 && rnd() < Math.min(.95, Math.pow(S.I[a] / C[a].p, .36) * mul) });
   };
   for (let k = S.scen === 'move' ? 2 : 1; k--;) { go('air', .8, 6, s.air * .8); go('air', .4, 6, s.air * .8); go('sea', .5, 20, s.sea * .8); }

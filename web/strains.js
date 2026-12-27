@@ -167,23 +167,23 @@ leaf;8;1,0,0;Μυκητοκτόνα στα χωράφια|Fungicides in the fiel
 pill;12;2,0,0;Αντοχή στις αζόλες|Azole resistance;Εμφανίστηκε σε ασθενείς που δεν είχαν πάρει ποτέ φάρμακο.|It has appeared in patients who never took the drug.;rich.35 slow.06
 bottle;17;1,0,0;Πολυανθεκτική ζύμη|Multidrug-resistant yeast;Στελέχη C. auris αντέχουν σε τρεις κατηγορίες φαρμάκων.|Some C. auris strains resist three classes of drugs.;rich.3 slow.12 back10
 /wheat;8;2,0,0;Εργότιο στη σίκαλη|Ergot on rye;Μαύρα κέρατα στη θέση των σπόρων.|Black horns where the grains should be.;poor.12 cold.15
-bread;12;2,2,2;Μολυσμένο ψωμί|Poisoned bread;Το αλεύρι με εργότιο έφερε τη «φωτιά του Αγίου Αντωνίου».|Flour with ergot brought Saint Anthony’s fire.;poor.15 sea1
-apple;16;1,5,3;Χαμένες σοδειές|Lost harvests;Μυκητιάσεις καταστρέφουν μεγάλο μέρος των καλλιεργειών κάθε χρόνο.|Fungal disease destroys a large share of crops every year.;famine.0012 sea1.5
 /syr;10;1,0,0;Λάθος διάγνωση|Misdiagnosis;Μοιάζει με φυματίωση ή καρκίνο.|It looks like tuberculosis or cancer.;hide.8 slow.06`,
-'Πνεύμονες και αίμα|Lungs and blood': `
+'Όργανα|Organs': `
 tooth;4;2,1,0;Στοματίτιδα|Oral thrush;Λευκές πλάκες από Candida.|White patches of Candida.
 /lung;10;3,6,4;Μυκήτωμα|Fungus ball;Μπάλα από υφές μέσα σε παλιά κοιλότητα.|A ball of threads inside an old cavity.
 tube;16;1,9,8;Διηθητική ασπεργίλλωση|Invasive aspergillosis;Οι υφές περνούν μέσα στα αγγεία του πνεύμονα.|Threads grow into the lung’s blood vessels.
 blood;22;1,13,15;Μυκηταιμία|Fungaemia;Ο μύκητας κυκλοφορεί στο αίμα.|The fungus circulates in the blood.
 /heart;17;0,10,10;Ενδοκαρδίτιδα|Endocarditis;Εγκαθίσταται πάνω στις βαλβίδες της καρδιάς.|It settles on the valves of the heart.
+/brain;18;0,11,11;Μηνιγγίτιδα|Cryptococcal meningitis;Από τον Cryptococcus. Σκοτώνει κυρίως ανθρώπους με αδύναμο ανοσοποιητικό.|It mostly kills people with weak immunity.;slow.06
 /kid;12;0,8,7;Νεφρικά αποστήματα|Kidney abscesses;Συχνός στόχος της Candida.|A frequent target of Candida.`,
-'Τοξίνες και εγκέφαλος|Toxins and brain': `
+'Τοξίνες και δέρμα|Toxins and skin': `
 skin;4;3,1,0;Τριχοφυτία|Ringworm;Κόκκινα δαχτυλίδια που κολλάνε με την επαφή.|Red rings, contagious on contact.
+/bread;12;2,2,2;Μολυσμένο ψωμί|Poisoned bread;Το αλεύρι με εργότιο έφερε τη «φωτιά του Αγίου Αντωνίου».|Flour with ergot brought Saint Anthony’s fire.;poor.15 sea1
+apple;16;1,5,3;Χαμένες σοδειές|Lost harvests;Μυκητιάσεις καταστρέφουν μεγάλο μέρος των καλλιεργειών κάθε χρόνο.|Fungal disease destroys a large share of crops every year.;famine.0012 sea1.5
 /eye;8;1,5,1;Παραισθήσεις|Hallucinations;Τα αλκαλοειδή του εργοτίου είναι συγγενικά με το LSD.|Ergot alkaloids are related to LSD.;slow.1
 larva;15;0,9,8;Γάγγραινα από εργότιο|Ergot gangrene;Τα αγγεία κλείνουν και τα άκρα νεκρώνονται.|Vessels close and the limbs die.
 /tox;11;0,7,6;Γλιοτοξίνη|Gliotoxin;Σκοτώνει τα κύτταρα της άμυνας.|It kills defence cells.;slow.05
-liver;18;0,11,12;Αφλατοξίνη|Aflatoxin;Από τα ισχυρότερα φυσικά καρκινογόνα.|One of the most potent natural carcinogens.
-/brain;18;0,11,11;Μηνιγγίτιδα|Cryptococcal meningitis;Από τον Cryptococcus. Σκοτώνει κυρίως ανθρώπους με αδύναμο ανοσοποιητικό.|It mostly kills people with weak immunity.;slow.06` },
+liver;18;0,11,12;Αφλατοξίνη|Aflatoxin;Από τα ισχυρότερα φυσικά καρκινογόνα.|One of the most potent natural carcinogens.` },
 combos: `wind+spor;4,0;Βαθιά ανάσα|Deep breath
 feather+caps;4,0;Περιστέρια της πόλης|City pigeons
 drop+sun;4,0;Πυρετός της κοιλάδας|Valley fever
@@ -215,7 +215,7 @@ fish;12;3,0,0;Ωμό ψάρι|Raw fish;Με τον Anisakis και τη βοθρ
 'Κύκλος ζωής|Life cycle': `
 egg;8;2,0,0;Αυγά|Eggs;Μια ασκαρίδα γεννά ως 200.000 αυγά τη μέρα.|An Ascaris female lays up to 200,000 eggs a day.;hatch.4
 larva;12;2,0,0;Προνύμφες|Larvae;Ταξιδεύουν από το έντερο στον πνεύμονα και πίσω.|They travel from gut to lung and back.;hatch.6
-worm;16;3,1,0;Ενήλικα|Adults;Η ταινία φτάνει τα δέκα μέτρα.|A tapeworm can reach ten metres.;hatch.8
+worm;16;3,0,0;Ενήλικα|Adults;Η ταινία φτάνει τα δέκα μέτρα.|A tapeworm can reach ten metres.;hatch.8
 /liver;10;2,0,0;Υπνοζωίτες|Hypnozoites;Το Plasmodium vivax κοιμάται μήνες μέσα στο συκώτι.|Plasmodium vivax sleeps for months in the liver.;relapse.03 cold.15
 /soil;8;3,0,0;Γυμνά πόδια|Bare feet;Τα αγκυλόστομα μπαίνουν από το δέρμα.|Hookworms enter through the skin.;poor.2 dry.1
 /water;9;3,0,0;Μολυσμένο νερό|Contaminated water;Κύστεις Giardia αντέχουν στο χλώριο.|Giardia cysts tolerate chlorine.;wet.15 rich.15

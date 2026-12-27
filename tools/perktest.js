@@ -8,5 +8,5 @@ if(b.z||b.clim){const g={};C.forEach((c,i)=>{const q=+(beta(B,i,b)/beta(A,i,a)).
 let S=newGame('virus',1,'x','std',null,['lyso','reass']);console.log('lyso',Object.keys(S.has),'swap',S.swap);S.offer=offer(S);const o=S.offer.slice();console.log('swap',swap(S),o.some(x=>S.offer.includes(x)),swap(S));
 for(const t of Object.keys(STRAINS)){S=newGame(t,1,'x','std',null,['lyso']);if(Object.keys(S.has).length!==1)console.log('BAD lyso',t)}
 S=newGame('virus',1,'x','std',null,['market','spill','malaria']);S.start=IX.EG;infect(S,IX.EG,1);step(S);console.log('market day 1:',S.I[IX.EG].toFixed(1));const c=[];while(S.day<61){step(S);if([19,20,59,60].includes(S.day))c.push(S.day+':'+S.nCountries)}console.log('countries',c.join(' '));
-let got=[],q={1:0,2:0,3:0};for(let i=0;i<9000;i++)q[PERK[drawPerk([])].r]++;for(let i=0;i<50;i++)got.push(drawPerk(got));console.log('draw by rarity',q,'all 50 unique',new Set(got).size,'then',drawPerk(got));
+let got=[],q={1:0,2:0,3:0};for(let i=0;i<9000;i++)q[PERK[drawPerk([])].r]++;for(let i=0;i<51;i++)got.push(drawPerk(got));console.log('draw by rarity',q,'all unique',new Set(got).size,'then',drawPerk(got));
 `);
