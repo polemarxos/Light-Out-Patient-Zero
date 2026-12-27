@@ -3,7 +3,7 @@ name: Build and release
 on:
   push:
     branches: [main, preview]
-    paths-ignore: ['hub/**', 'changelog.json', 'README.md']
+    paths-ignore: ['hub/**', 'server/**', 'changelog.json', 'README.md']
   workflow_dispatch:
 permissions: { contents: write }
 concurrency: { group: "build-${{ github.ref }}", cancel-in-progress: true }
@@ -26,6 +26,13 @@ jobs:
             keytool -list -keystore android/app/release.keystore -storepass "$(printf %s "$PASS" | tr -d ' \n\r')" -alias lightsout > /dev/null && echo "Signing with the release key"
           elif [ "$GITHUB_REF" = "refs/heads/main" ]; then echo "::error::The signing secrets are missing"; exit 1
           else echo "No release key: debug signing"; fi
+      # the cloud save works only in builds made here: the key of the server is a secret of this repo, never a file in it
+      - name: Key of the cloud save
+        shell: bash
+        env: { CLOUD_KEY: "${{ secrets.CLOUD_KEY }}" }
+        run: |
+          K=$(printf %s "$CLOUD_KEY" | tr -d ' \n\r')
+          case "$K" in LO1.*.*) printf %s "$K" > web/cloud.key; echo "Cloud save: on";; *) echo "::warning::No CLOUD_KEY secret: this build has no cloud save";; esac
       - name: Build
         env: { RAW_PASS: "${{ secrets.ANDROID_KEYSTORE_PASS }}" }
         run: |
@@ -71,6 +78,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      # the cloud save works only in builds made here: the key of the server is a secret of this repo, never a file in it
+      - name: Key of the cloud save
+        shell: bash
+        env: { CLOUD_KEY: "${{ secrets.CLOUD_KEY }}" }
+        run: |
+          K=$(printf %s "$CLOUD_KEY" | tr -d ' \n\r')
+          case "$K" in LO1.*.*) printf %s "$K" > web/cloud.key; echo "Cloud save: on";; *) echo "::warning::No CLOUD_KEY secret: this build has no cloud save";; esac
       - run: npm ci
         working-directory: desktop
       - run: npm run dist

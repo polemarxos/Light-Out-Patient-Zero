@@ -54,6 +54,7 @@ public final class Updater {
     /** One for the whole app: Android may make the activity twice, and two downloads would write over each other. */
     static Updater of(Activity a) { if (one == null) one = new Updater(a.getApplicationContext()); one.act = a; return one; }
     private Updater(Context a) {
+        File[] left = a.getFilesDir().listFiles((d, n) -> n.startsWith("update")); if (left != null) for (File f : left) f.delete(); // up to 1.2.0 they lay here, where Google's backup takes them along
         app = a;
         IntentFilter f = new IntentFilter(DONE);
         if (Build.VERSION.SDK_INT >= 33) a.registerReceiver(result, f, Context.RECEIVER_NOT_EXPORTED); else a.registerReceiver(result, f);
@@ -97,7 +98,7 @@ public final class Updater {
         state = s; Log.i(TAG, s + " " + version + " " + percent + "%");
         Activity a = act; if (a != null) a.runOnUiThread(() -> ((MainActivity) a).tell(state()));
     }
-    private File file() { return new File(app.getFilesDir(), "update.apk"); }
+    private File file() { return new File(app.getNoBackupFilesDir(), "update.apk"); }
 
     private static HttpURLConnection open(String u) throws Exception {
         HttpURLConnection c = (HttpURLConnection) new URL(u).openConnection();
@@ -112,8 +113,8 @@ public final class Updater {
 
     /** Downloads to a part file. A broken download goes on from where it stopped. */
     private void download() throws Exception {
-        File part = new File(app.getFilesDir(), "update-" + version + ".part");
-        File[] old = app.getFilesDir().listFiles((d, n) -> n.endsWith(".part") && !n.equals(part.getName())); if (old != null) for (File f : old) f.delete();
+        File part = new File(app.getNoBackupFilesDir(), "update-" + version + ".part");
+        File[] old = app.getNoBackupFilesDir().listFiles((d, n) -> n.endsWith(".part") && !n.equals(part.getName())); if (old != null) for (File f : old) f.delete();
         file().delete(); set("load");
         for (int go = 0; ; go++) try {
             long have = part.length(); HttpURLConnection c = open(apk);
@@ -121,7 +122,7 @@ public final class Updater {
             int code = c.getResponseCode();
             if (code != 200 && code != 206) { part.delete(); throw new Exception("answer " + code); }
             boolean more = code == 206; if (!more) have = 0; long all = have + c.getContentLengthLong(); if (size <= 0) size = all;
-            if (app.getFilesDir().getUsableSpace() < (all - have) + all + 50_000_000L) throw new Exception("not enough space");
+            if (app.getNoBackupFilesDir().getUsableSpace() < (all - have) + all + 50_000_000L) throw new Exception("not enough space");
             try (InputStream in = c.getInputStream(); OutputStream o = new FileOutputStream(part, more)) {
                 byte[] b = new byte[1 << 16]; int last = -1;
                 for (int n; (n = in.read(b)) > 0; ) { o.write(b, 0, n); have += n; int p = (int) (100 * have / Math.max(1, all)); if (p != last) { last = percent = p; if (p % 2 == 0) set("load"); } }

@@ -27,3 +27,7 @@ Downloads: [Releases](../../releases/latest)
 - Pathogens, icons and sounds were made for this game
 
 This is a work of fiction. The biology is based on published sources, listed in the game's encyclopaedia; the numbers are made up for play.
+
+## Cloud save
+
+The server is in `server/`. The game reaches the server only with a key that is put in while it is built, from the repo secret `CLOUD_KEY`. The key is not in the repo: a copy or a fork has no cloud save, and the server does not answer it. Saves are sealed on the device with the player's password.

@@ -45,7 +45,25 @@ function stats(S) {
   return S.st = s;
 }
 const costOf = (S, n) => Math.max(1, Math.round((n.cost * 1.2 + S.bought * .6) * (has(S, 'cheap') ? .85 : 1)));
-const labCost = S => Math.max(2, Math.round((6 + S.broke * 2) * (has(S, 'mole') ? .5 : 1)));
+// AEGIS labs. Each has one job: what it does while it works, and what happens when its bar is full (then it starts again)
+const LABS = {
+  vac: { ic: 'syr', c: '#2fd0ac', res: .18, days: 110, n: 'Εμβόλιο|Vaccine', d: 'Θεραπεία 18% πιο γρήγορη.|Cure 18% faster.', e: 'θεραπεία +4%|cure +4%' },
+  drug: { ic: 'pill', c: '#ff8fb0', res: .08, days: 95, n: 'Φάρμακα|Medicines', d: 'Λιγότεροι θάνατοι σε όλο τον κόσμο: −10%.|Fewer deaths all over the world: −10%.', e: 'για 30 μέρες σχεδόν οι μισοί θάνατοι|for 30 days almost half the deaths' },
+  trace: { ic: 'eye', c: '#ffc14d', res: .08, days: 70, n: 'Ιχνηλάτηση|Contact tracing', d: 'Εδώ και στους γείτονες απλώνεσαι 25% πιο αργά.|Here and next door you spread 25% slower.', e: 'οι γείτονες κλείνουν τα σύνορα|the neighbours close their borders' },
+  guard: { ic: 'lock', c: '#7db8ff', res: .08, days: 80, n: 'Φύλαξη συνόρων|Border control', d: 'Ετοιμάζει ελέγχους στα μεγάλα αεροδρόμια και λιμάνια.|It prepares checks at the big airports and ports.', e: 'τρεις χώρες κλείνουν αεροδρόμια και λιμάνια|three countries close airports and ports' } };
+const LEAK = 18; // days that a quiet leak needs
+const labOf = (S, i) => (S.lab ||= {})[i] ||= { k: 'vac', p: 0, leak: 0 }; // games of older versions have labs without a job
+const leakCost = S => Math.max(1, Math.round(labCost(S) * .6));
+function openLab(S, i) { const n = {}; for (const j of S.labs) n[labOf(S, j).k] = (n[labOf(S, j).k] || 0) + 1; const K = Object.keys(LABS), k = K[pickW(K.length, q => (q ? 1 : 1.3) / (1 + 3 * (n[K[q]] || 0)))]; S.labs.push(i); (S.lab ||= {})[i] = { k, p: 0, leak: 0 }; S.ev.push({ k: 'lab', i, w: k }); }
+function leakLab(S, i) { const L = labOf(S, i); if (!S.labs.includes(i) || L.leak || S.dna < leakCost(S) || S.I[i] < 1) return false; S.dna -= leakCost(S); S.broke++; L.leak = 1; return true; }
+function labDone(S, i, k) {
+  if (k === 'vac') S.cure = Math.min(99, S.cure + 4); else if (k === 'drug') S.relief = S.day + 30;
+  else if (k === 'trace') { for (const j of [i, ...C[i].nb]) if (S.land[j] === 1 && S.col[j] !== 2 && !S.fell[j]) shut(S, j, 'land'); }
+  else for (const j of C.map((c, j) => j).filter(j => S.air[j] === 1 && !S.fell[j] && S.col[j] !== 2).sort((a, b) => C[b].traffic - C[a].traffic).slice(0, 3)) for (const g of ['air', 'sea']) if (S[g][j] === 1) shut(S, j, g);
+  S.ev.push({ k: 'labdone', i, w: k });
+}
+function workLabs(S) { for (const i of S.labs.slice()) { const L = labOf(S, i); if (L.leak) { if (S.I[i] < 1) L.leak = 0; else if (++L.leak > LEAK) { dropLab(S, i, 1); S.ev.push({ k: 'leak', i }); continue; } } if (S.cure >= 100) continue; L.p += (1 - .7 * S.I[i] / C[i].p) / LABS[L.k].days; if (L.p >= 1) { L.p = 0; labDone(S, i, L.k); } } }
+const labCost = S => Math.max(2, Math.round((7 + S.broke * 2) * (has(S, 'mole') ? .5 : 1)));
 const canBuy = (S, n) => !S.has[n.id] && (!n.prev || S.has[n.prev]) && S.dna >= costOf(S, n);
 const formOf = S => { const n = Object.keys(S.has).length; return n < 6 ? 1 : n < 12 ? 2 : 3; };
 
@@ -69,13 +87,15 @@ function pop(S, id) {
   return o;
 }
 function breakLab(S, i) { if (S.dna < labCost(S) || S.I[i] < 1 || !S.labs.includes(i)) return false; S.dna -= labCost(S); S.broke++; dropLab(S, i); return true; }
-function dropLab(S, i) { S.labs = S.labs.filter(x => x !== i); S.cure = Math.max(0, S.cure - 3); S.labDay = S.day; }
+function dropLab(S, i, n = 3) { S.labs = S.labs.filter(x => x !== i); if (S.lab) delete S.lab[i]; S.cure = Math.max(0, S.cure - n); S.labDay = S.day; }
 function takeCard(S, id) {
   S.cards.push(id); S.offer = null; stats(S);
-  if (id === 'loot') S.dna += 12; if (id === 'wave') burst(S, 7); if (id === 'rush') S.cure = Math.min(99, S.cure + 10); if (id === 'mole') S.labs = [];
+  if (id === 'loot') S.dna += 12; if (id === 'wave') burst(S, 7); if (id === 'rush') S.cure = Math.min(99, S.cure + 10); if (id === 'mole') { S.labs = []; S.lab = {}; }
   if (id === 'riot') for (let i = 0; i < NC; i++) if (rnd() < .5) { openUp(S, i); S.stance[i] *= 1.35; }
 }
-function openUp(S, i) { for (const k of ['air', 'sea', 'land']) if (S[k][i] === 0) S[k][i] = 1; }
+// no crews, no passengers: airports and ports of a silent country stay shut. Only its land border has nobody to guard it
+function ground(S, i) { for (const k of ['air', 'sea']) if (S[k][i] === 1) S[k][i] = 0; if (S.land[i] === 0) S.land[i] = 1; }
+function openUp(S, i, G = ['air', 'sea', 'land']) { for (const k of G) if (S[k][i] === 0) S[k][i] = 1; }
 
 /* the strain's own power; charge runs from 0 to 1 */
 const powerCd = S => STRAINS[S.type].pw.cd * (has(S, 'charge') ? .6 : 1) * (S.type === 'virus' ? 1 + .6 * S.uses : 1);
@@ -98,7 +118,7 @@ function beta(S, i, s) {
   if (w === 2) m *= Math.min(1.05, .42 + s.rich); else if (w === 1) m *= Math.min(1.05, .8 + s.rich * .4); else m *= 1.05 + s.poor;
   m *= 1 + SEASON[S.type] * cold(S, i);
   if (s.z) { const z = s.z, k = cold(S, i), on = [cl, dryOf(S, i) ? 'dry' : 'wet', ['poor', 'mid', 'rich'][w], k > .3 && 'winter', k < -.3 && 'summer', S.col && S.col[i] === 2 && 'riot', c.p > 5e7 && 'big', cl === 'hot' && w === 0 && 'hotpoor']; for (const q of on) if (q && z[q]) m *= z[q]; }
-  if (S.labs.includes(i)) m *= .6; const co = S.col ? S.col[i] : 0; if (co === 2) m *= 1.08; else if (co === 3) m *= .85; const re = co === 2 || co === 4 ? 0 : S.react[i]; if (re === 1) m *= .72; else if (re === 2 && !S.has.mask) m *= .84; else if (re === 3) m *= 1.06; else if (re === 4) m *= .92; if (s.feed) m *= 1 + s.feed * S.cure / 100;
+  if (s.slowed?.has(i)) m *= .75; if (S.labs.includes(i)) m *= .80; const co = S.col ? S.col[i] : 0; if (co === 2) m *= 1.08; else if (co === 3) m *= .85; const re = co === 2 || co === 4 ? 0 : S.react[i]; if (re === 1) m *= .72; else if (re === 2 && !S.has.mask) m *= .84; else if (re === 3) m *= 1.06; else if (re === 4) m *= .92; if (s.feed) m *= 1 + s.feed * S.cure / 100;
   if (s.net && c.nb.length) { let q = 0; for (const j of c.nb) q += (S.I[j] + S.D[j]) / C[j].p; m *= 1 + s.net * Math.min(1, q / Math.min(3, c.nb.length)); }
   return (.034 + s.inf * .0068) * s.mul * m * (1 - .35 * S.al[i]);
 }
@@ -114,9 +134,9 @@ function collapse(S, i, s, fr, dd) {
     else if (k === 2) up = ago > 12 && dd > .16 && rnd() < .06 ? 3 : 0;
   }
   if (!up) return; S.col[i] = up; S.colDay[i] = S.day; S.ev.push({ k: 'col', i, n: up });
-  if (up === 2) openUp(S, i); // the crowd walks through the barriers
+  if (up === 2) openUp(S, i, ['land']); // the crowd walks through the barriers
   if (up === 3) for (const g of ['air', 'sea', 'land']) if (S[g][i] === 1) S[g][i] = 0;
-  if (up === 4) openUp(S, i);
+  if (up === 4) ground(S, i);
 }
 function step(S) {
   if (S.over || S.offer || S.start < 0) return; S.col ||= C.map(() => 0); S.colDay ||= C.map(() => 0);
@@ -124,7 +144,8 @@ function step(S) {
   if (S.pw < 1) S.pw = Math.min(1, S.pw + 1 / powerCd(S)); if (S.pw >= 1 && !S.told && !G.pw.once) { S.told = 1; S.ev.push({ k: 'ready' }); }
   if (hatch) S.ev.push({ k: 'hatch' });
   if (S.day === 1 && perk(S, 'market')) infect(S, S.start, 9); if ((S.day === 20 && perk(S, 'spill')) || (S.day % 60 === 0 && perk(S, 'malaria'))) burst(S, 1);
-  const late = (S.tI + S.tD) / WORLD > .5 ? s.letLate : 1;
+  s.slowed = null; let drugs = 0; for (const i of S.labs) { const k = labOf(S, i).k; if (k === 'trace') { s.slowed ||= new Set(); s.slowed.add(i); C[i].nb.forEach(j => s.slowed.add(j)); } if (k === 'drug') drugs++; }
+  const late = ((S.tI + S.tD) / WORLD > .5 ? s.letLate : 1) * Math.max(.7, 1 - .1 * drugs) * (S.relief > S.day ? .6 : 1);
   for (let i = 0; i < NC; i++) {
     const c = C[i], P = c.p; let inf = S.I[i];
     if (S.R[i] > 0) { let b = 0; if (s.reinf) b += S.R[i] * s.reinf; if (b) S.R[i] = Math.max(0, S.R[i] - b); if (s.relapse && rnd() < .3) { const q = S.R[i] * s.relapse; S.R[i] -= q; inf += q; } }
@@ -137,19 +158,19 @@ function step(S) {
       if (inf < 400 && sus > 400) die = 0; else if (s.let > 3 && inf < 80) die = inf * rnd() * .5; die = Math.min(inf, die); inf -= die; S.D[i] += die;
       if (s.famine && inf > P * .2) { const q = Math.max(0, P - inf - S.D[i] - S.R[i]) * s.famine; S.D[i] += q; }
       if (S.cure >= 100) { const heal = Math.min(inf, (inf * .07 + 30) * s.heal); inf -= heal; S.R[i] += heal; }
-      if (inf < 1) { inf = 0; if (P - S.D[i] - S.R[i] < 3 || S.D[i] > P * .5) S.D[i] = P - S.R[i]; }
+      if (inf < 1) { inf = 0; if (P - S.D[i] - S.R[i] < 3 || S.D[i] > P * .5) S.D[i] = Math.max(0, P - S.R[i]); }
       const pr = Math.pow(inf / P, .42);
       for (const j of c.nb) { if (S.hit[j]) continue; const open = S.land[i] === 1 && S.land[j] === 1 ? 1 : s.leak + (s.land > 1 ? .12 * s.land : 0); if (rnd() < pr * .045 * open * s.land * (.4 + Math.min(1, C[j].p / 3e7))) infect(S, j, 8, i); }
     }
     S.I[i] = inf = Math.max(0, inf); if (S.cure < 100 && S.D[i] > 0 && inf < 1 && P - S.D[i] < 60) { S.D[i] = P; S.R[i] = 0; }
     if (S.cure >= 100) { const sus = P - S.D[i] - S.I[i] - S.R[i]; if (sus > 0) S.R[i] += Math.min(sus, sus * .05 + 100); }
-    const fr = S.I[i] / P, dd = S.D[i] / P, alive = P - S.D[i];
+    const fr = S.I[i] / P, dd = clamp(S.D[i] / P, 0, 1), alive = Math.max(0, P - S.D[i]);
     // fear: what a country sees at home, plus what it hears from the rest of the world
     const fear = S.seen ? clamp((s.show / 34) * Math.pow(fr, .3) + Math.pow(dd, .38) * 1.1 + S.alarm * .75 + dread + wait, 0, 1) : 0;
     S.al[i] += (fear - S.al[i]) * .035; if (dd > .7) S.al[i] *= .97; const th = S.stance[i] / df.aware;
     collapse(S, i, s, fr, dd);
     if (dd < .5 && S.col[i] !== 2) { if (S.al[i] > .42 * th && S.air[i] === 1) shut(S, i, 'air'); if (S.al[i] > .52 * th && S.land[i] === 1) shut(S, i, 'land'); if (S.al[i] > .62 * th && S.sea[i] === 1) shut(S, i, 'sea'); }
-    if (alive < P * .35 && !S.fell[i]) { S.fell[i] = 1; openUp(S, i); S.ev.push({ k: 'fall', i }); }
+    if (alive < P * .35 && !S.fell[i]) { S.fell[i] = 1; S.ev.push({ k: 'fall', i }); } if (S.fell[i] || S.col[i] > 3) ground(S, i); else if (S.seen && S.tD > WORLD * .32 && rnd() < .05) for (const k of ['air', 'sea']) if (S[k][i] === 1) S[k][i] = 0; // with so many dead nobody lets a ship in
     if (!S.react[i] && S.al[i] > .3 && dd < .4 && rnd() < .05) { S.react[i] = [1, 2, 3, 4][pickW(4, k => [1.1, 1, .7, .8][k])]; S.ev.push({ k: 'react', i }); } if (S.react[i] === 3 && dd < .12) S.al[i] *= .985;
     research += [1, .95, .72, .68, .1][S.col[i]] * (S.react[i] === 3 ? .5 : S.react[i] === 4 ? 1.12 : 1) * (climate(S, i) === 'hot' ? s.hotRes : 1) * c.brain * S.al[i] * Math.pow(alive / P, 1.4) * (1 - fr * Math.min(.95, .55 + s.ctrl));
     I += S.I[i]; D += S.D[i]; R += S.R[i]; worry += S.al[i] * alive;
@@ -163,25 +184,25 @@ function step(S) {
     if (sum > 0) { S.rate = add; const got = Math.min(add, 1 - S.det); part.forEach((v, k) => S.why[k] += got * v / (part[0] + part[1] + part[2])); S.det = Math.min(1, S.det + add); if (S.det > .9999) { S.det = 1; S.seen = S.day; S.ev.push({ k: 'seen' }); } } } }
   S.alarm = S.seen ? clamp((s.show / 60) * Math.pow(touched, .22) + Math.pow(D / WORLD, .3) * .9 + Math.min(.22, (S.day - S.seen) * .0005) + (S.cure > 60 ? .1 : 0), 0, 1) * df.aware : 0;
   if (S.seen && S.cure < 100 && S.hold < S.day) {
-    const before = S.cure; S.cure = Math.min(100, S.cure + (research / BRAINS) * 1.85 * df.cure * s.slowMul * (S.cure > 75 ? s.end : 1) * (1 + S.labs.length * .12));
+    const before = S.cure; S.cure = Math.min(100, S.cure + (research / BRAINS) * 1.85 * df.cure * s.slowMul * (S.cure > 75 ? s.end : 1) * (1 + S.labs.reduce((a, i) => a + LABS[labOf(S, i).k].res, 0)));
     for (const m of [25, 50, 75]) if (before < m && S.cure >= m) S.ev.push({ k: 'cure', m }); if (S.cure >= 100) S.ev.push({ k: 'cured' });
-    if (S.alarm > .12 && S.labs.length < 3 + S.diff * 2 && S.day - S.labDay > 34 - S.diff * 6) { S.labDay = S.day; const i = pickW(NC, i => S.labs.includes(i) || S.D[i] > C[i].p * .3 || S.I[i] < 1 ? 0 : C[i].brain); if (i >= 0) { S.labs.push(i); S.ev.push({ k: 'lab', i }); } }
+    if (S.alarm > .12 && S.labs.length < 3 + S.diff * 2 && S.day - S.labDay > 34 - S.diff * 6) { S.labDay = S.day; const i = pickW(NC, i => S.labs.includes(i) || S.D[i] > C[i].p * .3 || S.I[i] < 1 ? 0 : C[i].brain); if (i >= 0) openLab(S, i); }
     if (rnd() < .035 && S.cure > 2) { const i = pickW(NC, i => S.D[i] > C[i].p * .5 ? 0 : C[i].brain * S.al[i]); if (i >= 0) orb(S, i, 'cure', 1); }
   }
-  S.labs = S.labs.filter(i => S.D[i] < C[i].p * .6);
+  workLabs(S); for (const i of S.labs) if (S.D[i] >= C[i].p * .6) { S.labs = S.labs.filter(x => x !== i); if (S.lab) delete S.lab[i]; }
   if (s.sab) for (const i of S.labs) if (S.I[i] > C[i].p * .1 && rnd() < s.sab) { dropLab(S, i); S.ev.push({ k: 'sab', i }); break; }
   // planes and ships
   const go = (kind, p, days, mul) => {
-    if (rnd() > p) return; const a = pickW(NC, i => S[kind][i] === 1 ? C[i].traffic * (kind === 'sea' ? (C[i].nb.length ? 1 : 2) : 1) : 0); if (a < 0) return;
-    const b = pickW(NC, i => i !== a && (S[kind][i] === 1 || (S[kind][i] === 0 && rnd() < s.leak)) ? (C[i].traffic + 2200) * (C[i].nb.length ? 1 : 2.4) * (S.hit[i] ? 1 : 1.5) : 0); if (b < 0) return;
+    if (rnd() > p * Math.pow(Math.max(0, 1 - D / WORLD), 1.5)) return; const lives = i => 1 - S.D[i] / C[i].p, a = pickW(NC, i => S[kind][i] === 1 ? lives(i) * C[i].traffic * (kind === 'sea' ? (C[i].nb.length ? 1 : 2) : 1) : 0); if (a < 0) return;
+    const b = pickW(NC, i => i !== a && (S[kind][i] === 1 || (S[kind][i] === 0 && lives(i) > .5 && rnd() < s.leak)) ? lives(i) * (C[i].traffic + 2200) * (C[i].nb.length ? 1 : 2.4) * (S.hit[i] ? 1 : 1.5) : 0); if (b < 0) return;
     { let x = Math.abs(C[a].x - C[b].x); x = Math.min(x, 2000 - x); days = Math.round(days * clampD(.45 + .55 * Math.hypot(x, C[a].y - C[b].y) / 480, .5, 1.7)); } // a longer way takes longer
     S.trips.push({ k: kind, a, b, t: 0, d: days, sick: S.I[a] > 0 && rnd() < Math.min(.95, Math.pow(S.I[a] / C[a].p, .36) * mul) });
   };
   for (let k = S.scen === 'move' ? 2 : 1; k--;) { go('air', .8, 6, s.air * .8); go('air', .4, 6, s.air * .8); go('sea', .5, 20, s.sea * .8); }
   // refugee boats ignore closed ports once the dying starts
-  if (D > WORLD * .04 && S.nCountries < NC && rnd() < .11) { const b = pickW(NC, i => S.hit[i] ? 0 : 1), a = pickW(NC, i => C[i].s && S.I[i] > 0 ? C[i].traffic : 0); if (a >= 0 && b >= 0) S.trips.push({ k: 'sea', a, b, t: 0, d: 16, sick: rnd() < .4 }); }
+  if (D > WORLD * .04 && S.nCountries < NC && rnd() < .11) { const b = pickW(NC, i => S.hit[i] ? 0 : 1), a = pickW(NC, i => C[i].s && S.I[i] > 0 && S.D[i] < C[i].p * .97 ? C[i].traffic : 0); if (a >= 0 && b >= 0) S.trips.push({ k: 'sea', a, b, t: 0, d: 16, sick: rnd() < .4, ref: 1 }); }
   if (D > WORLD * .8 && S.nCountries < NC && I > 0) for (let i = 0; i < NC; i++) if (!S.hit[i] && rnd() < .02) infect(S, i, 60); // survivors look for the last clean places
-  for (const t of S.trips) if (++t.t >= t.d && t.sick) infect(S, t.b, 12, t.a); S.trips = S.trips.filter(t => t.t < t.d);
+  for (const t of S.trips) if (++t.t >= t.d && t.sick) infect(S, t.b, 12, t.a); S.trips = S.trips.filter(t => t.t < t.d && !(t.t < t.d * .5 && S.fell[t.a] && S.fell[t.b]));
   // DNA: only new ground pays. Each person, country and death counts once, so waiting earns nothing
   const worth = earned(S, touched, D / WORLD) * (G.dna || 1) * df.dna * s.dna * (has(S, 'twin') ? 1.2 : 1); if (worth > S.paid + S.owe) S.owe = worth - S.paid;
   if (S.owe >= 2 && S.orbs.length < 9 && rnd() < .16) { const v = S.owe >= 6 ? 3 : 2, i = S.lastNew >= 0 && S.I[S.lastNew] > 0 ? S.lastNew : pickW(NC, i => S.I[i] > 0 ? Math.sqrt(S.I[i]) : 0); S.lastNew = -1; if (i >= 0) { orb(S, i, 'dna', v); S.owe -= v; S.paid += v; } }
