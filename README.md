@@ -18,6 +18,8 @@ Downloads: [Releases](../../releases/latest)
 ## Credits
 - Pictures of the Earth: NASA Earth Observatory (Black Marble 2016, Blue Marble) and NASA GIBS (clouds)
 - Relief: Terrain Tiles on AWS (Mapzen; includes data from SRTM, GMTED2010, ETOPO1 and others)
+- Close-up pictures: [Sentinel-2 cloudless](https://s2maps.eu) by [EOX IT Services GmbH](https://eox.at) (contains modified Copernicus Sentinel data 2016 & 2017), CC BY 4.0
+- Airports: [OurAirports](https://ourairports.com/data/) (public domain). Sea lanes: worked out for this game on a water grid made from Natural Earth
 - Roads, rivers, borders: Natural Earth. Country shapes: world-atlas
 - Cities: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL, through [OpenMapTiles](https://openmaptiles.org/) and [OpenFreeMap](https://openfreemap.org/). The city files in `web/a/city` are a derived database under the same licence. In cities with few houses on the map, some houses are invented along the real streets
 - Font: Commissioner, SIL Open Font License
