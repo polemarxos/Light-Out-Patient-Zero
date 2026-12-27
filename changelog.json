@@ -1,5 +1,27 @@
 [
   {
+    "version": "1.4.0",
+    "date": "2026-12-27",
+    "changes": [
+      "The whole Earth in 3D: zoom in anywhere and the real houses, streets, woods and hills of that place are built in a few seconds. Needs internet",
+      "Offline map in the menu: download the towns of a country and open them without internet. Places you have seen stay on the device too",
+      "Patient Zero walks in the capital where your game began. Tap the name to follow",
+      "In the streets the disease passes only between people who come close, and you see it happen",
+      "Normal speed is slower, and time slows down even more when you zoom into a city",
+      "Hills, fields and towns reach the horizon around every city when there is internet",
+      "The game asks again for an update when the server does not answer the first time"
+    ],
+    "changes_el": [
+      "Όλη η Γη σε 3D: ζούμαρε οπουδήποτε, και τα αληθινά σπίτια, οι δρόμοι, τα δάση και οι λόφοι εκείνου του μέρους στήνονται σε λίγα δευτερόλεπτα. Θέλει ίντερνετ",
+      "Χάρτης χωρίς ίντερνετ, στο μενού: κατέβασε τις πόλεις μιας χώρας και άνοιξέ τες χωρίς ίντερνετ. Μένουν στη συσκευή και τα μέρη που έχεις δει",
+      "Ο Patient Zero περπατάει στην πρωτεύουσα όπου ξεκίνησε το παιχνίδι σου. Πάτα το όνομά του για να τον ακολουθήσεις",
+      "Στους δρόμους η αρρώστια περνάει μόνο ανάμεσα σε ανθρώπους που πλησιάζουν, και το βλέπεις να συμβαίνει",
+      "Ο κανονικός ρυθμός είναι πιο αργός, και ο χρόνος πάει ακόμα πιο αργά όταν ζουμάρεις σε πόλη",
+      "Λόφοι, χωράφια και κωμοπόλεις μέχρι τον ορίζοντα γύρω από κάθε πόλη, όταν υπάρχει ίντερνετ",
+      "Το παιχνίδι ξαναζητάει την ενημέρωση όταν ο server δεν απαντήσει με την πρώτη"
+    ]
+  },
+  {
     "version": "1.3.0",
     "date": "2026-12-27",
     "changes": [
