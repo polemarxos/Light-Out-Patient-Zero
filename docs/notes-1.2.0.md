@@ -1,6 +1,6 @@
-> **Beta, with a save wipe.** The game is still being tested. **This update erases your progress, and so will every update until the beta ends:** open strains, legacy, achievements, best scores and the unfinished game. Language and sound settings stay.
+> **The beta is over.** Your progress stays, also from 1.1.1, and no update will erase it again. From this version on the game finds, downloads and installs its updates by itself. If you have an older version, download this one once by hand.
 >
-> **Beta, με διαγραφή προόδου.** Το παιχνίδι είναι ακόμα σε δοκιμή. **Αυτή η ενημέρωση σβήνει την πρόοδό σου, και το ίδιο θα κάνει κάθε ενημέρωση μέχρι να τελειώσει η beta:** στελέχη που άνοιξες, κληρονομιά, επιτεύγματα, ρεκόρ και την παρτίδα στη μέση. Η γλώσσα και οι ρυθμίσεις ήχου μένουν.
+> **Η beta τελείωσε.** Η πρόοδός σου μένει, και από την 1.1.1, και καμία ενημέρωση δεν θα τη σβήσει ξανά. Από αυτή την έκδοση το παιχνίδι βρίσκει, κατεβάζει και εγκαθιστά μόνο του τις ενημερώσεις. Αν έχεις παλιότερη έκδοση, κατέβασε αυτήν μία φορά με το χέρι.
 
 ### New in 1.2
 - A new world: zoom smoothly from the whole Earth down to the streets of 500 cities in 3D, at least one for each country.

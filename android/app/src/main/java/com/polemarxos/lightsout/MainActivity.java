@@ -21,13 +21,18 @@ import androidx.webkit.WebViewAssetLoader;
 public class MainActivity extends Activity {
     private static final String HOME = "https://appassets.androidplatform.net/assets/web/index.html";
     private WebView web;
+    private Updater updater;
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         if (Build.VERSION.SDK_INT >= 33) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(0, this::back);
+        if (BuildConfig.SELF_UPDATE) updater = new Updater(this);
         start();
     }
+
+    /** News of the updater for the page. */
+    void tell(String state) { if (web != null) web.evaluateJavascript("window.onUpdate && window.onUpdate(" + org.json.JSONObject.quote(state) + ")", null); }
 
     private void start() {
         web = new WebView(this);
@@ -41,6 +46,7 @@ public class MainActivity extends Activity {
         s.setAllowContentAccess(false);
         s.setTextZoom(100);
         s.setUserAgentString(s.getUserAgentString() + " LightsOutApp");
+        if (updater != null) web.addJavascriptInterface(updater, "LO");
         final WebViewAssetLoader files = new WebViewAssetLoader.Builder()
             .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this)).build();
         web.setWebViewClient(new WebViewClient() {
@@ -88,6 +94,6 @@ public class MainActivity extends Activity {
     @SuppressWarnings("deprecation") @Override public void onBackPressed() { back(); }
     @Override public void onWindowFocusChanged(boolean has) { super.onWindowFocusChanged(has); if (has) full(); }
     @Override protected void onPause() { super.onPause(); web.onPause(); }
-    @Override protected void onResume() { super.onResume(); web.onResume(); full(); }
-    @Override protected void onDestroy() { web.destroy(); super.onDestroy(); }
+    @Override protected void onResume() { super.onResume(); web.onResume(); full(); if (updater != null) updater.check(); }
+    @Override protected void onDestroy() { if (updater != null) updater.close(); web.destroy(); super.onDestroy(); }
 }

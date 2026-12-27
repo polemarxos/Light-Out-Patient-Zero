@@ -5,8 +5,7 @@ adb install -r out/LightsOut-Android.apk || exit 1
 adb shell settings put secure immersive_mode_confirmations confirmed
 adb logcat -c
 adb shell am start -W -n com.polemarxos.lightsout/.MainActivity
-sleep 40; adb exec-out screencap -p > shots/0-beta.png
-adb shell input keyevent 4; sleep 3; adb exec-out screencap -p > shots/1-title.png
+sleep 40; adb exec-out screencap -p > shots/1-title.png
 S=$(adb shell wm size | tail -1 | sed 's/.*: //' | tr -d '\r'); W=$(echo $S | cut -dx -f2); H=$(echo $S | cut -dx -f1)
 echo "screen $W x $H"
 # Start is at the lower right of the title

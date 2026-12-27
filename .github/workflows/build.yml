@@ -30,13 +30,18 @@ jobs:
         env: { RAW_PASS: "${{ secrets.ANDROID_KEYSTORE_PASS }}" }
         run: |
           export ANDROID_KEYSTORE_PASS="$(printf %s "$RAW_PASS" | tr -d ' \n\r')"
-          cd android && gradle --no-daemon assembleRelease bundleRelease
-          mkdir -p ../out && cp app/build/outputs/apk/release/app-release.apk ../out/LightsOut-Android.apk && cp app/build/outputs/bundle/release/app-release.aab ../out/LightsOut-GooglePlay.aab
+          cd android && gradle --no-daemon assembleDirectRelease bundlePlayRelease
+          mkdir -p ../out && cp app/build/outputs/apk/direct/release/app-direct-release.apk ../out/LightsOut-Android.apk && cp app/build/outputs/bundle/playRelease/app-play-release.aab ../out/LightsOut-GooglePlay.aab
           $ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | tail -1)/apksigner verify --print-certs ../out/LightsOut-Android.apk
+          for f in ../out/LightsOut-Android.apk ../out/LightsOut-GooglePlay.aab; do echo "$f $(stat -c %s $f)"; done
+          # an old build with the same key, to try the update with
+          gradle --no-daemon assembleDirectRelease -PtestVersion=0.0.1 && mkdir -p ../old && cp app/build/outputs/apk/direct/release/app-direct-release.apk ../old/LightsOut-Android.apk
       - if: always()
         run: rm -f android/app/release.keystore
       - uses: actions/upload-artifact@v4
         with: { name: android, path: out/ }
+      - uses: actions/upload-artifact@v4
+        with: { name: old-android, path: old/, retention-days: 3 }
   phone-test:
     needs: android
     runs-on: ubuntu-latest
@@ -80,7 +85,17 @@ jobs:
           if (-not $p.WaitForExit(90000)) { $p.Kill(); throw "The game did not close by itself" }
           if (-not (Test-Path windows.png)) { throw "The game did not start" }
       - uses: actions/upload-artifact@v4
-        with: { name: windows, path: "desktop/dist/LightsOut-*.*" }
+        with:
+          name: windows
+          path: |
+            desktop/dist/LightsOut-*.*
+            desktop/dist/latest.yml
+      - name: An old build, to try the update with
+        run: npx electron-builder --win --publish never "-c.extraMetadata.version=0.0.1" "-c.directories.output=old"
+        working-directory: desktop
+        env: { CSC_IDENTITY_AUTO_DISCOVERY: "false" }
+      - uses: actions/upload-artifact@v4
+        with: { name: old-windows, path: "desktop/old/LightsOut-*.*", retention-days: 3 }
       - uses: actions/upload-artifact@v4
         with: { name: windows-test, path: desktop/windows.png }
   release:
@@ -95,13 +110,62 @@ jobs:
         run: |
           V=$(cat version.txt)
           if gh release view "v$V" > /dev/null 2>&1; then echo "v$V is already out"; exit 0; fi
-          gh release create "v$V" --target "$GITHUB_SHA" --title "Lights Out: Patient Zero $V beta" --notes-file "docs/notes-$V.md" \
-            got/android/LightsOut-Android.apk got/android/LightsOut-GooglePlay.aab got/windows/LightsOut-Windows-Setup.exe got/windows/LightsOut-Windows-Portable.zip
-          # Agora reads hub/feed.json to offer the new version. This push does not start another build
+          gh release create "v$V" --target "$GITHUB_SHA" --title "Lights Out: Patient Zero $V" --notes-file "docs/notes-$V.md" \
+            got/android/LightsOut-Android.apk got/android/LightsOut-GooglePlay.aab got/windows/LightsOut-Windows-Setup.exe got/windows/LightsOut-Windows-Setup.exe.blockmap got/windows/latest.yml got/windows/LightsOut-Windows-Portable.zip
+          # Agora and the game itself read hub/feed.json to offer the new version. This push does not start another build
           python3 - "$V" <<'PY'
-          import json, sys
+          import hashlib, json, os, sys
           v = sys.argv[1]; a, b, c = map(int, v.split('.'))
-          json.dump({'versionCode': a * 10000 + b * 100 + c, 'versionName': v, 'apk': f'https://github.com/polemarxos/Light-Out-Patient-Zero/releases/download/v{v}/LightsOut-Android.apk'}, open('hub/feed.json', 'w'))
+          url = f'https://github.com/polemarxos/Light-Out-Patient-Zero/releases/download/v{v}/'
+          def info(f):
+              h = hashlib.sha256()
+              with open(f, 'rb') as o:
+                  while b := o.read(1 << 20): h.update(b)
+              return {'size': os.path.getsize(f), 'sha256': h.hexdigest()}
+          json.dump({'versionCode': a * 10000 + b * 100 + c, 'versionName': v, 'apk': url + 'LightsOut-Android.apk', **info('got/android/LightsOut-Android.apk'), 'windows': {'zip': url + 'LightsOut-Windows-Portable.zip', **info('got/windows/LightsOut-Windows-Portable.zip')}}, open('hub/feed.json', 'w'))
           PY
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add hub/feed.json; git diff --cached --quiet || { git commit -qm "Feed: $V"; git pull --rebase -q origin main; git push -q origin HEAD:main; }
+  # an old build must find the new version, put it in and open again. On main it takes the version that was just released
+  update-android:
+    needs: [android, release]
+    if: always() && needs.android.result == 'success' && (github.ref != 'refs/heads/main' || needs.release.result == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: old-android, path: old }
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          [ "$GITHUB_REF" != refs/heads/main ] || sleep 330
+          curl -s https://raw.githubusercontent.com/polemarxos/Light-Out-Patient-Zero/main/hub/feed.json | python3 -c "import json,sys;print('WANT='+json.load(sys.stdin)['versionName'])" | tee -a $GITHUB_ENV
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 4096M
+          disk-size: 8G
+          emulator-options: -no-window -gpu swangle_indirect -noaudio -no-boot-anim
+          script: sh tools/update-test.sh "$WANT"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: update-android, path: shots/ }
+  update-windows:
+    needs: [windows, release]
+    if: always() && needs.windows.result == 'success' && (github.ref != 'refs/heads/main' || needs.release.result == 'success')
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: old-windows, path: old }
+      - uses: actions/download-artifact@v4
+        with: { name: windows, path: new }
+      - shell: pwsh
+        run: |
+          $v = (Get-Content version.txt).Trim()
+          if ($env:GITHUB_REF -eq "refs/heads/main") { Start-Sleep 330; ./tools/update-test.ps1 -Real -Want $v } else { ./tools/update-test.ps1 -Want $v }

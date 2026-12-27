@@ -19,6 +19,8 @@
     "appId": "com.polemarxos.lightsout",
     "files": [
       "main.js",
+      "preload.js",
+      "update.js",
       "web/**",
       "icon.png"
     ],
@@ -50,6 +52,16 @@
       "artifactName": "LightsOut-Windows-Setup.${ext}",
       "shortcutName": "Lights Out - Patient Zero",
       "deleteAppDataOnUninstall": false
-    }
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "polemarxos",
+        "repo": "Light-Out-Patient-Zero"
+      }
+    ]
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
   }
 }
