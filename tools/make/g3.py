@@ -12,6 +12,7 @@ def tree(f,m,start,head,n,r,step=.085,depth=0,lift=1.0):
 fine=lambda v:.012*fb(v*9)+.005*fb(v*26)
 def wet(b,e,d,s=7,bump=.5,sss=.35):return mat(b,e,.22,sss,bump,s,d,coat=1)
 k=what
+if k[:5]=='virus' and k[-1] in '123':ST=int(k[-1]);k='virus'
 if k=='heart':
     def f(v):
         y=v.y;q=Vector((v.x*(1.02+.10*y)-.18*min(0,y)*-1.2,y*1.35,v.z*.92*(1+.05*y)));t=max(0,-y);q.x*=1-.42*t**1.5;q.z*=1-.38*t**1.5;q.x+=.30*t**1.3
@@ -55,11 +56,11 @@ if k=='syr':
     dp=obj(ico(5,lambda v:V((v.x*.085,(v.y*.10 if v.y<0 else v.y*.16*(1-.2*v.y)),v.z*.085))),liq);dp.matrix_world=Matrix.Translation(R@V((0,-2.62,0)))
     D,Lz=9.6,68;off=(0,.12)
 if k=='virus':
-    n0=mat('#8f9aa8','#e8f0ff',.35,.5,.5,14,'#4a5262',coat=.5);f=lambda v:v*(1+.03*fb(v*2.6)+.012*fb(v*9));body(f,n0)
-    lip=ico(2);lip.materials.append(mat('#a7b1c0','#ffffff',.3,.4,.2,5,'#7682a0',coat=.6))
+    n0=mat(*[('#8f9aa8','#e8f0ff'),('#8a727c','#f4dcdc'),('#4a3038','#d08a7a')][ST-1],.35,.5,.5,14,['#4a5262','#4e333e','#1e1016'][ST-1],coat=.5);f=lambda v:v*(1+.03*fb(v*2.6)+.012*fb(v*9));body(f,n0)
+    lip=ico(2);lip.materials.append(mat(['#a7b1c0','#a98e98','#5a3a42'][ST-1],['#ffffff','#ffeaea','#e8a090'][ST-1],.3,.4,.2,5,['#7682a0','#6e4a58','#2a161c'][ST-1],coat=.6))
     for i,d in enumerate(fib(2600)):inst(lip,f(d)*1.004,None,.029*random.uniform(.8,1.2))
-    sp=trimer(mat('#a80f1c','#ff7a5e',.28,.4,.5,22,'#5a0610',coat=.7),.42,.135);gly=ico(2,lambda v:v*(1+.3*fb(v*3)));gly.materials.append(mat('#ff9a4a','#ffe0b0',.3,.5,.4,9,'#c85a1a',coat=.6));M_=ico(3,lambda v:v*(1+.2*fb(v*2)));M_.materials.append(mat('#e8a92e','#fff0b0',.3,.4,.4,8,'#a86a10',coat=.6))
-    for i,d in enumerate(fib(50)):
+    sp=trimer(mat(['#a80f1c','#a80f3c','#8a0614'][ST-1],['#ff7a5e','#ff7a96','#ff5a36'][ST-1],.28,.4,.5,22,['#5a0610','#50061e','#30020a'][ST-1],coat=.7),.42,.135);gly=ico(2,lambda v:v*(1+.3*fb(v*3)));gly.materials.append(mat('#ff9a4a','#ffe0b0',.3,.5,.4,9,'#c85a1a',coat=.6));M_=ico(3,lambda v:v*(1+.2*fb(v*2)));M_.materials.append(mat('#e8a92e','#fff0b0',.3,.4,.4,8,'#a86a10',coat=.6))
+    for i,d in enumerate(fib([50,82,112][ST-1])):
         d=(d+Vector([random.gauss(0,.045) for _ in range(3)])).normalized();tl=(d+Vector([random.gauss(0,.13) for _ in range(3)])).normalized();q=up(tl,random.random()*6);inst(sp,f(d)*.985,q,random.uniform(.92,1.08))
         for _ in range(5):a=random.random()*6.28;hh=random.uniform(.16,.40);p=f(d)*.985+q@Vector((.15*cos(a),.15*sin(a),hh));inst(gly,p,None,random.uniform(.016,.03))
     for d in fib(190):
