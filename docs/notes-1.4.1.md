@@ -5,10 +5,14 @@
 ### New in 1.4.1
 - Places from the internet open much faster: the houses no longer wait for the photos of the map, and loading starts while you are still zooming in.
 - A small sign shows that a place is being built.
+- A Patient Zero button on the map takes you straight to him.
+- The infected are red dots, on the map and in the cities, instead of whole areas turning red. The more people infected, the more dots.
 
 ### Νέα στην 1.4.1
 - Τα μέρη από το ίντερνετ ανοίγουν πολύ πιο γρήγορα: τα σπίτια δεν περιμένουν πια τις φωτογραφίες του χάρτη, και το φόρτωμα αρχίζει ενώ ακόμα ζουμάρεις.
 - Μια μικρή ένδειξη δείχνει ότι στήνεται ένα μέρος.
+- Το κουμπί Patient Zero πάνω στον χάρτη σε πάει κατευθείαν δίπλα του.
+- Οι μολυσμένοι είναι κόκκινες κουκκίδες, στον χάρτη και στις πόλεις, αντί να κοκκινίζουν ολόκληρες περιοχές. Όσο περισσότεροι μολυσμένοι, τόσο περισσότερες κουκκίδες.
 
 ### New in 1.4
 - The whole Earth in 3D: zoom in anywhere and the real houses, streets, woods and hills of that place are built in a few seconds. Needs internet.
