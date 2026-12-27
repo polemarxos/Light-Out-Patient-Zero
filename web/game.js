@@ -348,11 +348,13 @@ function countryAt(x, y) {
   const X = wx(x), Y = wy(y), u = Math.floor((X + M) / TW * IW), v = Math.floor((Y + M) / TH * IH); if (u >= 0 && v >= 0 && u < IW && v < IH && ID[v * IW + u]) return ID[v * IW + u] - 1;
   let hit = -1, m = 22 / V.z; for (let i = 0; i < NC; i++) { const d = Math.hypot(C[i].x - X, C[i].y - Y); if (d < m) { m = d; hit = i; } } return hit;
 }
+// a bubble bursts, by a finger or by itself (the chemotaxis perk)
+function burst(b, auto) { const p = orbPos(b), o = pop(S, b.id); if (!o) return; snd(o.k === 'dna' ? 'pop' : 'cure'); if (!auto) navigator.vibrate?.(8); floats.push({ x: p[0], y: p[1], t: 0, s: o.k === 'dna' ? '+' + o.got : '−1%', c: o.k === 'dna' ? '#ff9a90' : '#5af0cc' }); hud(); }
 function tap(x, y) {
   if (tip) endTip();
   if (aim) { const i = countryAt(x, y); if (i >= 0) { aim = false; fire(i); } return; }
   let best = null, bd = 30; for (const o of S.orbs) { const [u, v] = orbPos(o), d = Math.hypot(u - x, v - 14 - y); if (d < bd) { bd = d; best = o; } }
-  if (best) { const p = orbPos(best), o = pop(S, best.id); snd(o.k === 'dna' ? 'pop' : 'cure'); navigator.vibrate?.(8); floats.push({ x: p[0], y: p[1], t: 0, s: o.k === 'dna' ? '+' + o.got : '−1%', c: o.k === 'dna' ? '#ff9a90' : '#5af0cc' }); hud(); return; }
+  if (best) { burst(best); return; }
   if (!CITY.on) for (const i of S.labs) if (Math.hypot(sx(C[i].x) - x, sy(C[i].y) - y) < 24) { sel = i; snd('flask'); card(); dirty = true; return; }
   if (CITY.on) return; if (V.z > 3.4) { const i = nearCity(x, y, 26); if (i >= 0) return enterCity(i); }
   sel = countryAt(x, y); if (sel >= 0) snd('tap'); card(); dirty = true;
@@ -537,7 +539,7 @@ let last = 0, guideT = 0, hudT = 0, saveT = 0, mapT = 0;
 function frame(now) {
   requestAnimationFrame(frame); if (S && !tip && now > guideT) { guideT = now + 400; guide(); } const dt = Math.min(.1, (now - last) / 1000); last = now; if (!S) return;
   if (speed && !sheet && !S.over) { acc += dt * speed * 2.2; while (acc >= 1 && !sheet && !S.over) { acc -= 1; step(S); if (S.ev.length) events(); }
-    for (let k = S.orbs.length - 1; k >= 0; k--) if ((S.orbs[k].t += dt) > 12) S.orbs.splice(k, 1);
+    { const auto = perk(S, 'chemo'); for (let k = S.orbs.length - 1; k >= 0; k--) { const o = S.orbs[k]; o.t += dt; if (auto && o.t > 3) burst(o, true); else if (o.t > 12) S.orbs.splice(k, 1); } }
     if (now - hudT > 300) { hudT = now; hud(); if (sel >= 0) card(); } if (now - saveT > 6000) { saveT = now; save(); achieve(); mood(); const d = S.tD / WORLD; if (S.tI > 1e6 && stats(S).sev > 0 && Math.random() < .4) play(Math.random() < .5 ? 's_cough1' : 's_cough2', .22 + Math.random() * .2); if (d > .3 && d < .7 && Math.random() < .35) play('s_whisper', .3 + d * .3); }
     if (now > newsT && newsT) { if (now > newsT + 7000) headline(); else $('#news span').style.opacity = 0; } }
   else if (now > newsT && newsT) $('#news span').style.opacity = 0;

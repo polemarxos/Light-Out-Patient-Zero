@@ -347,6 +347,9 @@ if what[0]=='i' and what!='ice':
     if I=='i_syr':
         g=mat('#e6f4ff','#ffffff',.03,0,0,trans=1,coat=1);l=mat('#e0a828','#fff0a0',.1,.2,0,trans=.3,coat=1);w=mat('#e8ecf0','#ffffff',.25);s=mat('#b8c0c8','#ffffff',.18,0,0,metal=1);M=Matrix.Rotation(-.75,4,'Z')
         for P,m in(([(0,-1.0),(.34,-1.0),(.34,.85),(0,.85)],g),([(0,-.96),(.28,-.96),(.28,.1),(0,.1)],l),([(0,.1),(.27,.1),(.27,.26),(.07,.27),(.07,1.5),(.3,1.5),(.3,1.6),(0,1.6)],w),([(.5,.8),(.5,.9),(.3,.9),(.3,.8),(.5,.8)],w),([(0,-1.2),(.1,-1.2),(.13,-1.0),(0,-1.0)],w),([(0,-2.0),(.02,-2.0),(.026,-1.2),(0,-1.2)],s)):L_(P,m).matrix_world=M
+    if I=='i_chemo':
+        rod(mat('#5f8f3a','#dff2a8',.5,.3,.55,8,'#2f5a24'),mat('#b9d884','#fff6d8',.5,.2,0),L=.52,R=.36,rot=Matrix.Rotation(1.15,3,'Y')@Matrix.Rotation(.45,3,'X'),at=Vector((-.45,-.35,0)),nh=260,fl=5)
+        for (x,y,z,r,c) in((1.05,.95,.1,.52,'#d3202a'),(1.35,-.25,-.2,.36,'#12a884'),(.15,1.35,-.3,.30,'#d3202a'),(.62,.30,.5,.13,'#ffb060'),(.30,.02,.6,.09,'#ffb060')):sph(mat(c,'#ffffff',.08,.35,0,4,coat=1),(x,y,z),r,lambda v:v)
     if I in('i_biof','i_caps','i_plas'):
         g=mat('#6f9a45','#e0f2a8',.4,.4,.4,8,'#38601f');rr=lambda m,p,q,l=.42,r=.2,b=0:(lambda o:setattr(o,'matrix_world',Matrix.Translation(p)@Matrix.Rotation(q,4,'Z')@Matrix.Rotation(b,4,'X')@Matrix.Diagonal((1,1,1,1))))(sph(m,(0,0,0),1,lambda v:Vector((v.x*r,v.y*r+math.copysign(l*min(1,abs(v.y)*5),v.y),v.z*r))*(1+.03*fb(v*4))))
         if I=='i_caps':rr(g,(0,0,0),-.7,.75,.42);rr(mat('#d8f0c0','#ffffff',.05,.1,.05,trans=.9,coat=1),(0,0,0),-.7,.85,.78)

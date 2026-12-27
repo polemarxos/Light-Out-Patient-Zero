@@ -8,7 +8,7 @@ Downloads: [Releases](../../releases/latest)
 
 | Folder | What it is |
 |---|---|
-| `web/` | The game: `sim.js` rules, `strains.js` traits, `perks.js` the 50 perks and their sources, `extra.js` history, guide and Patient Zero, `data.js` texts and numbers, `game.js` drawing, menus and sound |
+| `web/` | The game: `sim.js` rules, `strains.js` traits, `perks.js` the 51 perks and their sources, `extra.js` history, guide and Patient Zero, `data.js` texts and numbers, `game.js` drawing, menus and sound |
 | `android/` | Android shell (WebView) |
 | `desktop/` | Windows shell (Electron) |
 | `tools/` | Tests and helpers |
