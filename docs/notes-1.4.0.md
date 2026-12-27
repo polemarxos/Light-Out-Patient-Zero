@@ -1,0 +1,41 @@
+> **Your progress stays.** The game finds this version by itself.
+>
+> **Η πρόοδός σου μένει.** Το παιχνίδι βρίσκει μόνο του αυτή την έκδοση.
+
+### New in 1.4
+- The whole Earth in 3D: zoom in anywhere and the real houses, streets, woods and hills of that place are built in a few seconds. Needs internet.
+- Places you have seen stay on the device and open again without internet.
+- Patient Zero walks in the capital where your game began. Tap the name to follow.
+- In the streets the disease passes only between people who come close, and you see it happen.
+- Normal speed is slower, and time slows down even more when you zoom into a city.
+- Hills, fields and towns reach the horizon around every city when there is internet.
+- The game asks again for an update when the server does not answer the first time.
+
+### Νέα στην 1.4
+- Όλη η Γη σε 3D: ζούμαρε οπουδήποτε, και τα αληθινά σπίτια, οι δρόμοι, τα δάση και οι λόφοι εκείνου του μέρους στήνονται σε λίγα δευτερόλεπτα. Θέλει ίντερνετ.
+- Τα μέρη που έχεις δει μένουν στη συσκευή και ανοίγουν ξανά χωρίς ίντερνετ.
+- Ο Patient Zero περπατάει στην πρωτεύουσα όπου ξεκίνησε το παιχνίδι σου. Πάτα το όνομά του για να τον ακολουθήσεις.
+- Στους δρόμους η αρρώστια περνάει μόνο ανάμεσα σε ανθρώπους που πλησιάζουν, και το βλέπεις να συμβαίνει.
+- Ο κανονικός ρυθμός είναι πιο αργός, και ο χρόνος πάει ακόμα πιο αργά όταν ζουμάρεις σε πόλη.
+- Λόφοι, χωράφια και κωμοπόλεις μέχρι τον ορίζοντα γύρω από κάθε πόλη, όταν υπάρχει ίντερνετ.
+- Το παιχνίδι ξαναζητάει την ενημέρωση όταν ο server δεν απαντήσει με την πρώτη.
+
+### The game
+**Lights Out: Patient Zero** is a pandemic strategy game with a horror mood. You are the disease. Every light that goes out was someone.
+
+- Six pathogens, 40 real biological traits each, and combinations you can see before you buy
+- The whole Earth from satellite pictures, with real day and night and seasons
+- Choose who Patient Zero is, and watch countries fall from full hospitals to silence
+- 7 special worlds and 6 scenarios from history, an encyclopaedia with sources, 18 achievements
+- English and Greek. No ads, plays offline; only the places outside the game's 502 cities need internet, once. An account only if you want cloud save
+
+### Download
+- **Android 8 or newer:** `LightsOut-Android.apk`
+- **Windows 10 or 11 (64-bit):** `LightsOut-Windows-Setup.exe`, or `LightsOut-Windows-Portable.zip` without installation
+- `LightsOut-GooglePlay.aab` is only for uploading to Google Play
+
+Windows may say "Windows protected your PC", because the program has no paid certificate. Choose **More info**, then **Run anyway**.
+
+---
+
+**Ελληνικά:** Παιχνίδι στρατηγικής και τρόμου. Εσύ είσαι η αρρώστια. Για Android κατέβασε το `LightsOut-Android.apk`. Για Windows το `LightsOut-Windows-Setup.exe`. Αν τα Windows δείξουν προειδοποίηση, πάτα «Περισσότερες πληροφορίες» και μετά «Εκτέλεση».

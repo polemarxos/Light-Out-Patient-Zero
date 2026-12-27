@@ -4,6 +4,7 @@ const path = require('path'), fs = require('fs'), { pathToFileURL } = require('u
 protocol.registerSchemesAsPrivileged([{ scheme: 'app', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true } }]);
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 if (!app.requestSingleInstanceLock()) app.quit();
+app.userAgentFallback = app.userAgentFallback + ' LightsOutApp'; // the map servers want to know who asks
 let win = null;
 const prefs = () => path.join(app.getPath('userData'), 'window.json');
 const read = () => { try { return JSON.parse(fs.readFileSync(prefs(), 'utf8')); } catch { return { full: true }; } };
