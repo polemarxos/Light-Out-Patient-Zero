@@ -3,22 +3,24 @@
 > **Beta, με διαγραφή προόδου.** Το παιχνίδι είναι ακόμα σε δοκιμή. **Αυτή η ενημέρωση σβήνει την πρόοδό σου, και το ίδιο θα κάνει κάθε ενημέρωση μέχρι να τελειώσει η beta:** στελέχη που άνοιξες, κληρονομιά, επιτεύγματα, ρεκόρ και την παρτίδα στη μέση. Η γλώσσα και οι ρυθμίσεις ήχου μένουν.
 
 ### New in 1.2
-- A new world: zoom smoothly from the whole Earth down to the streets of 173 cities in 3D.
+- A new world: zoom smoothly from the whole Earth down to the streets of 500 cities in 3D, at least one for each country.
 - Planes fly between real airports, and ships sail real sea lanes between real ports.
-- Evolve is split into Transmission, Symptoms and Abilities, and fits the screen without scrolling.
+- Evolve is split into Transmission, Symptoms and Abilities, and fits the screen without scrolling, with bigger icons.
 - New, detailed icons and pathogens.
 - New legacy perk, Chemotaxis: bubbles pop by themselves.
 - The children's song plays once at 30% of people alive and once at 15%.
 - The end screen fits the whole screen.
+- A win on Brutal opens two legacy perks, and the strain gets a golden outline.
 
 ### Νέα στην 1.2
-- Νέος κόσμος: ομαλό ζουμ από όλη τη Γη μέχρι τους δρόμους 173 πόλεων σε 3D.
+- Νέος κόσμος: ομαλό ζουμ από όλη τη Γη μέχρι τους δρόμους 500 πόλεων σε 3D, τουλάχιστον μία για κάθε χώρα.
 - Τα αεροπλάνα πετούν ανάμεσα σε πραγματικά αεροδρόμια και τα πλοία ακολουθούν πραγματικές θαλάσσιες γραμμές ανάμεσα σε πραγματικά λιμάνια.
-- Η Εξέλιξη χωρίστηκε σε Μετάδοση, Συμπτώματα και Ικανότητες, και χωράει στην οθόνη χωρίς κύλιση.
+- Η Εξέλιξη χωρίστηκε σε Μετάδοση, Συμπτώματα και Ικανότητες, και χωράει στην οθόνη χωρίς κύλιση, με μεγαλύτερα εικονίδια.
 - Νέα, λεπτομερή εικονίδια και μικρόβια.
 - Νέο perk κληρονομιάς, Χημειοταξία: οι φούσκες σκάνε μόνες τους.
 - Το τραγούδι των παιδιών παίζει μία φορά στο 30% ζωντανών και μία στο 15%.
 - Η οθόνη του τέλους χωράει ολόκληρη.
+- Η νίκη στη Βάναυση ανοίγει δύο κληρονομιές και βάζει χρυσό περίγραμμα στο στέλεχος.
 
 ### The game
 **Lights Out: Patient Zero** is a pandemic strategy game with a horror mood. You are the disease. Every light that goes out was someone.

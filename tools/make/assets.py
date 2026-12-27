@@ -14,12 +14,12 @@ for f in os.listdir('geo/w/hd2'):
             H.append(k)
         except Exception as e:print(e)
 json.dump(sorted(H),open('web/a/hd/index.json','w'))
-C=json.load(open('city/caps.json'));o={}
+C=json.load(open('city/caps.json'));PO={k:v[4] for k,v in json.load(open('city/more.json')).items()};o={}
 for k,v in C.items():
     f=f'city/out2/{k}.bin';j=f'lv/out/{k}.json'
     if not(os.path.exists(f) and os.path.exists(f'lv/out/{k}g.webp') and os.path.exists(j)):continue
     shutil.copy(f,'web/a/city/'+k+'.bin')
     for lv in'12':
         for e in('d.avif','l.avif','i.png'):shutil.copy(f'lv/out/{k}{lv}{e}','web/a/city/')
-    shutil.copy(f'lv/out/{k}g.webp','web/a/city/');q=json.load(open(j));o[k]=v[:2]+[round(q[0],4),round(q[1],4),round(q[2],4),round(q[3],4)]+[float('%.6g'%x) for x in q[4:]]
+    shutil.copy(f'lv/out/{k}g.webp','web/a/city/');q=json.load(open(j));o[k]=v[:2]+[round(q[0],4),round(q[1],4),round(q[2],4),round(q[3],4)]+[float('%.6g'%x) for x in q[4:]]+([PO[k]] if k in PO else [])
 json.dump(o,open('web/a/city/index.json','w'),ensure_ascii=False,separators=(',',':'));print(len(H),len(o))

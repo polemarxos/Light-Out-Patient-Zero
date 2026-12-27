@@ -3,8 +3,8 @@ import os,sys,json,re,math;os.chdir('/home/claude/plague/geo/w');src=open('tileq
 import mapbox_vector_tile as MV
 from PIL import Image
 IDX=json.load(open('/home/claude/plague/city/caps.json'));SH={}
-for l in open('/home/claude/plague/city/pack.log'):
-    m=re.match(r'(\w\w) .*shift (-?\d+),(-?\d+)',l)
+for l in list(open('/home/claude/plague/city/pack.log'))+list(open('/home/claude/plague/city/pack2.log')):
+    m=re.match(r'(\w+) .*shift (-?\d+),(-?\d+)',l)
     if m:SH[m[1]]=(int(m[2]),int(m[3]))
 RC={'motorway':1,'trunk':.95,'primary':.8,'secondary':.62,'tertiary':.45,'minor':.3}
 def merc(l,la,z):n=2**z*256;return (l+180)/360*n,(1-np.arcsinh(np.tan(np.radians(la)))/np.pi)/2*n
@@ -24,7 +24,7 @@ def hdcrop(X0,Y0,sz,n):
     gx=X0+(np.arange(n)+.5)/n*sz;gy=Y0+(np.arange(n)+.5)/n*sz;out=np.zeros((n,n,3),np.float32);w=np.zeros((n,n),np.float32)
     for i in range(int((gx[0]+30)//63),int((gx[-1]+30)//63)+1):
         for j in range(int((gy[0]+30)//63),int((gy[-1]+30)//63)+1):
-            a=cv2.imread(f'../web/a/hd/{i}_{j}d.webp')
+            a=cv2.imread(f'../geo/w/hd2/{i}_{j}d.webp')
             if a is None:continue
             u=(gx-(-30+i*63-.5))*16-.5;v=(gy-(-30+j*63-.5))*16-.5;U_,V_=np.meshgrid(u.astype(np.float32),v.astype(np.float32));m=((U_>=7.5)&(U_<1015.5)&(V_>=7.5)&(V_<1015.5));r=cv2.remap(a,U_,V_,cv2.INTER_LINEAR);out[m]=r[m];w[m]=1
     return out,w
@@ -77,7 +77,7 @@ def one(k):
         q=ids==0
         if q.any() and (~q).any():
             _,lab=cv2.distanceTransformWithLabels(q.astype(np.uint8),cv2.DIST_L2,5,labelType=cv2.DIST_LABEL_PIXEL);lut=np.zeros(lab.max()+1,np.uint8);lut[lab[~q]]=ids[~q];ids[q]=lut[lab[q]]
-        Image.fromarray(np.clip(P,0,255).astype(np.uint8)[...,::-1]).save(f'out/{k}{lv}d.avif','AVIF',quality=37,speed=5);Image.fromarray(L).save(f'out/{k}{lv}l.avif','AVIF',quality=40,speed=5);cv2.imwrite(f'out/{k}{lv}i.png',cv2.resize(ids,(512,512),interpolation=cv2.INTER_NEAREST),[16,9]);S_+=sum(os.path.getsize(f'out/{k}{lv}{e}') for e in('d.avif','l.avif','i.png'));prev=(X0,Y0,sz,P)
+        Image.fromarray(np.clip(P,0,255).astype(np.uint8)[...,::-1]).save(f'out/{k}{lv}d.avif','AVIF',quality=37,speed=6);Image.fromarray(L).save(f'out/{k}{lv}l.avif','AVIF',quality=40,speed=6);cv2.imwrite(f'out/{k}{lv}i.png',cv2.resize(ids,(512,512),interpolation=cv2.INTER_NEAREST),[16,9]);S_+=sum(os.path.getsize(f'out/{k}{lv}{e}') for e in('d.avif','l.avif','i.png'));prev=(X0,Y0,sz,P)
     n=512;g=(np.arange(n)+.5)/n*4400-2200;gx,gy=np.meshgrid(g,g);la=la0-gy/111320;lon=lo0+gx/(111320*math.cos(math.radians(la0)));P=photo(lon,la,14).astype(np.float32);save(f'out/{k}g.webp',P.clip(0,255).astype(np.uint8),62);S_+=os.path.getsize(f'out/{k}g.webp')
     a,b=fwd(np.array([lo0,lo0,lo0+.01]),np.array([la0,la0+.01,la0]));m1=1113.2;m2=1113.2*math.cos(math.radians(la0));J=[(a[2]-a[0])/m2,(b[2]-b[0])/m2,(a[1]-a[0])/m1,(b[1]-b[0])/m1] # map units for each metre to the east and to the north
     json.dump([la0,lo0,cx,cy]+J,open(f'out/{k}.json','w'));return S_

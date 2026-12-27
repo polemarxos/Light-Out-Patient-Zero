@@ -1,5 +1,5 @@
 import json,math,os,subprocess,concurrent.futures as F,mapbox_vector_tile
-CT_=json.load(open('../web/a/city/index.json'));T=json.loads(subprocess.check_output(['curl','-s','https://tiles.openfreemap.org/planet']))['tiles'][0]
+CT_=None;T=json.loads(subprocess.check_output(['curl','-s','https://tiles.openfreemap.org/planet']))['tiles'][0]
 import sys;sys.path.insert(0,'.')
 src=open('../geo/w/tileq.py').read();os.chdir('../geo/w');exec(src[:src.index('@functools.lru_cache(24)')]);os.chdir('../../lv')
 def need(cx,cy,half,z):
@@ -7,6 +7,12 @@ def need(cx,cy,half,z):
     return [(z,a%n,b) for a in range(int(np.floor(X.min())),int(np.floor(X.max()))+1) for b in range(max(0,int(np.floor(Y.min()))),min(n-1,int(np.floor(Y.max())))+1)]
 LV=((4.0,10,9),(.55,13,12))
 if __name__=='__main__':
+    import re;I=json.load(open('../city/caps.json'));CT_={}
+    for l in list(open('../city/pack.log'))+list(open('../city/pack2.log')):
+        m=re.match(r'(\w+) .*shift (-?\d+),(-?\d+)',l)
+        if m and m[1] in open('../city/redo').read().split():
+            k=m[1];_,_,la,lo=I[k];la-=int(m[3])/111320;lo+=int(m[2])/(111320*math.cos(math.radians(la)));x,y=[float(v) for v in fwd(np.array(lo),np.array(la))];CT_[k]=[0,0,la,lo,x,y]
+    print('cities',len(CT_),flush=True)
     J=set()
     for k,c in CT_.items():
         for half,ze,zo in LV:
@@ -24,7 +30,7 @@ if __name__=='__main__':
             if r=='200':os.replace(f+'.t',f);return 1
             if r in('204','404'):open(f,'wb').close();return 1
         print('FAIL',u,flush=True);return 0
-    with F.ThreadPoolExecutor(10) as p:
+    with F.ThreadPoolExecutor(20) as p:
         n=0
         for i,r in enumerate(p.map(g,sorted(J))):
             n+=r

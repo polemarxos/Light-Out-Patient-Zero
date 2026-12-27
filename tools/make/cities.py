@@ -68,10 +68,12 @@ def one(k):
         if len(q)<3 or cv2.contourArea(q)<11:continue
         K.append((r,b[0],b[1],q))
     area=sum(cv2.contourArea(b[3]) for b in K)/(math.pi*BR*BR);filled=0
-    if area<.075:
+    if area<.075 or (len(K)<1300 and area<.13):
         # the map has streets but few houses here: invented houses stand along the streets, never on water, parks, streets or real houses
         N=BR*2;k2=N/(2*BR);occ=np.zeros((N,N),np.uint8);px=lambda a:np.round((np.array(a,float)-[ox,oy]+BR)*k2).astype(np.int32)
-        for t,rs in PG:cv2.fillPoly(occ,[px(rs[0])],255)
+        for t,rs in PG:
+            m=np.zeros((N,N),np.uint8);cv2.fillPoly(m,[px(r) for r in rs],255)
+            if t==3 or (m>0).mean()<.05:occ|=m
         for b in K:cv2.fillPoly(occ,[np.round((b[3]+BR)*k2).astype(np.int32)],255)
         occ=cv2.dilate(occ,np.ones((5,5),np.uint8))
         for c,l in RD:
@@ -121,7 +123,7 @@ def one(k):
 if __name__=='__main__':
     ks=sys.argv[1:] or list(caps)
     from multiprocessing import Pool
-    with Pool(2) as p:
+    with Pool(3) as p:
         for k in ks:p.apply_async(one,(k,),error_callback=lambda e,k=k:print('ERR',k,repr(e),flush=True))
         p.close();p.join()
     print('END',flush=True)
