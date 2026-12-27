@@ -2,7 +2,7 @@
 const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const store = { get(k) { try { return JSON.parse(localStorage.getItem('omega.' + k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem('omega.' + k, JSON.stringify(v)); } catch {} } };
 /* ---------- the version. The beta ended with 1.2: progress is never erased again ---------- */
-const VERSION = '1.2.0', was = store.get('season'), news = !!was && was !== VERSION; store.set('season', VERSION);
+const VERSION = '1.3.0', was = store.get('season'), news = !!was && was !== VERSION; store.set('season', VERSION);
 let L = store.get('lang') ?? (/^el/.test(navigator.language) ? 0 : 1), mute = store.get('mute') || false;
 const t = k => T[k][L], tx = a => a[L], cn = i => L ? C[i].en : C[i].el, loc = () => L ? 'en' : 'el', img = ic => `<img src="a/i_${ic}.webp" alt="">`, form = (k, n) => `a/p_${k}${n}.webp`;
 const X = '<svg class="i" viewBox="0 0 24 24"><path d="M5.500 4 12 10.500 18.500 4 20 5.500 13.500 12 20 18.500 18.500 20 12 13.500 5.500 20 4 18.500 10.500 12 4 5.500z"/></svg>';
