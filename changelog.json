@@ -1,5 +1,27 @@
 [
   {
+    "version": "1.2.0",
+    "date": "2026-12-27",
+    "changes": [
+      "A new world: zoom smoothly from the whole Earth down to the streets of 173 cities in 3D",
+      "Planes fly between real airports, and ships sail real sea lanes between real ports",
+      "Evolve is split into Transmission, Symptoms and Abilities, and fits the screen without scrolling",
+      "New, detailed icons and pathogens",
+      "New legacy perk, Chemotaxis: bubbles pop by themselves",
+      "The children's song plays once at 30% of people alive and once at 15%",
+      "The end screen fits the whole screen"
+    ],
+    "changes_el": [
+      "Νέος κόσμος: ομαλό ζουμ από όλη τη Γη μέχρι τους δρόμους 173 πόλεων σε 3D",
+      "Τα αεροπλάνα πετούν ανάμεσα σε πραγματικά αεροδρόμια και τα πλοία ακολουθούν πραγματικές θαλάσσιες γραμμές ανάμεσα σε πραγματικά λιμάνια",
+      "Η Εξέλιξη χωρίστηκε σε Μετάδοση, Συμπτώματα και Ικανότητες, και χωράει στην οθόνη χωρίς κύλιση",
+      "Νέα, λεπτομερή εικονίδια και μικρόβια",
+      "Νέο perk κληρονομιάς, Χημειοταξία: οι φούσκες σκάνε μόνες τους",
+      "Το τραγούδι των παιδιών παίζει μία φορά στο 30% ζωντανών και μία στο 15%",
+      "Η οθόνη του τέλους χωράει ολόκληρη"
+    ]
+  },
+  {
     "version": "1.1.1",
     "date": "2026-12-26",
     "changes": [
