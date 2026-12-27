@@ -480,9 +480,10 @@ function card(tick) { if (tick && performance.now() < cardHold) return;
     `<div class="bar" style="margin-top:6px"><i style="width:${w(S.D[i])};background:var(--dead)"></i><i style="width:${w(S.I[i])};background:var(--red)"></i><i style="width:${w(S.R[i])};background:var(--teal)"></i></div><div class="nums"><span>${t('infected')}<b>${num(S.I[i])}</b></span><span>${t('dead')}<b>${num(S.D[i])}</b></span><span>${t(S.R[i] > 1 ? 'cured' : 'healthy')}<b>${num(Math.max(0, c.p - S.I[i] - S.D[i]))}</b></span></div>` + (S.labs.includes(i) ? `<button class="lab" id="labB" ${S.dna < labCost(S) || S.I[i] < 1 ? 'disabled' : ''}>${t('breaklab')}: ${labCost(S)} DNA</button>${S.I[i] < 1 ? `<p>${t('labneed')}</p>` : ''}` : `<div class="gates">${g('air')}${g('sea')}${g('land')}</div>`) + (CITY.has(i) && modern() ? `<button class="soft" id="cityB">${CITY.name(i)} ${t('in3d')}</button>` : ''));
 }
 // the card is drawn again every moment: not while a finger is on it, or its buttons would miss the touch
-$('#card').addEventListener('pointerdown', () => { cardHold = performance.now() + 700; });
-$('#card').onclick = e => {
-  cardHold = 0;
+let press = null;
+$('#card').addEventListener('pointerdown', e => { cardHold = performance.now() + 700; press = e.target.closest('button')?.id || null; });
+$('#card').onclick = ev => {
+  cardHold = 0; const e = { target: ev.target.closest('button') || press && document.getElementById(press) || ev.target }; press = null;
   if (e.target.closest('.x')) { sel = -1; card(); dirty = true; }
   else if (e.target.closest('#hereB')) { S.start = sel; infect(S, sel, 1); S.tI = 1; pulses.push({ x: C[sel].x, y: C[sel].y, t: 0, c: '#ff5a4e', r: 60 }); newsT = 0; say(`${t('day')} 1: ${S.name}, ${cn(sel)}`, 'good'); sel = -1; card(); snd('pow'); dirty = true; setSpeed(1); }
   else if (e.target.closest('#cityB')) enterCity(sel);
