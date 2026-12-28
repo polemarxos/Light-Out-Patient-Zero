@@ -101,6 +101,19 @@ jobs:
           $p = Start-Process -FilePath "dist\win-unpacked\Lights Out - Patient Zero.exe" -PassThru
           if (-not $p.WaitForExit(90000)) { $p.Kill(); throw "The game did not close by itself" }
           if (-not (Test-Path windows.png)) { throw "The game did not start" }
+      # the film of the spread must not freeze when the player goes to another window: the game is covered and minimised while it makes one
+      - name: Film while the window is away
+        shell: pwsh
+        working-directory: desktop
+        run: |
+          Add-Type 'using System; using System.Runtime.InteropServices; public class W { [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int c); [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h); }'
+          $p = Start-Process -FilePath "dist\win-unpacked\Lights Out - Patient Zero.exe" -ArgumentList "--remote-debugging-port=9333" -PassThru
+          Start-Sleep 20
+          $n = Start-Process notepad -WindowStyle Maximized -PassThru; Start-Sleep 3
+          $p.Refresh(); [W]::SetForegroundWindow($n.MainWindowHandle) | Out-Null; [W]::ShowWindow($p.MainWindowHandle, 6) | Out-Null
+          node ../tools/film-test.js 9333 film.mp4; $r = $LASTEXITCODE
+          $n, $p | ForEach-Object { try { $_.Kill() } catch {} }; Start-Sleep 3
+          if ($r -ne 0) { throw "The film failed" }
       - uses: actions/upload-artifact@v4
         with:
           name: windows
@@ -114,7 +127,11 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: old-windows, path: "desktop/old/LightsOut-*.*", retention-days: 3 }
       - uses: actions/upload-artifact@v4
-        with: { name: windows-test, path: desktop/windows.png }
+        with:
+          name: windows-test
+          path: |
+            desktop/windows.png
+            desktop/film.mp4
   release:
     if: github.ref == 'refs/heads/main'
     needs: [android, phone-test, windows]
