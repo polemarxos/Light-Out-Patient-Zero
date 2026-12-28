@@ -1,5 +1,21 @@
 [
   {
+    "version": "1.6.0",
+    "date": "2026-12-28",
+    "changes": [
+      "A News button: a list of what happens in the world. Tap a story and the game takes you there: riots, protests, quarantine, field hospitals, the army",
+      "Closed borders, airports and ports now show on the map",
+      "Harsher horror in the cities: blood, bodies under sheets, burning barricades, smoke, people running in panic. You can turn the blood off in the menu",
+      "The red dots now follow the real number of the sick. Before, dozens showed up close even with a handful of infected"
+    ],
+    "changes_el": [
+      "Κουμπί «Ειδήσεις»: λίστα με όσα συμβαίνουν στον κόσμο. Πατάς μία και το παιχνίδι σε πάει εκεί: ταραχές, διαδηλώσεις, καραντίνα, σκηνές νοσοκομείων, στρατός",
+      "Τα κλειστά σύνορα, αεροδρόμια και λιμάνια φαίνονται πια στον χάρτη",
+      "Πιο σκληρός τρόμος στις πόλεις: αίμα, σκεπασμένοι νεκροί, φλεγόμενα οδοφράγματα, καπνός, πλήθος που τρέχει πανικόβλητο. Το αίμα κλείνει από το μενού",
+      "Οι κόκκινες κουκκίδες ακολουθούν τον πραγματικό αριθμό των αρρώστων. Πριν, έβγαιναν δεκάδες από κοντά ακόμα και με ελάχιστους μολυσμένους"
+    ]
+  },
+  {
     "version": "1.5.0",
     "date": "2026-12-28",
     "changes": [
