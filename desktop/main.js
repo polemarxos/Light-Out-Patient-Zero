@@ -5,7 +5,7 @@ protocol.registerSchemesAsPrivileged([{ scheme: 'app', privileges: { standard: t
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 if (!app.requestSingleInstanceLock()) app.quit();
 app.userAgentFallback = app.userAgentFallback + ' LightsOutApp'; // the map servers want to know who asks
-let win = null;
+let win = null, quitting = false; app.on('before-quit', () => { quitting = true; });
 const prefs = () => path.join(app.getPath('userData'), 'window.json');
 const read = () => { try { return JSON.parse(fs.readFileSync(prefs(), 'utf8')); } catch { return { full: true }; } };
 function open() {
@@ -21,6 +21,8 @@ function open() {
   const keep = () => { try { fs.writeFileSync(prefs(), JSON.stringify({ full: win.isFullScreen() })); } catch {} };
   win.on('enter-full-screen', keep); win.on('leave-full-screen', keep);
   win.webContents.on('before-input-event', (e, k) => { if (k.type === 'keyDown' && (k.key === 'F11' || (k.key === 'Enter' && k.alt))) { win.setFullScreen(!win.isFullScreen()); e.preventDefault(); } });
+  // before the window closes, the progress goes to the cloud (at most 4 seconds; nothing of this when the program itself closes for an update)
+  let bye = false; win.on('close', e => { if (bye || quitting) return; e.preventDefault(); bye = true; win.hide(); Promise.race([win.webContents.executeJavaScript('window.__bye && window.__bye()').catch(() => {}), new Promise(r => setTimeout(r, 4000))]).then(() => win.destroy()); });
   const outside = u => { if (/^https:\/\//.test(u)) shell.openExternal(u); };
   win.webContents.setWindowOpenHandler(({ url }) => { outside(url); return { action: 'deny' }; });
   win.webContents.on('will-navigate', (e, u) => { if (!u.startsWith('app://game/')) { e.preventDefault(); outside(u); } });

@@ -1,5 +1,19 @@
 [
   {
+    "version": "1.4.5",
+    "date": "2026-12-28",
+    "changes": [
+      "Cloud save keeps phone and computer the same by itself: wins, achievements, legacies, records and the running game",
+      "Progress from two devices is joined, so nothing is lost. The game asks only when each device has a different game running",
+      "The game saves to the cloud after every win or lost game, every minute, and when you leave it"
+    ],
+    "changes_el": [
+      "Το Cloud save κρατάει μόνο του ίδια το κινητό και τον υπολογιστή: νίκες, επιτεύγματα, κληρονομιές, ρεκόρ και την παρτίδα που παίζεις",
+      "Η πρόοδος από δύο συσκευές ενώνεται, οπότε δεν χάνεται τίποτα. Ρωτάει μόνο όταν κάθε συσκευή έχει άλλη παρτίδα",
+      "Αποθηκεύει στο cloud μετά από κάθε νίκη ή ήττα, κάθε λεπτό, και όταν βγαίνεις"
+    ]
+  },
+  {
     "version": "1.4.4",
     "date": "2026-12-28",
     "changes": [
