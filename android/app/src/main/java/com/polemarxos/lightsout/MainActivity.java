@@ -47,6 +47,7 @@ public class MainActivity extends Activity {
         s.setTextZoom(100);
         s.setUserAgentString(s.getUserAgentString() + " LightsOutApp");
         if (updater != null) web.addJavascriptInterface(updater, "LO");
+        web.addJavascriptInterface(new Pictures.Door(this), "LOShare");
         final WebViewAssetLoader files = new WebViewAssetLoader.Builder()
             .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this)).build();
         web.setWebViewClient(new WebViewClient() {

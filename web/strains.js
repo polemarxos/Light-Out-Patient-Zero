@@ -3,7 +3,7 @@
 // A line that starts with / begins a new chain: it does not need the trait before it.
 // Combos: two icons ; infectivity,lethality ; name Greek|English. sources: overviews for further reading, shown in the encyclopedia.
 const RAW = {
-virus: { n: 'Ιός|Virus', org: 'Γρίπη και κορονοϊοί|Influenza and coronaviruses', def: 'Κορόνα|Crown', inf: 1.32, mut: .004, cure: .75,
+virus: { n: 'Ιός|Virus', org: 'Γρίπη και κορονοϊοί|Influenza and coronaviruses', def: 'Κορόνα|Crown', inf: 1.32, mut: .004, cure: .75, hard: 0.71,
 d: 'Περνάει γρήγορα από τον έναν στον άλλο και ξεφεύγει όταν πλησιάζει η θεραπεία.|Passes quickly from one person to the next and slips away as the cure closes in.',
 pw: ['coat', 130, 'Νέα παραλλαγή|New variant', 'Θεραπεία −14%. Οι θεραπευμένοι ξανακολλάνε.|Cure −14%. The cured can catch it again.'],
 rows: {
@@ -68,7 +68,7 @@ blood+heart;0,6;Έμφραγμα|Heart attack
 tube+sun2;0,8;Λευκοί πνεύμονες|White lungs`,
 sources: [['Flerlage κ.ά., Nature Reviews Microbiology 2021', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8023351'], ['PLOS Biology: influenza and coronaviruses', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8718010'], ['CDC: 1918 pandemic', 'https://archive.cdc.gov/www_cdc_gov/flu/pandemic-resources/1918-pandemic-h1n1.html']] },
 
-bact: { n: 'Βακτήριο|Bacterium', org: 'Yersinia pestis, η πανώλη|Yersinia pestis, plague', def: 'Πανώλη|Plague', inf: 1.14, mut: .0015, cure: .62,
+bact: { n: 'Βακτήριο|Bacterium', org: 'Yersinia pestis, η πανώλη|Yersinia pestis, plague', def: 'Πανώλη|Plague', inf: 1.14, mut: .0015, cure: .62, hard: 0.77,
 d: 'Το βακτήριο του Μαύρου Θανάτου. Όσο προχωρά η θεραπεία, τόσο δυναμώνει.|The bacterium of the Black Death. The further the cure gets, the stronger it grows.',
 pw: ['plas', 140, 'Ανθεκτικότητα|Resistance', 'Παγώνει τη θεραπεία για 35 μέρες.|Freezes the cure for 35 days.'],
 rows: {
@@ -134,7 +134,7 @@ tox+heart;0,6;Πήξη χωρίς τέλος|Endless clotting
 blood+bone;0,6;Μαύρος Θάνατος|Black Death`,
 sources: [['Yersinia pestis and plague: an updated view', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6760536'], ['Yersinia virulence factors, F1000Research 2016', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4909105'], ['Spyrou κ.ά., Nature 2022', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9217749']] },
 
-fung: { n: 'Μύκητας|Fungus', org: 'Aspergillus, Candida auris, εργότιο|Aspergillus, Candida auris, ergot', def: 'Μούχλα|Mould', inf: 1.02, mut: .0015, trip: .5, cure: 1.12,
+fung: { n: 'Μύκητας|Fungus', org: 'Aspergillus, Candida auris, εργότιο|Aspergillus, Candida auris, ergot', def: 'Μούχλα|Mould', inf: 1.02, mut: .0015, trip: .5, cure: 1.12, hard: 0.52,
 d: 'Ταξιδεύει δύσκολα, αλλά οι μολυσμένες χώρες που συνορεύουν δυναμώνουν η μία την άλλη.|Travels badly, but infected neighbours make each other stronger.',
 pw: ['wind', 42, 'Νέφος σπορίων|Spore cloud', 'Μολύνει τη χώρα που θα διαλέξεις και ίσως τους γείτονές της.|Infects the country you choose, and perhaps its neighbours.', 1],
 rows: {
@@ -200,7 +200,7 @@ tox+liver;0,6;Δηλητηριασμένη αποθήκη|Poisoned granary
 blood+heart;0,6;Μούχλα στην καρδιά|Mould in the heart`,
 sources: [['Lockhart κ.ά., Nature Reviews Microbiology 2023', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10859884'], ['Tackling antifungal resistance, 2022', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9466305'], ['World History Encyclopedia: St. Anthony’s Fire', 'https://www.worldhistory.org/St_Anthony%27s_Fire/']] },
 
-para: { n: 'Παράσιτο|Parasite', org: 'Τρυπανόσωμα, τοξόπλασμα, ελονοσία|Trypanosoma, Toxoplasma, malaria', def: 'Τρυπάνι|Borer', inf: 1, mut: .0012, dna: .95, cure: .7,
+para: { n: 'Παράσιτο|Parasite', org: 'Τρυπανόσωμα, τοξόπλασμα, ελονοσία|Trypanosoma, Toxoplasma, malaria', def: 'Τρυπάνι|Borer', inf: 1, mut: .0012, dna: .95, cure: .7, hard: 0.85,
 d: 'Κρύβεται σαν αυγά και εκκολάπτεται παντού μαζί. Στο τέλος κυβερνάει τους φορείς του.|Hides as eggs and hatches everywhere at once. In the end it rules its hosts.',
 pw: ['pupp', 48, 'Μαριονέτες|Puppets', 'Μια χώρα ανοίγει όλα της τα σύνορα και μολύνεται.|A country opens all its borders and is infected.', 2],
 rows: {
@@ -266,7 +266,7 @@ blood+kid;0,6;Μαύρο νερό|Black water
 chain+bone;0,8;Φραγμένα αγγεία|Blocked vessels`,
 sources: [['Mugnier κ.ά., PLOS Pathogens 2016', 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5008768/'], ['Parasites across the blood–brain barrier, 2012', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3396699'], ['Tissue tropism of trypanosomes, 2019', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6544988']] },
 
-prion: { n: 'Πρίον|Prion', org: 'Κρόιτσφελντ-Γιάκομπ, τρελές αγελάδες, κούρου|Creutzfeldt–Jakob, mad cow disease, kuru', def: 'Λήθη|Oblivion', inf: .97, mut: 0, cure: 2.1,
+prion: { n: 'Πρίον|Prion', org: 'Κρόιτσφελντ-Γιάκομπ, τρελές αγελάδες, κούρου|Creutzfeldt–Jakob, mad cow disease, kuru', def: 'Λήθη|Oblivion', inf: .97, mut: 0, cure: 2.1, hard: 1.05,
 d: 'Μια διπλωμένη πρωτεΐνη. Κανένα σύμπτωμα δεν φαίνεται, ώσπου να την ξυπνήσεις.|A misfolded protein. No symptom shows until you wake it.',
 pw: ['brain', 1, 'Ξύπνημα|Awakening', 'Όλα τα συμπτώματα ξεκινούν μαζί. Δεν γυρίζει πίσω.|Every symptom begins at once. There is no going back.', 0, 1],
 rows: {
@@ -332,7 +332,7 @@ spor+heart;0,7;Χωρίς ύπνο|No sleep
 larva+kid;0,8;Σιωπή|Silence`,
 sources: [['Brown κ.ά., Emerging Infectious Diseases 2012', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3358170'], ['CDC: BSE', 'https://www.cdc.gov/prions/bse/index.html'], ['CDC: CJD infection control', 'https://www.cdc.gov/prions/cjd/infection-control.html']] },
 
-ice: { n: 'Αρχαίος ιός|Ancient virus', org: 'Pithovirus sibericum, από το μόνιμα παγωμένο έδαφος|Pithovirus sibericum, from the permafrost', def: 'Παγετός|Frost', inf: 1.12, mut: .0015, cure: .82,
+ice: { n: 'Αρχαίος ιός|Ancient virus', org: 'Pithovirus sibericum, από το μόνιμα παγωμένο έδαφος|Pithovirus sibericum, from the permafrost', def: 'Παγετός|Frost', inf: 1.12, mut: .0015, cure: .82, hard: 0.58,
 note: 'Ο Pithovirus είναι πραγματικός, αλλά μολύνει μόνο αμοιβάδες. Οι κλάδοι «Στον άνθρωπο» και «Χειμώνας» είναι φαντασία, και το λένε.|Pithovirus is real, but it infects only amoebae. The branches “In humans” and “Winter” are fiction, and say so.',
 d: 'Κοιμόταν 30.000 χρόνια στους πάγους. Λατρεύει το κρύο και υποφέρει στη ζέστη.|It slept in the ice for 30,000 years. It loves the cold and suffers in the heat.',
 pw: ['cryst', 120, 'Μεγάλος παγετός|The great freeze', 'Για 50 μέρες όλος ο κόσμος είναι παγωμένος.|For 50 days the whole world is frozen.'],
@@ -402,7 +402,7 @@ sources: [['Legendre κ.ά., PNAS 2014', 'https://pubmed.ncbi.nlm.nih.gov/245915
 // unpack
 const STRAINS = {};
 for (const [k, s] of Object.entries(RAW)) {
-  const S = STRAINS[k] = { inf: s.inf, mut: s.mut, dna: s.dna, cure: s.cure, trip: s.trip, n: tr(s.n), org: tr(s.org), def: tr(s.def), d: tr(s.d), note: s.note && tr(s.note), sources: s.sources, nodes: {}, pw: { ic: s.pw[0], cd: s.pw[1], n: tr(s.pw[2]), d: tr(s.pw[3]), aim: s.pw[4] || 0, once: s.pw[5] || 0 } };
+  const S = STRAINS[k] = { inf: s.inf, mut: s.mut, dna: s.dna, cure: s.cure, hard: s.hard, trip: s.trip, n: tr(s.n), org: tr(s.org), def: tr(s.def), d: tr(s.d), note: s.note && tr(s.note), sources: s.sources, nodes: {}, pw: { ic: s.pw[0], cd: s.pw[1], n: tr(s.pw[2]), d: tr(s.pw[3]), aim: s.pw[4] || 0, once: s.pw[5] || 0 } };
   S.b = Object.entries(s.rows).map(([name, txt], b) => {
     const row = []; let prev = null;
     for (let line of txt.trim().split('\n')) {

@@ -1,5 +1,21 @@
 [
   {
+    "version": "1.5.0",
+    "date": "2026-12-28",
+    "changes": [
+      "Countries react in the streets: quarantine empties them, people wear masks, protests with signs, queues for tests and for the vaccine",
+      "Patient Zero has a story that follows your game. Read it in World and at the end",
+      "A map at the end shows how the disease spread, ready to share or save",
+      "Brutal can be won with every strain again. The fungus was almost impossible"
+    ],
+    "changes_el": [
+      "Οι χώρες αντιδρούν στους δρόμους: η καραντίνα τους αδειάζει, ο κόσμος φοράει μάσκες, διαδηλώσεις με πλακάτ, ουρές για εξετάσεις και για το εμβόλιο",
+      "Ο Patient Zero έχει ιστορία που ακολουθεί την παρτίδα σου. Τη διαβάζεις στον Κόσμο και στο τέλος",
+      "Στο τέλος ένας χάρτης δείχνει πώς απλώθηκε η αρρώστια, έτοιμος για κοινοποίηση ή αποθήκευση",
+      "Η Βάναυση κερδίζεται ξανά με κάθε στέλεχος. Ο μύκητας ήταν σχεδόν αδύνατος"
+    ]
+  },
+  {
     "version": "1.4.5",
     "date": "2026-12-28",
     "changes": [

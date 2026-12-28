@@ -12,5 +12,7 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- the picture of the map at the end, for the app the player shares it with -->
+        <provider android:name=".Pictures" android:authorities="${applicationId}.pictures" android:exported="false" android:grantUriPermissions="true" />
     </application>
 </manifest>

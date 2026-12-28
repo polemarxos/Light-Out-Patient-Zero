@@ -8,7 +8,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
     def dev(n,**kv):
         c=b.new_context(viewport={'width':888,'height':408},locale='el-GR');pg=c.new_page();pg.on('pageerror',lambda e:(print('ERR',n,e),bad.append('error')));pg.on('console',lambda m:m.type=='warning' and 'cloud' in m.text and print('  ',n,m.text));import json
-        pg.add_init_script("window.__cloudUrl='ws://127.0.0.1:18841';if(!localStorage.getItem('omega.season')){localStorage.setItem('omega.guide','{\"off\":1}');localStorage.setItem('omega.season','\"1.4.5\"');const o=%s;for(const k in o)localStorage.setItem('omega.'+k,JSON.stringify(o[k]))}"%json.dumps(kv))
+        pg.add_init_script("window.__cloudUrl='ws://127.0.0.1:18841';if(!localStorage.getItem('omega.season')){localStorage.setItem('omega.guide','{\"off\":1}');localStorage.setItem('omega.season','\"1.5.0\"');const o=%s;for(const k in o)localStorage.setItem('omega.'+k,JSON.stringify(o[k]))}"%json.dumps(kv))
         pg.route('**/cloud.key',lambda r:r.fulfill(body=KEY,content_type='text/plain'));load(pg,'http://127.0.0.1:8161/index.html');return pg
     def load(pg,u=None):
         pg.goto(u) if u else pg.reload();ready(pg)

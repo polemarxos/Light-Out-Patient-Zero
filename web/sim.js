@@ -40,7 +40,7 @@ function stats(S) {
   Object.assign(s, { res: 1, det: 1, early: 1, letRich: 1, letPoor: 1, letLate: 1, end: 1, heal: 1, clim: 0, hosp: 0, dna: 1, orb: 1, hotRes: 1, z: null }); let leak = 0;
   for (const id of S.perks || []) { const fx = PERK[id]?.fx; for (const f in fx) { const v = fx[f]; if (f === 'z') { s.z ||= {}; for (const k in v) s.z[k] = (s.z[k] || 1) * v[k]; } else if (f === 'inf') s.mul *= v; else if (f === 'leak') leak += v; else if (['reinf', 'relapse', 'clim', 'hosp'].includes(f)) s[f] += v; else s[f] *= v; } }
   s.rawSev = s.sev; s.rawLet = s.let; if (!S.awake) { s.sev = 0; s.let = 0; }
-  s.slowMul = (1 - Math.min(.62, s.slow)) * (has(S, 'fake') ? .82 : 1) * Math.pow(G.cure || 1, S.diff === 2 || S.scen === 'wait' ? .55 : 1) * (H ? H.cure : 1) * (S.scen === 'wait' ? .7 : 1) * s.res; s.leak = (has(S, 'smug') ? .3 : 0) + leak; s.ice = has(S, 'ice') ? 1.5 : 1; s.fire = has(S, 'fire') ? 1.35 : 1; s.show = s.sev * s.hide * seen;
+  s.slowMul = (1 - Math.min(.62, s.slow)) * (has(S, 'fake') ? .82 : 1) * (S.diff === 2 ? G.hard : Math.pow(G.cure || 1, S.scen === 'wait' ? .55 : 1)) * (H ? H.cure : 1) * (S.scen === 'wait' ? .7 : 1) * s.res; s.leak = (has(S, 'smug') ? .3 : 0) + leak; s.ice = has(S, 'ice') ? 1.5 : 1; s.fire = has(S, 'fire') ? 1.35 : 1; s.show = s.sev * s.hide * seen;
   return S.st = s;
 }
 const costOf = (S, n) => Math.max(1, Math.round((n.cost * 1.2 + S.bought * .6) * (has(S, 'cheap') ? .85 : 1)));
@@ -71,7 +71,7 @@ const earned = (S, touched, dead) => PAY.reach * Math.max(0, Math.log10(Math.max
 function infect(S, i, amount, from) {
   const free = C[i].p - S.I[i] - S.D[i] - S.R[i]; if (S.over || free < 1) return false;
   const fresh = !S.hit[i]; S.I[i] += Math.min(amount, free);
-  if (fresh) { S.hit[i] = S.day || 1; S.nCountries++; if (S.day > 0) { S.lastNew = i; S.ev.push({ k: 'new', i }); } }
+  if (fresh) { S.hit[i] = S.day || 1; (S.src ||= {})[i] = from ?? -1; S.nCountries++; if (S.day > 0) { S.lastNew = i; S.ev.push({ k: 'new', i }); } }
   return fresh;
 }
 function orb(S, i, k, v) { if (S.orbs.length < 14) S.orbs.push({ id: S.oid++, i, k, v, t: 0 }); }
