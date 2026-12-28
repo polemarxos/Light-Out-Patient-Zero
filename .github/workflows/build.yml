@@ -85,6 +85,9 @@ jobs:
         run: |
           K=$(printf %s "$CLOUD_KEY" | tr -d ' \n\r')
           case "$K" in LO1.*.*) printf %s "$K" > web/cloud.key; echo "Cloud save: on";; *) echo "::warning::No CLOUD_KEY secret: this build has no cloud save";; esac
+      - name: Does the real cloud server answer this key
+        shell: bash
+        run: if [ -f web/cloud.key ]; then node tools/cloud-probe.js web/cloud.key || echo "::warning::The cloud server did not answer"; fi
       - run: npm ci
         working-directory: desktop
       - run: npm run dist
