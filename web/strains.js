@@ -14,7 +14,7 @@ sciss;13;4,0,0;Σημείο φουρίνης|Furin site;Ένζυμο του ίδ
 /cell;8;3,0,0;Σύντηξη μεμβρανών|Membrane fusion;Ο ιός ενώνει το περίβλημά του με το κύτταρο και αδειάζει μέσα.|The virus merges its envelope with the cell and empties itself inside.
 /coat;9;3,0,0;Πρωτεΐνη H|H protein;Η αιμοσυγκολλητίνη, το H στο H1N1. Πιάνεται από σιαλικά οξέα στην αναπνευστική οδό.|Haemagglutinin, the H in H1N1. It grips sialic acids in the airway.
 fold;12;3,0,0;Πρωτεΐνη N|N protein;Η νευραμινιδάση, το N στο H1N1. Ελευθερώνει τους νέους ιούς από το κύτταρο.|Neuraminidase, the N in H1N1. It frees new viruses from the cell.;air.4
-petri;14;5,0,0;Υψηλό ιικό φορτίο|High viral load;Περισσότεροι ιοί σε κάθε ανάσα σημαίνει ευκολότερη μετάδοση.|More virus in every breath means easier spread.`,
+petri;14;5,0,0;Υψηλό ιικό φορτίο|High viral load;Περισσότεροι ιοί σε κάθε ανάσα σημαίνουν ευκολότερη μετάδοση.|More virus in every breath means easier spread.`,
 'Μετάδοση|Transmission': `
 drop;7;3,0,0;Σταγονίδια|Droplets;Βγαίνουν με τον βήχα και πέφτουν σε κοντινή απόσταση.|They leave with a cough and land close by.;air.6
 wind;12;4,0,0;Αεροζόλ|Aerosols;Μικροσκοπικά σωματίδια που αιωρούνται σε κλειστούς χώρους.|Tiny particles that hang in closed rooms.;air1 rich.1
@@ -30,7 +30,7 @@ dna;16;3,0,0;Αντιγονική μετατόπιση|Antigenic shift;Δύο ι
 /lock;9;2,0,0;Φρένο στην ιντερφερόνη|Interferon block;Σιωπά ο πρώτος συναγερμός του κυττάρου.|The cell’s first alarm falls silent.;hide.85 slow.05
 anti;13;3,0,0;Διαφυγή από αντισώματα|Antibody escape;Παραλλαγές που τα παλιά αντισώματα δεν αναγνωρίζουν πια.|Variants that old antibodies no longer recognise.;reinf.02 slow.07
 /syr;12;1,0,0;Κενά στον εμβολιασμό|Vaccine gaps;Όπου λίγοι έχουν ανοσία, ο ιός βρίσκει δρόμο.|Where few are immune, the virus finds a way.;poor.12 slow.06
-pill;17;1,0,0;Αντοχή στα αντιιικά|Antiviral resistance;Το 2008 στελέχη H1N1 δεν έπιαναν πια από την οσελταμιβίρη.|In 2008 some H1N1 strains stopped responding to oseltamivir.;rich.35 slow.08`,
+pill;17;1,0,0;Αντοχή στα αντιιικά|Antiviral resistance;Το 2008 η οσελταμιβίρη δεν έπιανε πια σε στελέχη H1N1.|In 2008 some H1N1 strains stopped responding to oseltamivir.;rich.35 slow.08`,
 'Ζώα και κλίμα|Animals and climate': `
 feather;8;2,0,0;Υδρόβια πουλιά|Water birds;Η φυσική δεξαμενή των ιών γρίπης Α.|The natural reservoir of influenza A viruses.;land1
 meat;11;3,0,0;Χοίροι|Pigs;Κολλάνε γρίπη πουλιών και ανθρώπων, οπότε οι ιοί ανακατεύονται.|They catch both bird and human flu, so the viruses mix.;land.8 poor.1
@@ -47,7 +47,7 @@ tube;16;1,8,7;Οξεία δύσπνοια|Lung failure;Το οξυγόνο δε�
 biof;20;3,10,11;Δευτερογενής λοίμωξη|Secondary infection;Το 1918 πολλοί πέθαναν από βακτήρια που ήρθαν μετά τον ιό.|In 1918 many died from bacteria that followed the virus.
 /tooth;5;2,2,0;Απώλεια γεύσης|Loss of taste;Συχνό σύμπτωμα της COVID-19.|A common symptom of COVID-19.`,
 'Όλο το σώμα|Whole body': `
-gut;6;3,2,0;Διάρροια|Stomach upset;Κορονοϊοί μολύνουν και το έντερο.|Coronaviruses infect the gut too.
+gut;6;3,2,0;Διάρροια|Stomach upset;Οι κορονοϊοί μολύνουν και το έντερο.|Coronaviruses infect the gut too.
 /blood;12;0,8,7;Θρόμβοι|Blood clots;Η βαριά COVID-19 πήζει το αίμα σε μικρά αγγεία.|Severe COVID-19 clots blood in small vessels.
 heart;18;0,11,12;Μυοκαρδίτιδα|Myocarditis;Φλεγμονή του καρδιακού μυός.|Inflammation of the heart muscle.
 /brain;11;0,8,4;Εγκεφαλίτιδα|Encephalitis;Σπάνια, η γρίπη φτάνει ως τον εγκέφαλο.|Rarely, flu reaches the brain.;slow.09
@@ -81,13 +81,13 @@ ship;12;2,0,0;Αμπάρια πλοίων|Ships’ holds;Το 1347 η πανώλ
 /tick;9;3,0,0;Ψείρες σώματος|Body lice;Ερευνητές πιστεύουν ότι βοήθησαν στις μεσαιωνικές επιδημίες.|Researchers suspect they helped medieval epidemics.;cold.2
 fly;14;3,0,0;Κατοικίδια|Pets;Γάτες που κυνηγούν μολυσμένα τρωκτικά αρρωσταίνουν και μεταδίδουν.|Cats that hunt infected rodents fall ill and pass it on.;rich.3`,
 'Από άνθρωπο σε άνθρωπο|Person to person': `
-crowd;7;3,0,0;Στενή επαφή|Close contact;Η πνευμονική πανώλη θέλει κοντινή απόσταση.|Pneumonic plague needs short distance.
+crowd;7;3,0,0;Στενή επαφή|Close contact;Η πνευμονική πανώλη θέλει κοντινή απόσταση.|Pneumonic plague passes only at close range.
 drop;11;4,0,0;Σταγονίδια|Droplets;Ο βήχας του ασθενούς φτάνει για να κολλήσεις.|A patient’s cough is enough.;air1
 plane;15;2,0,0;Ταξίδια|Travel;Λίγες μέρες επώασης φτάνουν για μια πτήση.|A few days of incubation are enough for a flight.;air2
 /meat;8;3,0,0;Μολυσμένο κρέας|Infected meat;Έχουν κολλήσει άνθρωποι από κρέας καμήλας και μαρμότας.|People have caught it from camel and marmot meat.;dry.2 land.6
 /mask;10;2,0,0;Ρούχα και κουβέρτες|Clothes and blankets;Ψύλλοι ταξιδεύουν μέσα σε υφάσματα.|Fleas travel inside cloth.;sea1.5 cold.2
 /hour;9;2,0,0;Χρόνος επώασης|Incubation;Μία έως επτά μέρες χωρίς κανένα σημάδι.|One to seven days without a sign.;hide.8 air.6
-soil;13;1,0,0;Επιβίωση στο χώμα|Survival in soil;Έχει βρεθεί ζωντανό σε χώμα από ταφή άρρωστων ζώων.|It has been found alive in soil where sick animals died.;relapse.03 corpse.03`,
+soil;13;1,0,0;Επιβίωση στο χώμα|Survival in soil;Έχει βρεθεί ζωντανό σε χώμα όπου ψόφησαν άρρωστα ζώα.|It has been found alive in soil where sick animals died.;relapse.03 corpse.03`,
 'Άμυνα|Defence': `
 caps;7;2,0,0;Κάψα F1|F1 capsule;Σαν γλίτσα γύρω από το κύτταρο: τα μακροφάγα δεν το πιάνουν.|A slime coat: macrophages cannot get a grip.;cold.15 hot.15
 syr;12;3,0,0;Σύστημα Yop|Yop system;Μια μοριακή σύριγγα που παραλύει τα κύτταρα της άμυνας.|A molecular syringe that paralyses defence cells.;slow.06
@@ -102,13 +102,13 @@ fold;12;2,0,0;Σύζευξη|Conjugation;Δύο βακτήρια ενώνοντ�
 pill;17;2,0,0;Πολυανθεκτικό στέλεχος|Multidrug-resistant strain;Το 1995 βρέθηκε ένα στη Μαδαγασκάρη.|One was found in Madagascar in 1995.;rich.35 slow.1 back10
 /bottle;9;1,0,0;Διάσπαση αντιβιοτικών|Breaking antibiotics;Ένζυμα που κόβουν το φάρμακο πριν δράσει.|Enzymes that cut the drug before it works.;rich.3
 gut;12;1,0,0;Αντλίες εκροής|Efflux pumps;Πετάνε το φάρμακο έξω από το κύτταρο.|They throw the drug out of the cell.;rich.2 slow.06
-/egg;10;1,0,0;Κύτταρα επιμονής|Persister cells;Μερικά κοιμούνται, και το φάρμακο δεν πιάνει όσα κοιμούνται.|Some go to sleep, and the drug misses sleepers.;relapse.02 slow.07
-neur;13;3,0,0;Αίσθηση πλήθους|Quorum sensing;Μιλούν με μόρια και δρουν όταν είναι πολλά.|They talk with molecules and act when they are many.;feed.15`,
+/egg;10;1,0,0;Επίμονα κύτταρα|Persister cells;Μερικά κοιμούνται, και το φάρμακο δεν πιάνει όσα κοιμούνται.|Some go to sleep, and the drug misses sleepers.;relapse.02 slow.07
+neur;13;3,0,0;Αίσθηση απαρτίας|Quorum sensing;Μιλούν με μόρια και δρουν όταν είναι πολλά.|They talk with molecules and act when they are many.;feed.15`,
 'Βουβωνική πανώλη|Bubonic plague': `
 temp;4;2,1,0;Ρίγος και πυρετός|Chills and fever;Ξεκινά ξαφνικά, μέσα σε ώρες.|It starts suddenly, within hours.
 skin;7;2,3,1;Βουβώνες|Buboes;Πρησμένοι λεμφαδένες, μεγάλοι σαν αυγό.|Swollen lymph nodes, as big as an egg.
 blood;14;0,8,8;Σηψαιμία|Septicaemia;Το βακτήριο περνά στο αίμα και φτάνει παντού.|The bacterium enters the blood and reaches everywhere.
-bone;20;0,11,12;Γάγγραινα|Gangrene;Δάχτυλα και μύτη μαυρίζουν. Ίσως από εκεί το «Μαύρος».|Fingers and nose turn black, one possible reason for the name.
+bone;20;0,11,12;Γάγγραινα|Gangrene;Δάχτυλα και μύτη μαυρίζουν. Ίσως από εκεί βγήκε το «Μαύρος».|Fingers and nose turn black, one possible reason for the name.
 /liver;12;0,7,6;Ηπατική βλάβη|Liver damage;Συκώτι και σπλήνα γεμίζουν νεκρωτικές εστίες.|Liver and spleen fill with dead patches.
 /brain;12;0,8,5;Πανωλική μηνιγγίτιδα|Plague meningitis;Σπάνια αλλά βαριά επιπλοκή.|A rare but severe complication.;slow.08`,
 'Πνευμονική και σήψη|Pneumonic and sepsis': `
@@ -201,7 +201,7 @@ blood+heart;0,6;Μούχλα στην καρδιά|Mould in the heart`,
 sources: [['Lockhart κ.ά., Nature Reviews Microbiology 2023', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10859884'], ['Tackling antifungal resistance, 2022', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9466305'], ['World History Encyclopedia: St. Anthony’s Fire', 'https://www.worldhistory.org/St_Anthony%27s_Fire/']] },
 
 para: { n: 'Παράσιτο|Parasite', org: 'Τρυπανόσωμα, τοξόπλασμα, ελονοσία|Trypanosoma, Toxoplasma, malaria', def: 'Τρυπάνι|Borer', inf: 1, mut: .0012, dna: .95, cure: .7, hard: 0.85,
-d: 'Κρύβεται σαν αυγά και εκκολάπτεται παντού μαζί. Στο τέλος κυβερνάει τους φορείς του.|Hides as eggs and hatches everywhere at once. In the end it rules its hosts.',
+d: 'Κρύβεται σε αυγά και εκκολάπτεται παντού μαζί. Στο τέλος κυβερνάει τους φορείς του.|Hides as eggs and hatches everywhere at once. In the end it rules its hosts.',
 pw: ['pupp', 48, 'Μαριονέτες|Puppets', 'Μια χώρα ανοίγει όλα της τα σύνορα και μολύνεται.|A country opens all its borders and is infected.', 2],
 rows: {
 'Φορείς|Vectors': `
@@ -210,7 +210,7 @@ mosq;10;4,0,0;Ανωφελή κουνούπια|Anopheles mosquitoes;Μόνο τ
 temp;14;2,0,0;Τσίμπημα τη νύχτα|Biting at night;Ο ασθενής με πυρετό τραβά περισσότερο τα κουνούπια.|A feverish patient attracts more mosquitoes.;hot.15 wet.15
 /tick;9;3,0,0;Τριατόμα|Kissing bugs;Τσιμπούν το πρόσωπο και αφήνουν το παράσιτο του Chagas.|They bite the face and leave the Chagas parasite.;poor.15 cold.15
 /snail;9;3,0,0;Σαλιγκάρια γλυκού νερού|Freshwater snails;Μέσα τους μεγαλώνει το σχιστόσωμα πριν τρυπήσει το δέρμα μας.|Schistosomes grow inside them before piercing our skin.;wet.25
-fish;12;3,0,0;Ωμό ψάρι|Raw fish;Με τον Anisakis και τη βοθριοκεφαλή στο πιάτο.|With Anisakis and the fish tapeworm on the plate.;rich.25 sea1.5
+fish;12;3,0,0;Ωμό ψάρι|Raw fish;Με τον Anisakis και τον βοθριοκέφαλο στο πιάτο.|With Anisakis and the fish tapeworm on the plate.;rich.25 sea1.5
 /flea;9;3,0,0;Γάτες|Cats;Μόνο στις γάτες ολοκληρώνει τον κύκλο του το τοξόπλασμα.|Only in cats does Toxoplasma complete its cycle.;rich.25 cold.2`,
 'Κύκλος ζωής|Life cycle': `
 egg;8;2,0,0;Αυγά|Eggs;Μια ασκαρίδα γεννά ως 200.000 αυγά τη μέρα.|An Ascaris female lays up to 200,000 eggs a day.;hatch.4
@@ -267,11 +267,11 @@ chain+bone;0,8;Φραγμένα αγγεία|Blocked vessels`,
 sources: [['Mugnier κ.ά., PLOS Pathogens 2016', 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5008768/'], ['Parasites across the blood–brain barrier, 2012', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3396699'], ['Tissue tropism of trypanosomes, 2019', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6544988']] },
 
 prion: { n: 'Πρίον|Prion', org: 'Κρόιτσφελντ-Γιάκομπ, τρελές αγελάδες, κούρου|Creutzfeldt–Jakob, mad cow disease, kuru', def: 'Λήθη|Oblivion', inf: .97, mut: 0, cure: 2.1, hard: 1.05,
-d: 'Μια διπλωμένη πρωτεΐνη. Κανένα σύμπτωμα δεν φαίνεται, ώσπου να την ξυπνήσεις.|A misfolded protein. No symptom shows until you wake it.',
+d: 'Μια λάθος διπλωμένη πρωτεΐνη. Κανένα σύμπτωμα δεν φαίνεται, ώσπου να την ξυπνήσεις.|A misfolded protein. No symptom shows until you wake it.',
 pw: ['brain', 1, 'Ξύπνημα|Awakening', 'Όλα τα συμπτώματα ξεκινούν μαζί. Δεν γυρίζει πίσω.|Every symptom begins at once. There is no going back.', 0, 1],
 rows: {
 'Αναδίπλωση|Folding': `
-fold;7;3,0,0;Λάθος δίπλωμα|Wrong fold;Η πρωτεΐνη PrP αλλάζει σχήμα και γίνεται επικίνδυνη.|The PrP protein changes shape and becomes dangerous.
+fold;7;3,0,0;Λάθος αναδίπλωση|Wrong fold;Η πρωτεΐνη PrP αλλάζει σχήμα και γίνεται επικίνδυνη.|The PrP protein changes shape and becomes dangerous.
 chain;11;4,0,0;Αλυσιδωτή μετατροπή|Chain conversion;Κάθε λάθος πρωτεΐνη χαλά την επόμενη.|Each bad protein spoils the next.
 petri;16;5,0,0;Σπόροι|Seeding;Μικρά κομμάτια σπάνε και ξεκινούν νέες αλυσίδες.|Small pieces break off and start new chains.
 /plaq;9;3,0,0;Αμυλοειδείς πλάκες|Amyloid plaques;Στη νέα μορφή της νόσου μοιάζουν με λουλούδια.|In the variant form they look like flowers.
@@ -285,7 +285,7 @@ ship;14;2,0,0;Εξαγωγές ζωοτροφών|Feed exports;Η επιδημί
 /leaf;9;2,0,0;Ελάφια με CWD|Deer with CWD;Χρόνια νόσος που απλώνεται σε άγρια ελάφια της Β. Αμερικής.|A wasting disease spreading in wild North American deer.;land1.2 cold.25
 soil;12;3,0,0;Στο χώμα|In the soil;Κολλά στον πηλό και μένει μολυσματικό για χρόνια.|It binds to clay and stays infectious for years.;dry.25 wet.15
 /skin;9;3,0,0;Άρρωστα πρόβατα|Scrapie in sheep;Η τρομώδης νόσος (scrapie), γνωστή από τον 18ο αιώνα.|Known since the 18th century.;poor.15 land.8
-/tooth;11;3,0,0;Κούρου|Kuru;Μεταδιδόταν σε νεκρικά έθιμα στην Παπούα Νέα Γουινέα.|It spread through funeral rites in Papua New Guinea.;hot.3 corpse.03`,
+/tooth;11;3,0,0;Κούρου|Kuru;Μεταδιδόταν με νεκρικά έθιμα στην Παπούα Νέα Γουινέα.|It spread through funeral rites in Papua New Guinea.;hot.3 corpse.03`,
 'Ιατρείο|Clinic': `
 sciss;7;2,0,0;Χειρουργικά εργαλεία|Surgical instruments;Η συνηθισμένη αποστείρωση δεν αρκεί.|Ordinary sterilisation is not enough.;rich.25
 /syr;8;3,0,0;Αυξητική ορμόνη|Growth hormone;Πάνω από 220 κρούσματα από ορμόνη που βγήκε από πτώματα.|More than 220 cases from hormone taken from cadavers.;rich.2 air.6
@@ -301,13 +301,13 @@ sun;12;1,0,0;Αντέχει στη φωτιά|Survives fire;Ίχνη έμειν�
 /dna;12;0,0,0;Χωρίς DNA|No DNA;Κανένα γονίδιο για να στοχεύσει ένα φάρμακο.|No gene for a drug to target.;slow.16 back8
 anti;16;1,0,0;Χωρίς ανοσία|No immune response;Το σώμα το θεωρεί δικό του και δεν βγάζει αντισώματα.|The body takes it for its own and makes no antibodies.;slow.12 rich.2
 /hour;10;2,0,0;Δεκαετίες επώασης|Decades of incubation;Στο κούρου ξεπέρασε σε κάποιους τα 50 χρόνια.|In kuru it passed 50 years in some people.;hide.75
-/pill;13;1,0,0;Κανένα φάρμακο|No treatment;Ως σήμερα δεν υπάρχει αγωγή που το σταματά.|To this day no treatment stops it.;rich.3 slow.1`,
+/pill;13;1,0,0;Κανένα φάρμακο|No treatment;Ως σήμερα δεν υπάρχει αγωγή που να το σταματά.|To this day no treatment stops it.;rich.3 slow.1`,
 'Λήθη|Oblivion': `
 neur;5;0,4,1;Κατάθλιψη|Depression;Συχνά το πρώτο σημάδι της νέας μορφής.|Often the first sign of the variant form.;slow.04
 lock;9;0,7,3;Άνοια|Dementia;Εξελίσσεται σε εβδομάδες, όχι σε χρόνια.|It advances in weeks, not years.;slow.08
 brain;18;0,13,14;Σπογγώδης εγκέφαλος|Spongiform brain;Ο εγκέφαλος γεμίζει μικροσκοπικές τρύπες.|The brain fills with microscopic holes.;slow.1
 /spor;8;0,6,4;Μοιραία αϋπνία|Fatal insomnia;Κληρονομική νόσος: ο ύπνος χάνεται για πάντα.|An inherited disease: sleep is lost for good.;slow.07
-heart;17;0,10,13;Αυτόνομη κατάρρευση|Autonomic collapse;Ιδρώτας, ταχυκαρδία, πίεση χωρίς έλεγχο.|Sweating, racing heart, pressure out of control.
+heart;17;0,10,13;Κατάρρευση αυτόνομου|Autonomic collapse;Το αυτόνομο νευρικό σύστημα χάνει τον έλεγχο: ιδρώτας, ταχυκαρδία, πίεση.|Sweating, racing heart, pressure out of control.
 /pupp;10;0,7,4;Αλλαγή χαρακτήρα|Personality change;Οι δικοί σου δεν σε αναγνωρίζουν.|Your own people do not recognise you.;ctrl.2`,
 'Κίνηση|Movement': `
 tube;5;0,4,1;Αστάθεια|Unsteadiness;Χάνεται ο συντονισμός στο βάδισμα.|Coordination is lost when walking.

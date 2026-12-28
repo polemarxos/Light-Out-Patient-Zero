@@ -1,0 +1,13 @@
+// The film of the spread, made by the built game while its window is behind others or minimised, as after Alt+Tab.
+// node tools/film-test.js <debugging port> <file to write>
+const fs = require('fs'), [, , port, out] = process.argv, sleep = t => new Promise(r => setTimeout(r, t));
+(async () => {
+  let page; for (let i = 0; i < 60 && !page; i++) { try { page = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(p => p.type === 'page'); } catch { } if (!page) await sleep(1000); } if (!page) throw Error('no page');
+  const ws = new WebSocket(page.webSocketDebuggerUrl); await new Promise((r, x) => { ws.onopen = r; ws.onerror = x; }); let n = 0; const wait = {}; ws.onmessage = m => { const d = JSON.parse(m.data); if (d.id) wait[d.id](d); else if (d.method === 'Runtime.consoleAPICalled' && d.params.type === 'warning') console.log('page:', d.params.args.map(a => a.value).join(' ').slice(0, 200)); };
+  const send = (method, params) => new Promise(r => { wait[++n] = r; ws.send(JSON.stringify({ id: n, method, params })); }), ev = async (expression, awaitPromise = false) => { const d = await send('Runtime.evaluate', { expression, awaitPromise, returnByValue: true }); if (d.result?.exceptionDetails) throw Error(d.result.exceptionDetails.exception?.description || 'page error'); return d.result?.result?.value; };
+  await send('Runtime.enable'); for (let i = 0; i < 90 && await ev("!!document.querySelector('#load')"); i++) await sleep(1000);
+  await ev("document.querySelector('#startB').click();document.querySelector('[data-zero]').click();{const S=__omega.S;S.start=IX.IN;infect(S,IX.IN,1);for(let n=0;n<500;n++){step(S);S.ev=[];S.orbs=[]}}0");
+  await ev("window.__f={p:0,away:0,n:0};const mk=__omega.FILM.make;window.__t=performance.now();mk(v=>{__f.p=v;__f.n++;if(document.hidden||!document.hasFocus())__f.away++}).then(async b=>{const r=new FileReader();await new Promise(x=>{r.onload=x;r.readAsDataURL(b)});__f.d=r.result;__f.ms=performance.now()-__t},e=>{__f.e=e.message});0");
+  let s; for (let i = 0; i < 300; i++) { s = JSON.parse(await ev("JSON.stringify({p:__f.p,n:__f.n,away:__f.away,ms:__f.ms,e:__f.e,ok:!!__f.d,hidden:document.hidden,focus:document.hasFocus()})")); if (i % 10 === 0 || s.ok || s.e) console.log(JSON.stringify(s)); if (s.ok || s.e) break; await sleep(1000); }
+  if (!s.ok) throw Error(s.e || 'no film in time'); const d = await ev('__f.d'), [head, body] = d.split(','), b = Buffer.from(body, 'base64'); fs.writeFileSync(out, b); console.log(head, b.length, 'bytes'); if (!s.away) throw Error('the window was in front all the time'); if (b.length < 5e5) throw Error('the film is too small'); process.exit(0);
+})().catch(e => { console.error('FAILED', e.message || e); process.exit(1); });

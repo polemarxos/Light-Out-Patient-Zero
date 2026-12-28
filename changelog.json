@@ -1,5 +1,17 @@
 [
   {
+    "version": "1.7.1",
+    "date": "2026-12-28",
+    "changes": [
+      "The film of the spread is drawn picture by picture and no longer recorded from the screen. It does not freeze when you switch to another window, and it is ready sooner",
+      "Corrections in the texts, Greek and English"
+    ],
+    "changes_el": [
+      "Το βίντεο της εξάπλωσης φτιάχνεται καρέ καρέ και όχι από την οθόνη. Δεν παγώνει όταν αλλάζεις παράθυρο, και είναι έτοιμο πιο γρήγορα",
+      "Διορθώσεις στα κείμενα, ελληνικά και αγγλικά"
+    ]
+  },
+  {
     "version": "1.7.0",
     "date": "2026-12-28",
     "changes": [

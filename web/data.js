@@ -1,7 +1,7 @@
 // Content: everything a designer would tune. Text is 'Greek|English'.
 const tr = s => s.split('|');
 const T = Object.fromEntries(Object.entries({
-  sub: 'Κάθε φως που σβήνει, κάποιος έφυγε.|Every light that goes out was someone.', scen: 'Σενάριο|Scenario', name: 'Όνομα|Name', start: 'Ξεκίνα|Start', cont: 'Συνέχισε|Continue', load: 'Φορτώνει|Loading',
+  sub: 'Κάθε φως που σβήνει ήταν κάποιος.|Every light that goes out was someone.', scen: 'Σενάριο|Scenario', name: 'Όνομα|Name', start: 'Ξεκίνα|Start', cont: 'Συνέχισε|Continue', load: 'Φορτώνει|Loading',
   pick: 'Άγγιξε μια χώρα για να ξεκινήσει από εκεί|Tap a country to begin the outbreak there', pickcold: 'Διάλεξε μια ψυχρή χώρα: εκεί λιώνουν οι πάγοι|Choose a cold country: that is where the ice is melting', here: 'Ξεκίνα εδώ|Start here',
   evolve: 'Εξέλιξη|Evolve', world: 'Κόσμος|World', menu: 'Μενού|Menu', infected: 'Μολυσμένοι|Infected', dead: 'Νεκροί|Dead', healthy: 'Υγιείς|Healthy', cured: 'Θεραπευμένοι|Cured', cure: 'Θεραπεία|Cure', notseen: 'Κανείς δεν σε έχει προσέξει|Nobody has noticed you',
   day: 'Μέρα|Day', close: 'Κλείσιμο|Close', inf: 'Μεταδοτικότητα|Infectivity', sev: 'Σοβαρότητα|Severity', let: 'Θνησιμότητα|Lethality', buy: 'Εξέλιξε|Evolve', undo: 'Απόβαλε|Devolve', owned: 'Ενεργό|Active', locked: 'Χρειάζεται πρώτα το προηγούμενο.|Needs the one before it.',
