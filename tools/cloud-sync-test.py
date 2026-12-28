@@ -23,9 +23,9 @@ with sync_playwright() as p:
     B=dev('B');login(B);ok('new device gets everything, no question',get(B,'prog')['w']==2 and get(B,'best3')=={'virus1':500} and not me(B)['asking'],(get(B,'prog'),me(B)));ok('strain 2 open on B',B.evaluate("document.querySelectorAll('#types .shut').length")==4)
     B.evaluate("document.querySelector('#sheet [data-x]')?.click()")
     # win on both without meeting
-    pa=get(A,'prog');pb=get(B,'prog');ids=A.evaluate("PERKS.map(p=>p.id)");pa['w']=3;pa['perks'].append(ids[0]);pa['s']['bact']=1;pb['w']=4;pb['perks']+=[ids[1],ids[2]];pb['b']={'virus':1}
+    pa=get(A,'prog');pb=get(B,'prog');ids=A.evaluate("PERKS.map(p=>p.id)");pa['w']=3;pa['perks'].append(ids[0]);pa['s']['bact']=1;pb['w']=4;pb['perks']+=[ids[1],ids[2]];pb['b']={'virus':1};pb['g']={'virusf':1};pb['k']={'virus':'f'};pa['g']={'viruse':1}
     put(A,'prog',pa);put(A,'best3',{'virus1':900,'bact1':50});put(B,'prog',pb);put(B,'best3',{'virus1':700,'virus2':80});put(B,'ach',{'first':1,'win':1,'gl':1});A.wait_for_timeout(5500);up(A);up(B);up(A);up(B)
-    a,c=get(A,'prog'),get(B,'prog');ok('wins of both sides join',a==c and a['w']==5 and set(a['perks'])=={'chemo',*ids[:3]} and a['s']=={'virus':1,'bact':1} and a.get('b')=={'virus':1},(a,c));ok('best of both',get(A,'best3')==get(B,'best3')=={'virus1':900,'virus2':80,'bact1':50},(get(A,'best3'),get(B,'best3')));ok('achievements',get(A,'ach')==get(B,'ach')=={'first':1,'win':1,'gl':1})
+    a,c=get(A,'prog'),get(B,'prog');ok('wins of both sides join',a==c and a['w']==5 and set(a['perks'])=={'chemo',*ids[:3]} and a['s']=={'virus':1,'bact':1} and a.get('b')=={'virus':1} and a.get('g')=={'virusf':1,'viruse':1} and a.get('k')=={'virus':'f'},(a,c));ok('best of both',get(A,'best3')==get(B,'best3')=={'virus1':900,'virus2':80,'bact1':50},(get(A,'best3'),get(B,'best3')));ok('achievements',get(A,'ach')==get(B,'ach')=={'first':1,'win':1,'gl':1})
     r=me(A)['rev'];up(A);up(B);up(A);up(B);ok('quiet when nothing changes',me(A)['rev']==me(B)['rev']==r,(r,me(A),me(B)))
     # equipment moves over
     A.evaluate("()=>{const p=__omega.store.get('prog');p.eq=['chemo',null,null,null];__omega.store.set('prog',p)}");up(A);up(B);ok('equipped perks',get(B,'prog')['eq'][0]=='chemo')
