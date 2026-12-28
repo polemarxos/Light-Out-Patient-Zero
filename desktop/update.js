@@ -20,7 +20,8 @@ function withInstaller() {
   up.on('error', e => { log('error', e); if (st.v) set({ s: 'err' }); });
 }
 async function portable() {
-  const f = await (await net.fetch(FEED, { cache: 'no-store' })).json(), w = f.windows; if (!newer(f.versionName, app.getVersion()) || !w) return set({ s: 'none' });
+  let f = null; for (let go = 0; !f; go++) try { const r = await net.fetch(FEED, { cache: 'no-store' }); if (!r.ok) throw Error('answer ' + r.status); f = await r.json(); } catch (e) { if (go >= 4) throw e; log('feed', e && e.message); await new Promise(r => setTimeout(r, 5000 << go)); } // GitHub sometimes says no for a moment
+  const w = f.windows; if (!newer(f.versionName, app.getVersion()) || !w) return set({ s: 'none' });
   if (!TEST && !w.zip.startsWith(REPO + '/')) throw Error('odd address');
   try { fs.accessSync(dir, fs.constants.W_OK); } catch { return set({ s: 'new', v: f.versionName, mb: Math.round(w.size / 1e6) }); } // no right to write here: the button opens the page
   const to = path.join(app.getPath('userData'), 'update.zip'), sum = () => new Promise((a, b) => { const h = crypto.createHash('sha256'); fs.createReadStream(to).on('data', d => h.update(d)).on('end', () => a(h.digest('hex'))).on('error', b); });

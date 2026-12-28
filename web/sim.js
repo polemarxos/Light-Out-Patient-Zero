@@ -4,7 +4,6 @@ C.forEach(c => { c.nb = c.b.map(k => IX[k]); c.traffic = Math.pow(c.p, .5) * (c.
 const WORLD = C.reduce((s, c) => s + c.p, 0), BRAINS = C.reduce((s, c) => s + c.brain, 0);
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v, rnd = Math.random;
 const pickW = (n, w) => { const a = []; let s = 0; for (let i = 0; i < n; i++) s += a[i] = w(i); if (s <= 0) return -1; let r = rnd() * s; for (let i = 0; i < n; i++) if ((r -= a[i]) <= 0 && a[i] > 0) return i; return -1; };
-const MILE = [2e4, 3e6, 8e7, 6e8, 2e9, 4e9];
 const climate = (S, i) => S.scen === 'ice' || S.freeze > S.day ? 'cold' : S.scen === 'hot' ? 'hot' : C[i].cl;
 const histOf = S => typeof HIST !== 'undefined' ? HIST[S.scen] : null;
 const dryOf = (S, i) => S.scen === 'hot' ? 1 : C[i].a, wealth = (S, i) => S.scen === 'gold' ? 2 : histOf(S) && !histOf(S).air ? Math.min(1, C[i].w) : C[i].w;
@@ -18,7 +17,7 @@ const perk = (S, id) => !!S.perks && S.perks.includes(id);
 const clampD = (v, a, b) => Math.min(b, Math.max(a, v));
 function newGame(type, diff, name, scen = 'std', zero = null, perks = []) {
   // det: how far the doctors are from finding the disease, 0 to 1. limit: how much evidence they need this time, drawn at random
-  const S = { v: 5, type, diff, name, scen, zero, perks, det: 0, limit: Math.max(.1, -Math.log(1 - rnd())), why: [0, 0, 0], rate: 0, alert: 0, swap: perks.includes('reass') ? 1 : 0, day: 0, start: -1, dna: 6, has: {}, cards: [], offer: null, mile: 0, bought: 0, cure: 0, seen: 0, alarm: 0, labs: [], labDay: 0, broke: 0, over: null, score: 0, tI: 0, tD: 0, tR: 0,
+  const S = { v: 5, type, diff, name, scen, zero, perks, det: 0, limit: Math.max(.1, -Math.log(1 - rnd())), why: [0, 0, 0], rate: 0, alert: 0, day: 0, start: -1, dna: 6, has: {}, cards: [], bought: 0, cure: 0, seen: 0, alarm: 0, labs: [], labDay: 0, broke: 0, over: null, score: 0, tI: 0, tD: 0, tR: 0,
     I: C.map(() => 0), D: C.map(() => 0), R: C.map(() => 0), hit: C.map(() => 0), al: C.map(() => 0), fell: C.map(() => 0), react: C.map(() => 0), col: C.map(() => 0), colDay: C.map(() => 0),
     air: C.map(c => c.airp ? 1 : -1), sea: C.map(c => c.s ? 1 : -1), land: C.map(c => c.nb.length ? 1 : -1), stance: C.map(() => .75 + rnd() * .6), trips: [], orbs: [], combos: [], hist: [], ev: [], oid: 1, paid: 0, owe: 0, lastNew: -1, nCountries: 0,
     pw: 0, uses: 0, awake: STRAINS[type].pw.once ? 0 : 1, freeze: 0, hold: 0, reopen: 0 };
@@ -30,7 +29,7 @@ function newGame(type, diff, name, scen = 'std', zero = null, perks = []) {
 }
 function stats(S) {
   const key = S.bought + '|' + S.cards.length + '|' + S.awake; if (S.st && S.st.k === key) return S.st;
-  const G = STRAINS[S.type], s = { k: key, inf: 2, sev: 0, let: 0, air: 1, sea: 1, land: 1, slow: 0, cold: 0, hot: 0, dry: 0, wet: 0, rich: 0, poor: 0, mut: G.mut, hide: 1, reinf: 0, relapse: 0, feed: 0, net: 0, famine: 0, hatch: 0, ctrl: 0, sab: 0, corpse: 0 };
+  const G = STRAINS[S.type], s = { k: key, inf: 2, sev: 0, let: 0, air: 1, sea: 1, land: 1, slow: 0, cold: 0, hot: 0, dry: 0, wet: 0, rich: 0, poor: 0, hide: 1, reinf: 0, relapse: 0, feed: 0, net: 0, famine: 0, hatch: 0, ctrl: 0, sab: 0, corpse: 0 };
   for (const id in S.has) { const n = G.nodes[id]; s.inf += n.inf; s.sev += n.sev; s.let += n.let; for (const f in n.fx) if (f === 'hide') s.hide *= n.fx.hide; else if (f in s) s[f] += n.fx[f]; }
   for (const c of G.c) if (c.need.every(k => S.has[k])) { s.inf += c.inf; s.let += c.let; if (!S.combos.includes(c.id)) { S.combos.push(c.id); S.ev.push({ k: 'combo', c }); } }
   s.mul = G.inf; if (has(S, 'over')) s.mul *= 1.15; if (has(S, 'rush')) s.mul *= 1.35;
@@ -39,7 +38,7 @@ function stats(S) {
   const Z = zeroOf(S); s.riot = 1; let seen = 1; if (Z) for (const f in Z.fx) { const v = Z.fx[f]; if (f === 'hide') s.hide *= v; else if (f === 'show') seen = v; else if (f === 'mul') s.mul *= v; else if (['air', 'sea', 'land'].includes(f)) s[f] *= v; else if (f === 'riot') s.riot = v; else s[f] += v; }
   // perks: plain multipliers, plus the ones that depend on the country (z)
   Object.assign(s, { res: 1, det: 1, early: 1, letRich: 1, letPoor: 1, letLate: 1, end: 1, heal: 1, clim: 0, hosp: 0, dna: 1, orb: 1, hotRes: 1, z: null }); let leak = 0;
-  for (const id of S.perks || []) { const fx = PERK[id]?.fx; for (const f in fx) { const v = fx[f]; if (f === 'z') { s.z ||= {}; for (const k in v) s.z[k] = (s.z[k] || 1) * v[k]; } else if (f === 'inf') s.mul *= v; else if (f === 'leak') leak += v; else if (['reinf', 'relapse', 'mut', 'clim', 'hosp'].includes(f)) s[f] += v; else s[f] *= v; } }
+  for (const id of S.perks || []) { const fx = PERK[id]?.fx; for (const f in fx) { const v = fx[f]; if (f === 'z') { s.z ||= {}; for (const k in v) s.z[k] = (s.z[k] || 1) * v[k]; } else if (f === 'inf') s.mul *= v; else if (f === 'leak') leak += v; else if (['reinf', 'relapse', 'clim', 'hosp'].includes(f)) s[f] += v; else s[f] *= v; } }
   s.rawSev = s.sev; s.rawLet = s.let; if (!S.awake) { s.sev = 0; s.let = 0; }
   s.slowMul = (1 - Math.min(.62, s.slow)) * (has(S, 'fake') ? .82 : 1) * Math.pow(G.cure || 1, S.diff === 2 || S.scen === 'wait' ? .55 : 1) * (H ? H.cure : 1) * (S.scen === 'wait' ? .7 : 1) * s.res; s.leak = (has(S, 'smug') ? .3 : 0) + leak; s.ice = has(S, 'ice') ? 1.5 : 1; s.fire = has(S, 'fire') ? 1.35 : 1; s.show = s.sev * s.hide * seen;
   return S.st = s;
@@ -88,11 +87,6 @@ function pop(S, id) {
 }
 function breakLab(S, i) { if (S.dna < labCost(S) || S.I[i] < 1 || !S.labs.includes(i)) return false; S.dna -= labCost(S); S.broke++; dropLab(S, i); return true; }
 function dropLab(S, i, n = 3) { S.labs = S.labs.filter(x => x !== i); if (S.lab) delete S.lab[i]; S.cure = Math.max(0, S.cure - n); S.labDay = S.day; }
-function takeCard(S, id) {
-  S.cards.push(id); S.offer = null; stats(S);
-  if (id === 'loot') S.dna += 12; if (id === 'wave') burst(S, 7); if (id === 'rush') S.cure = Math.min(99, S.cure + 10); if (id === 'mole') { S.labs = []; S.lab = {}; }
-  if (id === 'riot') for (let i = 0; i < NC; i++) if (rnd() < .5) { openUp(S, i); S.stance[i] *= 1.35; }
-}
 // no crews, no passengers: airports and ports of a silent country stay shut. Only its land border has nobody to guard it
 function ground(S, i) { for (const k of ['air', 'sea']) if (S[k][i] === 1) S[k][i] = 0; if (S.land[i] === 0) S.land[i] = 1; }
 function openUp(S, i, G = ['air', 'sea', 'land']) { for (const k of G) if (S[k][i] === 0) S[k][i] = 1; }
@@ -139,7 +133,7 @@ function collapse(S, i, s, fr, dd) {
   if (up === 4) ground(S, i);
 }
 function step(S) {
-  if (S.over || S.offer || S.start < 0) return; S.col ||= C.map(() => 0); S.colDay ||= C.map(() => 0);
+  if (S.over || S.start < 0) return; S.col ||= C.map(() => 0); S.colDay ||= C.map(() => 0);
   S.day++; const s = stats(S), df = DIFF[S.diff], G = STRAINS[S.type]; let I = 0, D = 0, R = 0, research = 0, worry = 0; const dread = .34 * Math.sqrt((S.tI + S.tD) / WORLD), hatch = s.hatch && S.day % 45 === 0, wait = S.scen === 'wait' ? .05 : 0;
   if (S.pw < 1) S.pw = Math.min(1, S.pw + 1 / powerCd(S)); if (S.pw >= 1 && !S.told && !G.pw.once) { S.told = 1; S.ev.push({ k: 'ready' }); }
   if (hatch) S.ev.push({ k: 'hatch' });
@@ -206,15 +200,9 @@ function step(S) {
   // DNA: only new ground pays. Each person, country and death counts once, so waiting earns nothing
   const worth = earned(S, touched, D / WORLD) * (G.dna || 1) * df.dna * s.dna * (has(S, 'twin') ? 1.2 : 1); if (worth > S.paid + S.owe) S.owe = worth - S.paid;
   if (S.owe >= 2 && S.orbs.length < 9 && rnd() < .16) { const v = S.owe >= 6 ? 3 : 2, i = S.lastNew >= 0 && S.I[S.lastNew] > 0 ? S.lastNew : pickW(NC, i => S.I[i] > 0 ? Math.sqrt(S.I[i]) : 0); S.lastNew = -1; if (i >= 0) { orb(S, i, 'dna', v); S.owe -= v; S.paid += v; } }
-  // free mutations
-  if (s.mut && rnd() < s.mut) { const o = Object.values(G.nodes).filter(n => n.sym && !S.has[n.id] && (!n.prev || S.has[n.prev]) && (n.sev < 5 || touched > .75 || (n.sev < 9 && rnd() < .12))); if (o.length) { const n = o[Math.floor(rnd() * o.length)]; gain(S, n); S.ev.push({ k: 'mut', n }); } }
-  // one of three
-  if (S.mile < MILE.length && I + D > MILE[S.mile]) { S.mile++; S.offer = offer(S); S.ev.push({ k: 'offer' }); }
   if (S.day % 5 === 0) S.hist.push([Math.round(I), Math.round(D), +S.cure.toFixed(1)]);
   if (WORLD - D < 1) end(S, 'win'); else if (I < 1 && !(s.relapse && R > 1 && S.cure >= 100)) end(S, S.cure >= 100 ? 'cure' : 'burn'); else if (S.cure < 100) { if (S.uses < 4) S.curedOn = 0; } else { S.curedOn ||= S.day; if (S.day - S.curedOn > 220) end(S, 'cure'); }
 }
-function offer(S) { const G = STRAINS[S.type], pool = CARDS.filter(c => !has(S, c.id) && !(c.id === 'mole' && !S.seen) && !(['night'].includes(c.id) && histOf(S) && !histOf(S).air) && !(c.id === 'charge' && G.pw.once) && !(c.id === 'wave' && S.nCountries > NC - 8)), o = []; while (o.length < 3 && pool.length) o.push(pool.splice(pickW(pool.length, i => pool[i].r ? .45 : 1), 1)[0].id); return o; }
-function swap(S) { if (!S.swap || !S.offer) return false; const old = S.offer; S.swap = 0; S.offer = null; for (let k = 0; k < 30 && (!S.offer || S.offer.some(id => old.includes(id))); k++) S.offer = offer(S); return true; }
 function shut(S, i, k) { S[k][i] = 0; if (S.ev.length < 30) S.ev.push({ k: 'shut', i, w: k }); }
 function end(S, how) {
   S.over = how; S.hist.push([S.tI, S.tD, S.cure]);

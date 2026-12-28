@@ -24,7 +24,7 @@ mask;15;3,0,0;Μέσα από τη μάσκα|Around the mask;Μια μάσκα 
 crowd;13;5,0,0;Υπερμετάδοση|Superspreading;Λίγοι άνθρωποι προκαλούν τα περισσότερα κρούσματα.|A few people cause most of the cases.
 plane;16;2,0,0;Διεθνείς πτήσεις|International flights;Ένας ιός κάνει τον γύρο του κόσμου σε λίγες μέρες.|A virus can circle the world in days.;air2`,
 'Άμυνα και γονίδια|Defence and genes': `
-rna;7;1,0,0;Λάθη αντιγραφής|Copying errors;Οι ιοί RNA κάνουν συχνά λάθη. Κάποια τους βοηθούν.|RNA viruses often make mistakes. Some of them help.;mut.007
+rna;7;1,0,0;Λάθη αντιγραφής|Copying errors;Οι ιοί RNA κάνουν συχνά λάθη. Έτσι ο στόχος του εμβολίου μετακινείται.|RNA viruses often make mistakes. So the target of the vaccine keeps moving.;slow.06
 moon;11;2,0,0;Αντιγονική ολίσθηση|Antigenic drift;Μικρές αλλαγές κάθε χρόνο. Γι’ αυτό αλλάζει το εμβόλιο της γρίπης.|Small changes every year. That is why the flu vaccine changes.;slow.09 reinf.01
 dna;16;3,0,0;Αντιγονική μετατόπιση|Antigenic shift;Δύο ιοί γρίπης ανταλλάσσουν γονίδια και βγαίνει ένας νέος.|Two flu viruses swap genes and a new one appears.;slow.1 back10
 /lock;9;2,0,0;Φρένο στην ιντερφερόνη|Interferon block;Σιωπά ο πρώτος συναγερμός του κυττάρου.|The cell’s first alarm falls silent.;hide.85 slow.05
@@ -68,7 +68,7 @@ blood+heart;0,6;Έμφραγμα|Heart attack
 tube+sun2;0,8;Λευκοί πνεύμονες|White lungs`,
 sources: [['Flerlage κ.ά., Nature Reviews Microbiology 2021', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8023351'], ['PLOS Biology: influenza and coronaviruses', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8718010'], ['CDC: 1918 pandemic', 'https://archive.cdc.gov/www_cdc_gov/flu/pandemic-resources/1918-pandemic-h1n1.html']] },
 
-bact: { n: 'Βακτήριο|Bacterium', org: 'Yersinia pestis, η πανώλη|Yersinia pestis, plague', def: 'Πανώλη|Plague', inf: 1.14, mut: .0015, cure: .85,
+bact: { n: 'Βακτήριο|Bacterium', org: 'Yersinia pestis, η πανώλη|Yersinia pestis, plague', def: 'Πανώλη|Plague', inf: 1.14, mut: .0015, cure: .62,
 d: 'Το βακτήριο του Μαύρου Θανάτου. Όσο προχωρά η θεραπεία, τόσο δυναμώνει.|The bacterium of the Black Death. The further the cure gets, the stronger it grows.',
 pw: ['plas', 140, 'Ανθεκτικότητα|Resistance', 'Παγώνει τη θεραπεία για 35 μέρες.|Freezes the cure for 35 days.'],
 rows: {
@@ -134,7 +134,7 @@ tox+heart;0,6;Πήξη χωρίς τέλος|Endless clotting
 blood+bone;0,6;Μαύρος Θάνατος|Black Death`,
 sources: [['Yersinia pestis and plague: an updated view', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6760536'], ['Yersinia virulence factors, F1000Research 2016', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4909105'], ['Spyrou κ.ά., Nature 2022', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9217749']] },
 
-fung: { n: 'Μύκητας|Fungus', org: 'Aspergillus, Candida auris, εργότιο|Aspergillus, Candida auris, ergot', def: 'Μούχλα|Mould', inf: 1.02, mut: .0015, trip: .5, cure: 1,
+fung: { n: 'Μύκητας|Fungus', org: 'Aspergillus, Candida auris, εργότιο|Aspergillus, Candida auris, ergot', def: 'Μούχλα|Mould', inf: 1.02, mut: .0015, trip: .5, cure: 1.12,
 d: 'Ταξιδεύει δύσκολα, αλλά οι μολυσμένες χώρες που συνορεύουν δυναμώνουν η μία την άλλη.|Travels badly, but infected neighbours make each other stronger.',
 pw: ['wind', 42, 'Νέφος σπορίων|Spore cloud', 'Μολύνει τη χώρα που θα διαλέξεις και ίσως τους γείτονές της.|Infects the country you choose, and perhaps its neighbours.', 1],
 rows: {
@@ -200,7 +200,7 @@ tox+liver;0,6;Δηλητηριασμένη αποθήκη|Poisoned granary
 blood+heart;0,6;Μούχλα στην καρδιά|Mould in the heart`,
 sources: [['Lockhart κ.ά., Nature Reviews Microbiology 2023', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10859884'], ['Tackling antifungal resistance, 2022', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9466305'], ['World History Encyclopedia: St. Anthony’s Fire', 'https://www.worldhistory.org/St_Anthony%27s_Fire/']] },
 
-para: { n: 'Παράσιτο|Parasite', org: 'Τρυπανόσωμα, τοξόπλασμα, ελονοσία|Trypanosoma, Toxoplasma, malaria', def: 'Τρυπάνι|Borer', inf: 1, mut: .0012, dna: .95, cure: .9,
+para: { n: 'Παράσιτο|Parasite', org: 'Τρυπανόσωμα, τοξόπλασμα, ελονοσία|Trypanosoma, Toxoplasma, malaria', def: 'Τρυπάνι|Borer', inf: 1, mut: .0012, dna: .95, cure: .7,
 d: 'Κρύβεται σαν αυγά και εκκολάπτεται παντού μαζί. Στο τέλος κυβερνάει τους φορείς του.|Hides as eggs and hatches everywhere at once. In the end it rules its hosts.',
 pw: ['pupp', 48, 'Μαριονέτες|Puppets', 'Μια χώρα ανοίγει όλα της τα σύνορα και μολύνεται.|A country opens all its borders and is infected.', 2],
 rows: {
@@ -332,7 +332,7 @@ spor+heart;0,7;Χωρίς ύπνο|No sleep
 larva+kid;0,8;Σιωπή|Silence`,
 sources: [['Brown κ.ά., Emerging Infectious Diseases 2012', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3358170'], ['CDC: BSE', 'https://www.cdc.gov/prions/bse/index.html'], ['CDC: CJD infection control', 'https://www.cdc.gov/prions/cjd/infection-control.html']] },
 
-ice: { n: 'Αρχαίος ιός|Ancient virus', org: 'Pithovirus sibericum, από το μόνιμα παγωμένο έδαφος|Pithovirus sibericum, from the permafrost', def: 'Παγετός|Frost', inf: 1.12, mut: .0015, cure: 1,
+ice: { n: 'Αρχαίος ιός|Ancient virus', org: 'Pithovirus sibericum, από το μόνιμα παγωμένο έδαφος|Pithovirus sibericum, from the permafrost', def: 'Παγετός|Frost', inf: 1.12, mut: .0015, cure: .82,
 note: 'Ο Pithovirus είναι πραγματικός, αλλά μολύνει μόνο αμοιβάδες. Οι κλάδοι «Στον άνθρωπο» και «Χειμώνας» είναι φαντασία, και το λένε.|Pithovirus is real, but it infects only amoebae. The branches “In humans” and “Winter” are fiction, and say so.',
 d: 'Κοιμόταν 30.000 χρόνια στους πάγους. Λατρεύει το κρύο και υποφέρει στη ζέστη.|It slept in the ice for 30,000 years. It loves the cold and suffers in the heat.',
 pw: ['cryst', 120, 'Μεγάλος παγετός|The great freeze', 'Για 50 μέρες όλος ο κόσμος είναι παγωμένος.|For 50 days the whole world is frozen.'],

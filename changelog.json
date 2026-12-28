@@ -1,5 +1,21 @@
 [
   {
+    "version": "1.4.3",
+    "date": "2026-12-28",
+    "changes": [
+      "The speed you choose is the speed you get, inside the cities too",
+      "No more mutations: neither the cards nor the free traits. The game is harder",
+      "Two Legacy perks that worked with mutations have a new effect: Reassortment and Cloud of variants",
+      "On Windows the game asks again for an update when the server does not answer the first time"
+    ],
+    "changes_el": [
+      "Το παιχνίδι τρέχει με την ταχύτητα που διαλέγεις, και μέσα στις πόλεις",
+      "Τέλος οι μεταλλάξεις: ούτε κάρτες ούτε δωρεάν ιδιότητες. Το παιχνίδι είναι πιο δύσκολο",
+      "Δύο κληρονομιές που δούλευαν με τις μεταλλάξεις έχουν νέα επίδραση: το Ανακάτεμα γονιδίων και το Σμήνος παραλλαγών",
+      "Στα Windows το παιχνίδι ξαναζητάει την ενημέρωση όταν ο server δεν απαντήσει με την πρώτη"
+    ]
+  },
+  {
     "version": "1.4.2",
     "date": "2026-12-28",
     "changes": [

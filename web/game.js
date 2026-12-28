@@ -2,7 +2,7 @@
 const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const store = { get(k) { try { return JSON.parse(localStorage.getItem('omega.' + k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem('omega.' + k, JSON.stringify(v)); } catch {} } };
 /* ---------- the version. The beta ended with 1.2: progress is never erased again ---------- */
-const VERSION = '1.4.2', was = store.get('season'), news = !!was && was !== VERSION; store.set('season', VERSION);
+const VERSION = '1.4.3', was = store.get('season'), news = !!was && was !== VERSION; store.set('season', VERSION);
 let L = store.get('lang') ?? (/^el/.test(navigator.language) ? 0 : 1), mute = store.get('mute') || false;
 const t = k => T[k][L], tx = a => a[L], cn = i => L ? C[i].en : C[i].el, loc = () => L ? 'en' : 'el', img = ic => `<img src="a/i_${ic}.webp" alt="">`, form = (k, n) => `a/p_${k}${n}.webp`;
 const X = '<svg class="i" viewBox="0 0 24 24"><path d="M5.500 4 12 10.500 18.500 4 20 5.500 13.500 12 20 18.500 18.500 20 12 13.500 5.500 20 4 18.500 10.500 12 4 5.500z"/></svg>';
@@ -91,7 +91,7 @@ const begin = z => { set.zero = z; keep(); sheet = null; $('#sheet').hidden = tr
 const hint = () => { const H = HIST[S.scen]; newsT = 0; say(H ? `${H.year}. ${L ? 'It began here' : 'Ξεκίνησε από εδώ'}: ${cn(IX[H.from])}. ${t('pick')}` : t(S.type === 'ice' && S.scen !== 'hot' ? 'pickcold' : 'pick'), 'good', 1e9); };
 $('#contB').onclick = () => { goFull(); S = store.get('save4'); enter(); };
 function show(game) { stage.hidden = !game; $('#title').hidden = game; }
-function enter() { lock = -1; fly = null; soft = 0; show(true); sel = -1; node = null; speed = 0; held = 1; aim = false; S.st = null; shown = formOf(S); card(); $('#news span').style.opacity = 0; newsT = 0; $('#pwB img').src = `a/i_${STRAINS[S.type].pw.ic}.webp`; fit(true); if (S.start >= 0) { focus(S.start); if (S.offer) open('draft'); else setSpeed(1); } hud(); }
+function enter() { delete S.offer; lock = -1; fly = null; soft = 0; show(true); sel = -1; node = null; speed = 0; held = 1; aim = false; S.st = null; shown = formOf(S); card(); $('#news span').style.opacity = 0; newsT = 0; $('#pwB img').src = `a/i_${STRAINS[S.type].pw.ic}.webp`; fit(true); if (S.start >= 0) { focus(S.start); setSpeed(1); } hud(); }
 function leave() { lock = -1; fly = null; endTip(); save(); setSpeed(0); S = null; sheet = null; $('#sheet').hidden = $('#evo').hidden = true; show(false); title(); mood(); }
 function save() { if (S && S.start >= 0 && !S.over) { const { st, ev, ...o } = S; store.set('save4', { ...o, ev: [] }); } }
 
@@ -772,13 +772,11 @@ fx.addEventListener('wheel', e => { e.preventDefault(); fly = null; softAt = loc
 let lock = -1, fly = null, soft = 0, softAt = [0, 0]; const modern = () => !(HIST[S?.scen]?.year < 1950), zTop = () => lock >= 0 ? CITY.zAt(lock, 30) : wide() ? H / (.7528 * 5200 * MPU) : ZMAX;
 // with internet every place opens, not only the game's own cities
 const MPU = 6.3e-5, wide = () => LIVE.on && modern() && S?.start >= 0 && HD.ready && typeof DecompressionStream !== 'undefined', high = () => H / (.7528 * V.z * MPU); let roamT = 0, dive = { t: -1e9, x: 0, y: 0 };
-// near the people time runs slowly, so that the player sees how one gives it to the next
 // the way to Patient Zero: a button on the map for as long as he may be alive
 function zeroChip() {
   const i = S?.start ?? -1, on = i >= 0 && !S.over && !sheet && !tip && modern() && CITY.has(i) && !CITY.on && !fly && !$('#cityL') && S.I[i] >= 1 && S.D[i] < C[i].p * .5 && (S.col?.[i] || 0) < 4; let b = $('#pzB'); if (!on) { b?.remove(); return; }
   if (!b) { b = document.createElement('button'); b.id = 'pzB'; b.innerHTML = '<svg viewBox="0 0 24 24" width="20" fill="currentColor"><circle cx="12" cy="6" r="4.2"/><path d="M4.5 22c0-6 3-9.6 7.5-9.6s7.5 3.6 7.5 9.6z"/></svg><span>Patient Zero</span>'; $('#game').append(b); b.onclick = () => { b.remove(); CITY.find(); enterCity(S.start); }; }
 }
-function tempo() { if (!CITY.on || lock < 0) return 1; const k = clamp((Math.log(CITY.dist(lock)) - Math.log(260)) / (Math.log(3200) - Math.log(260)), 0, 1); return .11 + .89 * k * k; }
 // whose ground this is: small islands are not on the game's own map, so the nearest coast answers
 function owner(X, Y) { const u = Math.floor((X + M) / TW * IW), v = Math.floor((Y + M) / TH * IH); let b = -1, m = 1e9; for (let q = -9; q < 10; q++) for (let p = -9; p < 10; p++) { const d = p * p + q * q, k = (v + q) * IW + u + p; if (d < m && ID[k]) { m = d; b = ID[k] - 1; } } return b; }
 function roam(now) {
@@ -817,7 +815,7 @@ function tap(x, y) {
 }
 function fire(i) { if (!power(S, i)) return; snd('pow'); navigator.vibrate?.([20, 40, 40]); newsT = 0; events(); dirty = true; hud(); setSpeed(held); save(); }
 $('#pwB').onclick = () => { if (!S || S.start < 0 || S.over) return; const P = STRAINS[S.type].pw; if (aim) { aim = false; newsT = 0; $('#news span').style.opacity = 0; setSpeed(held); return; } if (!powerReady(S)) { say(`${tx(P.n)}: ${P.once && S.awake ? t('used') : Math.floor(S.pw * 100) + '%'}. ${tx(P.d)}`, '', 4000, 4); return; } if (P.aim) { if (lock >= 0) flyOut(3); setSpeed(0); aim = true; newsT = 0; say(`${tx(P.n)}: ${t('aim')}`, 'good', 1e9, 9); hud(); } else open('power'); };
-addEventListener('keydown', e => { if (!S || e.target.tagName === 'INPUT') return; if (sheet) return; if (e.key === ' ') { e.preventDefault(); setSpeed(speed ? 0 : held); } if ('123'.includes(e.key)) setSpeed([1, 2, 4][e.key - 1]); if (e.key === 'e') open('evo'); });
+addEventListener('keydown', e => { if (!S || e.target.tagName === 'INPUT') return; if (e.key === 'Escape') { if (sheet && sheet !== 'end') closeSheet(); else if (!sheet) open('menu'); } if (sheet) return; if (e.key === ' ') { e.preventDefault(); setSpeed(speed ? 0 : held); } if ('123'.includes(e.key)) setSpeed([1, 2, 4][e.key - 1]); if (e.key === 'e') open('evo'); });
 
 /* ---------- panels ---------- */
 // the season of a country and what it does to this strain
@@ -872,7 +870,7 @@ function hud() { if (S && bus.a && !bus.c && (S.sung || 0) < (S.tD / WORLD >= .8
 // 100% is written only when they have really found it
 const detNow = () => Math.floor((S.seen ? S.alert : S.det) * 100);
 function open(k) { if (k === 'end' && S?.gift) k = 'gift'; if (!sheet && speed) held = speed; sheet = k; speed = 0; const evo = k === 'evo'; mood(); $('#evo').hidden = !evo; $('#sheet').hidden = evo; render(); if (S) hud(); }
-function closeSheet() { const was = sheet; sheet = null; $('#sheet').hidden = $('#evo').hidden = true; if (S?.offer) return open('draft'); if (S?.over) return was === 'end' ? null : open('end'); if (S && S.start >= 0 && was) setSpeed(held || 1); }
+function closeSheet() { const was = sheet; sheet = null; $('#sheet').hidden = $('#evo').hidden = true; if (S?.over) return was === 'end' ? null : open('end'); if (S && S.start >= 0 && was) setSpeed(held || 1); }
 function setSpeed(s) { if (tip && s) return endTip(); mood(); if (S && S.start < 0) s = 0; if (s && aim) { aim = false; newsT = 0; } speed = s; if (s) held = s; hud(); }
 $('#speed').onclick = e => { const b = e.target.closest('[data-s]'); if (b && S && S.start >= 0) setSpeed(+b.dataset.s); };
 $('#menuB').onclick = () => open('menu'); $('#evoB').onclick = () => { if (tip) { $('#tip').dataset.go = 0; endTip(); } open('evo'); }; $('#worldB').onclick = () => open('world');
@@ -919,7 +917,6 @@ function render() {
   if (k === 'world') { const list = C.map((c, i) => i).sort((a, b) => (S.D[b] + S.I[b]) / C[b].p - (S.D[a] + S.I[a]) / C[a].p || C[b].p - C[a].p); el.innerHTML = head(t('world')) + `<div class="bd">${why()}${key()}${S.perks?.length ? `<h3>${t('leg')}</h3><div class="tags">${S.perks.map(id => `<span>${tx(PERK[id].n)}</span>`).join('')}</div>` : ''}${S.cards.length ? `<h3>${t('muts')}</h3><div class="tags">${S.cards.map(id => `<span>${tx(CARDS.find(c => c.id === id).n)}</span>`).join('')}</div>` : ''}<h3>${t('countries')}</h3><div class="two">${list.map(i => { const p = C[i].p, v = (S.D[i] + S.I[i]) / p; return `<button class="cl" data-c="${i}"><span>${esc(cn(i))}</span><span class="bar"><i style="width:${S.D[i] / p * 100}%;background:var(--dead)"></i><i style="width:${S.I[i] / p * 100}%;background:var(--red)"></i></span><span>${S.hit[i] ? (v > 0 && v < .01 ? '<1%' : Math.floor(v * 100) + '%') : t('clean')}</span></button>`; }).join('')}</div></div>`; chart(); }
   if (k === 'cities') { const l = [sel, ...CITY.of(sel)]; el.innerHTML = head(`${cn(sel)}: ${l.length} ${t('cities3d')}`) + `<div class="bd"><div class="cgrid">${l.map((i, n) => `<button data-city="${i}"${n ? '' : ' class="cap"'}>${esc(CITY.name(i))}</button>`).join('')}</div></div>`; }
   if (k === 'zero') el.innerHTML = head(t('zero')) + `<div class="bd"><p>${t('zerosub')}</p><div class="cards zero">${ZERO.map(z => `<button data-zero="${z.id}" class="${z.id === set.zero ? 'last' : ''}">${img(z.ic)}<b>${tx(z.n)}</b><span>${tx(z.d)}</span><i>${tx(z.b)}</i></button>`).join('')}</div></div>`;
-  if (k === 'draft') el.innerHTML = `<div class="hd"><h2>${t('draft')}</h2></div><div class="bd"><p>${t('draftsub')}</p><div class="cards">${S.offer.map(id => { const c = CARDS.find(q => q.id === id); return `<button class="${c.r ? 'rare' : ''}" data-card="${id}">${img(c.ic)}<b>${tx(c.n)}</b>${tx(c.d)}</button>`; }).join('')}</div>${S.swap ? `<button class="soft" id="swapB" style="width:100%;margin-top:8px">${t('reroll')}</button>` : ''}</div>`;
   if (k === 'power') { const P = STRAINS[S.type].pw; el.innerHTML = head(tx(P.n)) + `<div class="bd"><div style="display:flex;gap:14px;align-items:center;margin-bottom:12px"><img src="a/i_${P.ic}.webp" width="110" alt=""><p style="font-size:17px">${tx(P.d)}</p></div><div class="g2"><button class="soft" data-x>${t('cancel')}</button><button class="red" id="fireB">${tx(P.n)}</button></div></div>`; }
   $('#sheet').classList.toggle('wide', ['book', 'ach', 'scen', 'zero'].includes(k));
   if (k === 'scen') { const b = ([id, c]) => `<button data-sc="${id}" aria-pressed="${id === set.scen}">${img(c.ic)}<span><b>${tx(c.n)}</b>${tx(c.d)}${c.x > 1 ? ` ${t('score')} ×${c.x.toLocaleString(loc())}` : ''}</span></button>`, all = Object.entries(SCENS); el.innerHTML = head(t('scen')) + `<div class="bd"><h3>${t('hist')}</h3><div class="sc">${all.filter(([, c]) => c.year).map(b).join('')}</div><h3>${t('rules')}</h3><div class="sc">${all.filter(([, c]) => !c.year).map(b).join('')}</div></div>`; }
@@ -949,12 +946,11 @@ function why() {
 function chart() { const c = $('#chart'); requestAnimationFrame(() => { if (!c.isConnected) return; const w = c.clientWidth, h = c.clientHeight, g = c.getContext('2d'); c.width = w * 2; c.height = h * 2; g.scale(2, 2); const d = S.hist, n = Math.max(1, d.length - 1); g.strokeStyle = '#ffffff1c'; for (let k = 0; k < 4; k++) { g.beginPath(); g.moveTo(0, 4 + k * (h - 8) / 3); g.lineTo(w, 4 + k * (h - 8) / 3); g.stroke(); } for (const [j, mx, col] of [[0, WORLD, '#e2323a'], [1, WORLD, '#cfc3bb'], [2, 100, '#2fd0ac']]) { g.strokeStyle = col; g.lineWidth = 2.5; g.lineJoin = 'round'; g.beginPath(); d.forEach((q, i) => g.lineTo(i / n * w, h - 4 - q[j] / mx * (h - 8))); g.stroke(); } }); }
 app.addEventListener('click', e => {
   if (!sheet) return; const q = s => e.target.closest(s); let b;
-  if ((e.target === $('#sheet') && !['draft', 'end', 'gift'].includes(sheet)) || q('[data-x]')) return closeSheet();
+  if ((e.target === $('#sheet') && !['end', 'gift'].includes(sheet)) || q('[data-x]')) return closeSheet();
   if (b = q('[data-tab]')) { const l = tabRows(+b.dataset.tab).flatMap(r => STRAINS[S.type].b[r].t); node = (l.find(n => canBuy(S, n)) || l.find(n => !S.has[n.id]) || l[0]).id; snd('tap'); render(); }
   else if (b = q('[data-n]')) { node = b.dataset.n; render(); }
   else if (q('#buyB')) { if (buy(S, node)) { snd('buy'); navigator.vibrate?.(15); dirty = true; render(); hud(); events(); save(); } }
   else if (q('#dropB')) { if (drop(S, node)) { snd('cure'); render(); hud(); } }
-  else if (b = q('[data-card]')) { takeCard(S, b.dataset.card); snd('card'); events(); dirty = true; closeSheet(); save(); }
   else if (b = q('[data-c]')) { sel = +b.dataset.c; focus(sel); closeSheet(); card(); }
   else if (b = q('[data-sc]')) { set.scen = b.dataset.sc; if (HIST[set.scen]) set.type = HIST[set.scen].type; closeSheet(); keep(); snd('pop'); }
   else if (b = q('[data-zero]')) begin(b.dataset.zero);
@@ -962,7 +958,6 @@ app.addEventListener('click', e => {
   else if (q('#wearB')) { if (wear(leg)) { snd('buy'); render(); if (!S) title(); } }
   else if (q('#giftNo')) { S.gift = S.gifts?.shift() || null; open('end'); }
   else if (q('#giftYes')) { const id = S.gift; S.gift = S.gifts?.shift() || null; if (wear(id)) { snd('buy'); open('end'); } else { leg = id; open('leg'); } }
-  else if (q('#swapB')) { if (swap(S)) { snd('card'); render(); save(); } }
   else if (q('#guideB')) { store.set('guide', {}); b = q('#guideB'); b.textContent = t('guideon'); b.disabled = true; }
   else if (b = q('[data-city]')) { const i = +b.dataset.city; closeSheet(); setSpeed(+$('#sheet').dataset.v || 0); enterCity(i); }
   else if (b = q('[data-bk]')) { bookT = b.dataset.bk; render(); } else if (q('#bookB2')) { bookT = S.type; open('book'); } else if (q('#achB2')) open('ach'); else if (q('#cloudB2')) open('cloud'); else if (q('#gfxB')) { store.set('gfx', low3() ? 'high' : 'low'); HD.set(!low3()); dirty = true; render(); } else if (q('#musB')) { muteM = !muteM; store.set('muteM', muteM); audio(); mood(); render(); }
@@ -994,13 +989,11 @@ function events() {
       if (n === 2) { say(f(`${c}: ταραχές στους δρόμους`, `${c}: riots in the streets`), 'hot', 3200, big ? 4 : 2); P('#ff9a3c', 26); if (big) play('s_siren', .35, 9000); } if (n === 3) { say(f(`${c}: ο στρατός κλείνει τις πόλεις`, `${c}: the army seals the cities`), 'hot', 3200, big ? 4 : 2); if (big) play('s_radio', .5, 5000); } if (e.i === sel) card(); }
     if (e.k === 'season' && Math.abs(SEASON[S.type]) > .05) say(e.n ? f(`Χειμώνας στον βορρά, καλοκαίρι στον νότο. ${S.name}: πιο ${SEASON[S.type] > 0 ? 'εύκολα στον βορρά' : 'εύκολα στον νότο'}`, `Winter in the north, summer in the south. ${S.name} spreads better in the ${SEASON[S.type] > 0 ? 'north' : 'south'}`) : f(`Καλοκαίρι στον βορρά, χειμώνας στον νότο. ${S.name}: πιο ${SEASON[S.type] > 0 ? 'εύκολα στον νότο' : 'εύκολα στον βορρά'}`, `Summer in the north, winter in the south. ${S.name} spreads better in the ${SEASON[S.type] > 0 ? 'south' : 'north'}`), '', 5200, 3);
     if (e.k === 'fall') say(f(`${c}: σιωπή. Κανείς δεν απαντά πια`, `${c}: silence. Nobody answers any more`), '', 3200, 3);
-    if (e.k === 'mut') { say(f('Τυχαία μετάλλαξη: ', 'Free mutation: ') + tx(e.n.n), 'good', 4500, 4); snd('buy'); }
     if (e.k === 'combo') { say(`${t('combo')}: ${tx(e.c.n)}`, 'good', 5000, 6); snd('card'); }
     if (e.k === 'ready') { say(`${t('power')}: ${tx(STRAINS[S.type].pw.n)}. ${t('ready')}`, 'good', 5000, 4); snd('card'); }
     if (e.k === 'hatch') say(f('Τα αυγά εκκολάπτονται', 'The eggs are hatching'), 'good', 3000, 4);
     if (e.k === 'sab') { P('#2fd0ac'); say(f(`Φορείς έκαψαν το εργαστήριο της AEGIS: ${c}`, `Carriers burned down the AEGIS lab: ${c}`), 'good', 4500, 4); }
     if (e.k === 'power') { if (e.i >= 0) P('#ff5a4e', 90); say(tx(STRAINS[S.type].pw.n), 'good', 4000, 7); }
-    if (e.k === 'offer') { snd('card'); open('draft'); }
     if (e.k === 'end') { const best = store.get('best3') || {}, k = S.type + S.diff; if (S.score > (best[k] || 0)) { S.rec = true; best[k] = S.score; store.set('best3', best); } store.set('save4', null); if (!bus.sing) play(S.over === 'win' ? 's_fall' : 's_bell', .8); speed = 0; achieve(); open('end'); }
   }
 }
@@ -1020,8 +1013,8 @@ function achieve() {
 /* ---------- clock ---------- */
 let cityT = 0, humT = 0, seen = 1, prepT = 0, last = 0, guideT = 0, hudT = 0, saveT = 0, mapT = 0;
 function frame(now) {
-  requestAnimationFrame(frame); if (S && !tip && now > guideT) { guideT = now + 400; guide(); } const dt = Math.min(.1, (now - last) / 1000); last = now; if (!S) return;
-  if (speed && !sheet && !S.over) { acc += dt * (speed === 1 ? .6 : speed) * 2.2 * tempo(); while (acc >= 1 && !sheet && !S.over) { acc -= 1; step(S); if (S.ev.length) events(); }
+  requestAnimationFrame(frame); if (S && !tip && now > guideT) { guideT = now + 400; guide(); } const day = (now - last) / 1000, dt = Math.min(.1, day); last = now; if (!S) return;
+  if (speed && !sheet && !S.over) { acc += Math.min(.4, day) * (speed === 1 ? .6 : speed) * 2.2; while (acc >= 1 && !sheet && !S.over) { acc -= 1; step(S); if (S.ev.length) events(); }
     { const auto = perk(S, 'chemo'); for (let k = S.orbs.length - 1; k >= 0; k--) { const o = S.orbs[k]; o.t += dt; if (auto && o.t > 3) popOrb(o, true); else if (o.t > 12) S.orbs.splice(k, 1); } }
     if (now - hudT > 300) { hudT = now; hud(); if (sel >= 0) card(true); } if (now - saveT > 6000) { saveT = now; save(); achieve(); mood(); const d = S.tD / WORLD; if (S.tI > 1e6 && stats(S).sev > 0 && Math.random() < .4) play(Math.random() < .5 ? 's_cough1' : 's_cough2', .22 + Math.random() * .2); if (d > .3 && d < .7 && Math.random() < .35) play('s_whisper', .3 + d * .3); }
     if (now > newsT && newsT) { if (now > newsT + 7000) headline(); else $('#news span').style.opacity = 0; } }
@@ -1030,7 +1023,7 @@ function frame(now) {
 }
 addEventListener('resize', layout); document.addEventListener('visibilitychange', () => { mood(); if (document.hidden && S) { save(); if (speed) setSpeed(0); } }); window.claude?.hot?.snapshot?.(() => { save(); return {}; });
 /* the back button of the phone, and Escape on a computer: one step back. False means there is nowhere left to go */
-window.onBack = () => { if (tip) { endTip(); return true; } if (sheet) { if (sheet === 'end') leave(); else if (sheet === 'gift') { S.gift = S.gifts?.shift() || null; open('end'); } else if (sheet !== 'draft') closeSheet(); return true; } if (S && lock >= 0 && V.z > 30) { flyOut(); return true; } if (S) { if (aim) { aim = false; newsT = 0; setSpeed(held); } else if (sel >= 0) { sel = -1; card(); dirty = true; } else open('menu'); return true; } return false; };
+window.onBack = () => { if (tip) { endTip(); return true; } if (sheet) { if (sheet === 'end') leave(); else if (sheet === 'gift') { S.gift = S.gifts?.shift() || null; open('end'); } else closeSheet(); return true; } if (S && lock >= 0 && V.z > 30) { flyOut(); return true; } if (S) { if (aim) { aim = false; newsT = 0; setSpeed(held); } else if (sel >= 0) { sel = -1; card(); dirty = true; } else open('menu'); return true; } return false; };
 addEventListener('keydown', e => { if (e.target.id === 'nm') return; if (e.key === 'Escape') window.onBack(); else if (e.key === ' ' && S && !sheet && S.start >= 0) { e.preventDefault(); setSpeed(speed ? 0 : held); } else if (/^[1-4]$/.test(e.key) && S && !sheet && S.start >= 0) setSpeed([0, 1, 2, 4][e.key - 1]); });
 /* Cloud save. The server is the owner's own. The game gets the key of that server when it is built (cloud.key, from a secret of the repo):
    a copy of the repo has no key, so it shows nothing of all this and the server does not answer it.
