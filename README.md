@@ -6,6 +6,8 @@ A pandemic strategy game with a horror mood, for Android and Windows. English an
 
 Downloads: [Releases](../../releases/latest)
 
+Guide to Brutal: [English](docs/BRUTAL-GUIDE.md), [Ελληνικά](docs/BRUTAL-GUIDE.el.md)
+
 | Folder | What it is |
 |---|---|
 | `web/` | The game: `sim.js` rules, `strains.js` traits, `perks.js` the 51 perks and their sources, `extra.js` history, guide and Patient Zero, `data.js` texts and numbers, `game.js` drawing, menus and sound |
