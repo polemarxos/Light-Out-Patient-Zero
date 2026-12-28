@@ -1,5 +1,19 @@
 [
   {
+    "version": "1.4.4",
+    "date": "2026-12-28",
+    "changes": [
+      "People, cars and birds in the cities follow the speed you choose",
+      "When you pause, everything stands still: the streets, the clouds, and day and night on the Earth",
+      "The version of the game is shown at the bottom right"
+    ],
+    "changes_el": [
+      "Άνθρωποι, αυτοκίνητα και πουλιά στις πόλεις ακολουθούν την ταχύτητα που διαλέγεις",
+      "Στην παύση σταματούν όλα: οι δρόμοι, τα σύννεφα, και η μέρα με τη νύχτα στη Γη",
+      "Η έκδοση του παιχνιδιού φαίνεται κάτω δεξιά"
+    ]
+  },
+  {
     "version": "1.4.3",
     "date": "2026-12-28",
     "changes": [

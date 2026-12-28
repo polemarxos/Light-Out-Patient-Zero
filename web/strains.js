@@ -4,7 +4,7 @@
 // Combos: two icons ; infectivity,lethality ; name Greek|English. sources: overviews for further reading, shown in the encyclopedia.
 const RAW = {
 virus: { n: 'Ιός|Virus', org: 'Γρίπη και κορονοϊοί|Influenza and coronaviruses', def: 'Κορόνα|Crown', inf: 1.32, mut: .004, cure: .75,
-d: 'Δεν μένει ποτέ ίδιος. Αλλάζει μόνος του και ξεφεύγει όταν πλησιάζει η θεραπεία.|Never stays the same. It changes by itself and slips away as the cure closes in.',
+d: 'Περνάει γρήγορα από τον έναν στον άλλο και ξεφεύγει όταν πλησιάζει η θεραπεία.|Passes quickly from one person to the next and slips away as the cure closes in.',
 pw: ['coat', 130, 'Νέα παραλλαγή|New variant', 'Θεραπεία −14%. Οι θεραπευμένοι ξανακολλάνε.|Cure −14%. The cured can catch it again.'],
 rows: {
 'Είσοδος στο κύτταρο|Cell entry': `
