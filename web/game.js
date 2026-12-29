@@ -2,7 +2,7 @@
 const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const store = { get(k) { try { return JSON.parse(localStorage.getItem('omega.' + k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem('omega.' + k, JSON.stringify(v)); } catch {} } };
 /* ---------- the version. The beta ended with 1.2: progress is never erased again ---------- */
-const VERSION = '1.7.2', was = store.get('season'), news = !!was && was !== VERSION; store.set('season', VERSION); document.querySelectorAll('.ver').forEach(e => { e.textContent = 'v' + VERSION; });
+const VERSION = '1.7.3', was = store.get('season'), news = !!was && was !== VERSION; store.set('season', VERSION); document.querySelectorAll('.ver').forEach(e => { e.textContent = 'v' + VERSION; });
 let L = store.get('lang') ?? (/^el/.test(navigator.language) ? 0 : 1), mute = store.get('mute') || false;
 const t = k => T[k][L], tx = a => a[L], cn = i => L ? C[i].en : C[i].el, loc = () => L ? 'en' : 'el', img = ic => `<img src="a/i_${ic}.webp" alt="">`, form = (k, n) => `a/p_${k}${n}${GOALS.look(k)}.webp`;
 const X = '<svg class="i" viewBox="0 0 24 24"><path d="M5.500 4 12 10.500 18.500 4 20 5.500 13.500 12 20 18.500 18.500 20 12 13.500 5.500 20 4 18.500 10.500 12 4 5.500z"/></svg>';
@@ -13,7 +13,7 @@ let S = null, speed = 0, held = 1, sel = -1, node = null, sheet = null, acc = 0,
 /* ---------- landscape: a phone held upright gets the page turned on its side ---------- */
 function layout() {
   const w = innerWidth, h = innerHeight; rot = h > w && w < 760; W = rot ? h : w; H = rot ? w : h;
-  app.classList.toggle('rot', rot); app.classList.toggle('sm', W < 800); $('#app').classList.toggle('xs', W < 700); $('#app').classList.toggle('low', H < 400); app.style.width = W + 'px'; app.style.height = H + 'px'; app.style.setProperty('--aw', W + 'px'); app.style.transform = rot ? `translateX(${w}px) rotate(90deg)` : ''; if (S) fit(false);
+  app.classList.toggle('rot', rot); app.classList.toggle('sm', W < 800); app.classList.toggle('slim', W < 920); $('#app').classList.toggle('xs', W < 700); $('#app').classList.toggle('low', H < 400); app.style.width = W + 'px'; app.style.height = H + 'px'; app.style.setProperty('--aw', W + 'px'); app.style.transform = rot ? `translateX(${w}px) rotate(90deg)` : ''; if (S) fit(false);
 }
 const local = e => rot ? [e.clientY, innerWidth - e.clientX] : [e.clientX, e.clientY];
 const INAPP = /LightsOutApp/.test(navigator.userAgent); // set by the Android shell
@@ -1016,7 +1016,7 @@ const MPU = 6.3e-5, wide = () => LIVE.on && modern() && S?.start >= 0 && HD.read
 // the way to Patient Zero: a button on the map for as long as he may be alive
 function zeroChip() {
   const i = S?.start ?? -1, on = i >= 0 && !S.over && !sheet && !tip && !aim && modern() && CITY.has(i) && !CITY.on && !fly && !$('#cityL') && S.I[i] >= 1 && S.D[i] < C[i].p * .5 && (S.col?.[i] || 0) < 4; let b = $('#pzB'); if (!on) { b?.remove(); return; }
-  if (!b) { b = document.createElement('button'); b.id = 'pzB'; b.innerHTML = '<svg viewBox="0 0 24 24" width="20" fill="currentColor"><circle cx="12" cy="6" r="4.2"/><path d="M4.5 22c0-6 3-9.6 7.5-9.6s7.5 3.6 7.5 9.6z"/></svg><span>Patient Zero</span>'; $('#game').append(b); b.onclick = () => { b.remove(); CITY.find(); enterCity(S.start); }; }
+  if (!b) { b = document.createElement('button'); b.id = 'pzB'; b.innerHTML = '<svg viewBox="0 0 24 24" width="24" fill="currentColor"><circle cx="12" cy="6" r="4.2"/><path d="M4.5 22c0-6 3-9.6 7.5-9.6s7.5 3.6 7.5 9.6z"/></svg>'; b.title = 'Patient Zero'; b.setAttribute('aria-label', 'Patient Zero'); $('#game').append(b); b.onclick = () => { b.remove(); CITY.find(); enterCity(S.start); }; }
 }
 // whose ground this is: small islands are not on the game's own map, so the nearest coast answers
 function owner(X, Y) { const u = Math.floor((X + M) / TW * IW), v = Math.floor((Y + M) / TH * IH); let b = -1, m = 1e9; for (let q = -9; q < 10; q++) for (let p = -9; p < 10; p++) { const d = p * p + q * q, k = (v + q) * IW + u + p; if (d < m && ID[k]) { m = d; b = ID[k] - 1; } } return b; }
@@ -1324,7 +1324,7 @@ const WIRE = (() => {
   function glide(dt) { const q = Math.min(1, dt * 3.4), dx = fly.x - V.x, dy = fly.y - V.y, far = Math.hypot(dx, dy) * V.z / W, to = far > 1.2 ? Math.max(minZ * 1.3, fly.z / Math.min(5, far)) : fly.z; V.z *= Math.exp(Math.log(to / V.z) * q); V.x += dx * q; V.y += dy * q; const x = V.x, y = V.y; clampV(); if (Math.hypot(dx, dy) * V.z < 1.5 && Math.abs(Math.log(fly.z / V.z)) < .02 || (fly.v += dt) > 4) fly = null; dirty = true; }
   // the button. On the map with its name, inside a city only the picture, next to the name of the city
   function button() { let b = $('#newsB'); const on = S && S.start >= 0 && !S.over && !sheet && !tip && !aim; if (!on) { b?.remove(); chips = null; return; } if (!b) { b = document.createElement('button'); b.id = 'newsB'; b.onclick = () => { snd('tap'); open('news'); }; $('#game').append(b); }
-    const inC = !!($('#cityP') || $('#cityL')), h = `<svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2zM17 8h3v10a2 2 0 0 1-2 2M7 8h7M7 12h7M7 16h4"/></svg>${inC ? '' : `<span>${L ? 'News' : 'Ειδήσεις'}</span>`}`; b.setAttribute('aria-label', L ? 'News' : 'Ειδήσεις'); if (b.dataset.h !== h) { b.dataset.h = h; b.innerHTML = h; } b.classList.toggle('dot', !!S.unread); const c = $('#cityP') || $('#cityL') || $('#pzB'); b.style.left = c ? c.offsetLeft + c.offsetWidth + 8 + 'px' : ''; const f = $('#pzB') || b; chips = CITY.on ? null : [f.offsetLeft, b.offsetLeft + b.offsetWidth, b.offsetTop, b.offsetTop + b.offsetHeight]; }
+    const h = `<svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2zM17 8h3v10a2 2 0 0 1-2 2M7 8h7M7 12h7M7 16h4"/></svg>`; b.title = L ? 'News' : 'Ειδήσεις'; b.setAttribute('aria-label', L ? 'News' : 'Ειδήσεις'); if (b.dataset.h !== h) { b.dataset.h = h; b.innerHTML = h; } b.classList.toggle('dot', !!S.unread); const z = $('#pzB'), k = $('#card'), top = k.hidden ? 1e9 : k.offsetTop; for (const q of [b, z]) q?.classList.toggle('under', q.offsetTop + q.offsetHeight > top); const e = z || b; chips = CITY.on ? null : [b.offsetLeft, b.offsetLeft + b.offsetWidth, b.offsetTop, e.offsetTop + e.offsetHeight]; }
   return { T, scenes, gates, add, html, draw, go, glide, button, active, word: k => tl(T[k]), hot: k => HOT[k] || '#fff', border };
 })();
 /* ---------- three goals for each strain. Each opens a look that real laboratories use ----------
