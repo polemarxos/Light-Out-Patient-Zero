@@ -1,5 +1,17 @@
 [
   {
+    "version": "1.7.3",
+    "date": "2026-12-29",
+    "changes": [
+      "Patient Zero and News are now icons at the right edge, off the countries",
+      "When a power asks for a country, its message shows at the bottom, off the map, so Greenland and Canada can be tapped too"
+    ],
+    "changes_el": [
+      "Ο Patient Zero και οι Ειδήσεις έγιναν εικονίδια στη δεξιά άκρη, μακριά από τις χώρες",
+      "Όταν η δύναμη ζητάει χώρα, το μήνυμα βγαίνει κάτω, έξω από τον χάρτη, και μπορείς να πατήσεις και τη Γροιλανδία και τον Καναδά"
+    ]
+  },
+  {
     "version": "1.7.2",
     "date": "2026-12-29",
     "changes": [
