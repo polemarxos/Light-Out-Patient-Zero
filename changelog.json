@@ -1,5 +1,17 @@
 [
   {
+    "version": "1.7.2",
+    "date": "2026-12-29",
+    "changes": [
+      "A power that needs a country (Spore cloud, Puppets) shows a panel with what it does and what it waits for, and it stays until you tap a country or close it",
+      "Labs and bubbles no longer hide behind the buttons at the top left"
+    ],
+    "changes_el": [
+      "Η δύναμη που θέλει χώρα (Νέφος σπορίων, Μαριονέτες) δείχνει παράθυρο με το τι κάνει και τι περιμένει, και μένει ώσπου να πατήσεις χώρα ή να το κλείσεις",
+      "Τα εργαστήρια και οι φυσαλίδες δεν κρύβονται πια πίσω από τα κουμπιά πάνω αριστερά"
+    ]
+  },
+  {
     "version": "1.7.1",
     "date": "2026-12-28",
     "changes": [
